@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Che monte è?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3D2E">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Titillium Web';font-weight:400;font-display:swap;src:url(f/tw400.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:600;font-display:swap;src:url(f/tw600.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:700;font-display:swap;src:url(f/tw700.woff2) format('woff2')}
+:root{--park-green:#0B3D2E;--yellow:#F7CB15;--pine:#00796B;--trail-red:#C8102E;--mist:#EEF3EE;--ink:#14241C;--soft:#45574D;--line:#CBD8D0;--bg:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--park-green);color:var(--ink);font:17px/1.45 'Titillium Web','Segoe UI',sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}button{min-height:44px;cursor:pointer;touch-action:manipulation}a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+select{height:44px;padding:0 10px;border:1px solid var(--yellow);border-radius:4px;background:var(--park-green);color:#fff;font-weight:600}
+#start{min-height:100%;display:flex;flex-direction:column;color:#fff}
+#start svg{display:block;width:100%;height:42vh;min-height:170px;background:#BCD7E3}
+#start>div{width:100%;max-width:560px;margin:0 auto;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+#start select{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px}
+h1{margin:0 0 8px;font-size:36px;line-height:1.1;color:var(--yellow)}
+#start p{margin:0 0 14px}#start .s{font-size:15px;color:#CFE0D7}
+#go{width:100%;min-height:54px;border:0;border-radius:4px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:19px}#go:disabled{opacity:.6}
+#msg:not(:empty){padding:10px 12px;background:#fff;color:var(--ink);border-radius:4px}
+#live{position:fixed;inset:0;overflow:hidden;background:#0B1712;user-select:none;-webkit-user-select:none}
+video,#over{position:absolute;inset:0;width:100%;height:100%}video{object-fit:cover}#over{pointer-events:none}
+#names button{position:absolute;left:0;top:0;min-height:0;padding:2px 8px 4px;border:0;border-radius:2px;background:var(--park-green);color:#fff;text-align:left;line-height:1.2;font-size:14px;white-space:nowrap;will-change:transform}
+#names button::after{content:'';position:absolute;inset:-4px -3px}
+#names b{display:block;font-size:16px;color:var(--yellow)}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--park-green);color:#fff}
+#bar>div{flex:1}#say{display:block;font-size:20px;line-height:1.2;color:var(--yellow)}#more{display:block;line-height:1.3;font-size:16px}
+#bar button{flex:none;border:1px solid #7FA596;border-radius:4px;background:none;padding:0 10px;font-size:15px}
+#work{position:absolute;left:0;right:0;top:0;height:4px;overflow:hidden}#work i{display:block;height:100%;width:30%;background:var(--yellow);transform-origin:0 0}
+#work.busy i{animation:run 1.1s linear infinite}@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:64vh;display:flex;flex-direction:column;background:var(--bg);border-radius:4px 4px 0 0;overflow:hidden;padding-bottom:env(safe-area-inset-bottom);user-select:text;-webkit-user-select:text}
+.sheet:focus{outline:0}.sheet>div{background:var(--park-green);color:#fff;padding:12px 64px 14px 20px}
+.sheet h2{margin:0;font-size:26px;line-height:1.15;color:var(--yellow)}.sheet>div p{margin:2px 0 0;font-size:18px}
+.shut{position:absolute;right:8px;top:6px;width:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1}
+article{overflow:auto;padding:16px 20px 18px}article:empty{display:none}
+article :focus-visible{outline-color:var(--pine)}
+article p{margin:0 0 12px}article h3{margin:14px 0 0;font-size:19px;line-height:1.2;color:var(--park-green)}article small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+article ul{list-style:none;margin:0;padding:0}article li{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}article li b{display:block;line-height:1.25}
+.limit{margin:8px 0 0!important;padding:8px 10px;background:var(--mist);font-size:16px}
+.flag{flex:none;min-width:52px;height:36px;padding:0 6px;border:solid var(--trail-red);border-width:8px 0;background:#fff;color:#111;font-size:15px;line-height:20px;font-weight:700;text-align:center}
+textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:8px}
+#copy{width:100%;border:0;border-radius:4px;background:var(--park-green);color:#fff;font-weight:600;margin-top:8px}
+@media(orientation:landscape) and (max-height:520px){#start{flex-direction:row}#start svg{width:42%;height:100vh}#start>div{overflow:auto;height:100vh}.sheet{max-height:86vh}#bar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#work.busy i{animation-duration:4s}}
+</style>
+</head>
+<body>
+<main id="start">
+  <svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 130 40 118 90 126 140 100 200 84 260 106 300 92 345 62 390 82V260H0Z" fill="#8BA9B5"/><path d="M0 170 60 138 110 92 150 44 176 26 214 52 250 92 300 118 340 146 390 164V260H0Z" fill="#6F8580"/><path d="M0 170 60 138 110 92 150 44 176 26 214 52 250 92 300 118 340 146 390 164" fill="none" stroke="#0B3D2E" stroke-width="9" stroke-linejoin="round"/><path d="M0 170 60 138 110 92 150 44 176 26 214 52 250 92 300 118 340 146 390 164" fill="none" stroke="#4DFF88" stroke-width="4" stroke-linejoin="round"/><path d="M0 214 80 192 160 212 240 200 320 214 390 198V260H0Z" fill="#2A4634"/></svg>
+  <select id="lang" data-a="lang"></select>
+  <div>
+    <h1 data-t="title"></h1>
+    <p data-t="intro"></p>
+    <p id="msg" role="alert"></p>
+    <button id="go" data-t="go"></button>
+    <p class="s" style="margin-top:12px" data-t="ask"></p>
+    <p class="s" data-t="by"></p>
+    <p class="s"><a href="panorama.html" data-t="pano" style="color:var(--yellow)"></a></p>
+  </div>
+</main>
+<section id="live" hidden>
+  <video id="v" playsinline muted autoplay></video>
+  <canvas id="over"></canvas>
+  <div id="names"></div>
+  <div id="bar"><div id="work"><i></i></div><div role="status"><b id="say"></b><span id="more"></span></div><button id="info" data-t="data"></button></div>
+</section>
+<section id="peak" class="sheet" role="dialog" aria-labelledby="pName" tabindex="-1" hidden><div><h2 id="pName"></h2><p id="pFacts"></p></div><button class="shut" data-a="close">×</button><article id="card"></article></section>
+<section id="test" class="sheet" role="dialog" aria-labelledby="tName" tabindex="-1" hidden><div><h2 id="tName" data-t="data"></h2></div><button class="shut" data-a="close">×</button><article><p data-t="dataNote"></p><textarea id="log" readonly aria-labelledby="tName"></textarea><button id="copy" data-t="copy"></button>
+<p style="margin-top:14px"><small>Peaks, trails: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>. Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</small></p></article></section>
+<script src="match.js"></script>
+<script src="track.js"></script>
+<script src="words.js"></script>
+<script src="card.js"></script>
+<script src="live.js"></script>
+</body>
+</html>

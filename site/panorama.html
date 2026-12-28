@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Panorama dei monti</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Titillium Web';font-weight:400;font-display:swap;src:url(f/tw400.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:600;font-display:swap;src:url(f/tw600.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:700;font-display:swap;src:url(f/tw700.woff2) format('woff2')}
+/* Park look, from park-look/tokens.css. app.js reads the panorama and map colours from here too. */
+:root{color-scheme:light dark;--park-green:#0B3D2E;--bear-yellow:#F7CB15;--pine:light-dark(#00796B,#5CC9B8);--trail-red:#C8102E;--mist:light-dark(#EEF3EE,#16261E);--ink:light-dark(#14241C,#EEF3EE);--soft:light-dark(#45574D,#AFC0B6);--line:light-dark(#CBD8D0,#2C4236);--bg:light-dark(#fff,#0C1712);--head:light-dark(#0B3D2E,#F7CB15);--sky:light-dark(#BCD7E3,#12251F);--font:'Titillium Web','Segoe UI',sans-serif;--radius:4px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--font);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;touch-action:manipulation}
+a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px max(16px,2vw);background:var(--park-green)}
+header :focus-visible{outline-color:var(--bear-yellow)}
+h1{font-weight:700;font-size:32px;line-height:1.1;margin:0;flex:1 1 260px;color:var(--bear-yellow)}
+#find{position:relative;flex:1 1 280px;max-width:460px}
+#q{width:100%;height:46px;font-size:17px;padding:0 14px;border:0;border-radius:var(--radius);background:var(--bg)}
+#q::placeholder{color:var(--soft);opacity:1}
+#lang{order:0;height:44px;padding:0 10px;border:1px solid var(--bear-yellow);border-radius:var(--radius);background:var(--park-green);color:#fff;font-weight:600;cursor:pointer}
+#places{display:flex;flex-wrap:wrap;gap:8px;flex:1 0 100%}#places button{border:1px solid #7FA596;border-radius:var(--radius);background:none;color:#fff;padding:0 12px}#places button:hover{border-color:var(--bear-yellow)}#places #mine{background:var(--bear-yellow);border-color:var(--bear-yellow);color:#0B3D2E;font-weight:700}
+#hits{position:absolute;z-index:5;top:50px;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);max-height:330px;overflow:auto}
+#hits button{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 14px;text-align:left}
+#hits button:hover,#hits button.on,#list button:hover,#list button.on{background:var(--mist)}
+#hits span{color:var(--soft);text-align:right}#hits p{margin:0;padding:12px 14px;color:var(--soft)}
+#view{position:relative;height:clamp(380px,60vh,760px);background:var(--sky);overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#pano{touch-action:pan-y;cursor:grab}
+#tools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
+#tools button,#zoom button{min-width:44px;border:0;border-radius:var(--radius);background:var(--bg);color:var(--head);font-weight:700;padding:0 12px}
+#wait{position:absolute;left:0;right:0;bottom:0;padding:12px max(16px,2vw) 14px;background:var(--bg);font-weight:600}
+#wait i{display:block;height:4px;margin-top:8px;background:var(--pine);width:0}
+#sel{margin:0;padding:12px max(16px,2vw);background:var(--mist);min-height:50px}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding:20px max(16px,2vw) 8px}
+h2{font-weight:700;font-size:22px;line-height:1.15;margin:0 0 4px;color:var(--head)}
+main p{margin:0 0 10px;color:var(--soft)}
+#mapbox{position:relative;height:440px;overflow:hidden;border-radius:var(--radius);background:var(--sky)}
+#map{touch-action:none;cursor:crosshair}#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#list{height:440px;overflow:auto;border-top:2px solid var(--head)}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 4px;text-align:left}
+#list b{font-weight:600}#list .more b{color:var(--head);font-weight:700}#list .more b::after{content:'';display:inline-block;margin-left:8px;border:6px solid transparent;border-bottom:10px solid var(--pine);border-top:0}
+#list span{text-align:right;font-variant-numeric:tabular-nums}
+#peak{position:fixed;z-index:9;right:20px;bottom:20px;width:400px;max-height:min(70vh,640px);display:flex;flex-direction:column;background:var(--bg);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 28px rgba(8,30,22,.38);animation:rise .22s ease-out}
+#peak:focus{outline:0}
+@keyframes rise{from{transform:translateY(40px)}}
+#peak>div{background:var(--park-green);color:#fff;padding:14px 64px 16px 20px}
+#peak h2{color:var(--bear-yellow);font-size:28px}#peak>div p{margin:2px 0 0;font-size:18px}
+#shut{position:absolute;right:8px;top:8px;width:44px;border:0;background:none;color:#fff;font-size:28px;line-height:1}#shut:focus-visible{outline-color:var(--bear-yellow)}
+#more{overflow:auto;padding:16px 20px 18px}#more:empty{display:none}
+#more p{margin:0 0 12px}#more h3{margin:14px 0 0;font-size:19px;line-height:1.2;color:var(--head)}#more small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+#more ul{list-style:none;margin:0;padding:0}#more li{display:flex;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}#more li b{display:block;line-height:1.25}
+.limit{margin:8px 0 0!important;padding:8px 10px;background:var(--mist);font-size:16px}
+.flag{flex:none;min-width:52px;height:36px;padding:0 6px;border:solid var(--trail-red);border-width:8px 0;background:#fff;color:#111;font-size:15px;line-height:20px;font-weight:700;text-align:center}
+footer{padding:12px max(16px,2vw) 28px;color:var(--soft);font-size:15px}footer p{margin:0 0 6px;max-width:100ch}footer a{color:inherit}
+@media(max-width:760px){h1{font-size:28px;flex-basis:0}#find{flex-basis:100%;max-width:none}#places button{padding:0 9px;font-size:16px}#places #mine{flex:1 0 100%}main{grid-template-columns:minmax(0,1fr)}#mapbox{height:340px}#list{height:auto;max-height:420px}#peak{left:0;right:0;bottom:0;width:auto;max-height:48vh;border-radius:var(--radius) var(--radius) 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){#peak{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Panorama dei monti</h1>
+  <select id="lang" data-a="lang" aria-label="Lingua"></select>
+  <div id="find">
+    <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" data-a="aFind">
+    <div id="hits" hidden></div>
+  </div>
+  <div id="places"><button id="mine" data-t="mine" hidden></button></div>
+</header>
+<div id="view">
+  <canvas id="pano" tabindex="0" role="img" data-a="aPano"></canvas>
+  <div id="tools">
+    <button id="tall" data-a="aTall"></button>
+    <button id="out" data-a="aOut">−</button><button id="in" data-a="aIn">+</button>
+  </div>
+  <div id="wait" role="status"><span id="waitText">Carico il terreno…</span><i id="bar"></i></div>
+</div>
+<p id="sel"></p>
+<main>
+  <section>
+    <h2 data-t="stand">Dove sei</h2><p id="hint"></p>
+    <div id="mapbox"><canvas id="map" role="img" data-a="aMap"></canvas>
+      <div id="zoom"><button id="mapIn" data-a="aMapIn">+</button><button id="mapOut" data-a="aMapOut">−</button></div></div>
+  </section>
+  <section><h2 data-t="inview">Cime in questa vista</h2><p id="count"></p><div id="list"></div></section>
+</main>
+<section id="peak" role="dialog" aria-labelledby="pName" tabindex="-1" hidden>
+  <div><h2 id="pName"></h2><p id="pFacts"></p></div><button id="shut" data-a="shut">×</button>
+  <article id="more"></article>
+</section>
+<footer>
+  <p data-t="how"></p>
+  <p><a href="./" data-t="camera"></a></p>
+  <p><span data-t="data"></span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>. <span lang="en">Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</span></p>
+</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

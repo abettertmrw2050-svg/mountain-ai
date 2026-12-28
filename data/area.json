@@ -1,0 +1,75 @@
+{
+ "checked": "2026-12-27",
+ "activities": [
+  {
+   "type": "visit",
+   "text": {
+    "it": "Centro visita di Pescasseroli: museo naturalistico, animali del parco e giardino appenninico.",
+    "en": "Pescasseroli visitor centre: natural history museum, park animals and Apennine garden."
+   },
+   "url": "https://www.italia.it/it/abruzzo/pescasseroli/musei/centro-visita-di-pescasseroli",
+   "season": null,
+   "checked": "2026-12-27"
+  },
+  {
+   "type": "visit",
+   "text": {
+    "it": "Centro del Lupo a Civitella Alfedena: museo e area faunistica.",
+    "en": "Wolf centre in Civitella Alfedena: museum and wildlife enclosure."
+   },
+   "url": "https://www.italia.it/it/abruzzo/civitella-alfedena/musei/centro-visite-del-lupo",
+   "season": null,
+   "checked": "2026-12-27"
+  },
+  {
+   "type": "snowshoe",
+   "text": {
+    "it": "Ciaspolata facile nella Difesa di Pescasseroli: circa 3 ore, adatta a chi comincia.",
+    "en": "Easy snowshoe walk in the Difesa di Pescasseroli forest: about 3 hours, suitable for beginners."
+   },
+   "url": "https://www.wildlifeadventures.it/it/esperienze/i-boschi-della-difesa-di-pescasseroli-con-le-ciaspole",
+   "season": "winter",
+   "checked": "2026-12-27"
+  }
+ ],
+ "rules_unconfirmed": {
+  "note": "From the 2022 park regulation text, whose resolution number and date are blank. The Park Plan got its last regional approval on 30 July 2026, but no source says this regulation is in force. Do not show as current rules.",
+  "source": "https://www.regione.lazio.it/sites/default/files/PIANO_PNALM_2022/PNALM_Piano%20del%20Parco%20-%20Regolamento.pdf",
+  "items": [
+   "Zones A and B: stay on authorised trails",
+   "Dogs: banned in zone A; on a leash, with a muzzle and on listed routes only in zone B",
+   "Bikes and horses: banned in zone A; listed routes only in zone B",
+   "No walking in zones A and B from 22:00 until an hour before dawn",
+   "No bivouacking; camping in authorised areas only",
+   "Drones need park authorisation",
+   "C5 and B4 closed from the first Saturday of August to the third Sunday of September"
+  ]
+ },
+ "sources": [
+  {
+   "what": "Trail routes, start and end points, CAI difficulty, length, ascent, time, huts",
+   "source": "OpenStreetMap: planet file 2026-12-21 for routes, Overture Maps 2026-12-16.0 for path geometry and huts",
+   "licence": "ODbL 1.0",
+   "reuse": "yes",
+   "credit": "© OpenStreetMap contributors, linked to https://www.openstreetmap.org/copyright; Overture Maps Foundation"
+  },
+  {
+   "what": "Second difficulty value (difficulty_park_list)",
+   "source": "https://www.viaggiando-italia.it/sentieri-nel-parco-nazionale-dabruzzo-lazio-e-molise-ecco-lelenco-completo-con-i-dettagli/",
+   "licence": "none stated",
+   "reuse": "single facts used for comparison; ask the park before copying the list"
+  },
+  {
+   "what": "Activities and access limits",
+   "source": "linked on each record",
+   "licence": "none stated or all rights reserved",
+   "reuse": "our own short wording plus a link; no text or photos copied"
+  },
+  {
+   "what": "Park website (trail pages)",
+   "source": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+   "licence": "© Ente Parco",
+   "reuse": "link only; the site blocks automated reading of its trail pages"
+  }
+ ]
+}

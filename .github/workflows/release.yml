@@ -1,0 +1,55 @@
+# Every change is checked. A change on main that passes is released and gets a tag.
+# To go back: Actions > Checks and release > Run workflow, and enter an earlier tag, such as release-12.
+name: Checks and release
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version: { description: Tag of the version to put online, required: true }
+permissions: { contents: read }
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { test: [content, tracker, panorama, recognition, pages] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ inputs.version || github.sha }}", persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - if: matrix.test == 'recognition'
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: node tests/${{ matrix.test }}.js
+  release:
+    needs: checks
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ inputs.version || github.sha }}" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::Not released. The secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set."
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        name: Put online and confirm
+        run: |
+          npm ci
+          git rev-parse HEAD > site/version.txt
+          npx wrangler deploy | tee out.txt
+          url=$(grep -oE 'https://[^ ]+\.workers\.dev' out.txt | head -1)
+          for i in 1 2 3 4 5 6; do sleep 10; [ "$(curl -fsS "$url/version.txt")" = "$(cat site/version.txt)" ] && echo "Online: $url" && exit 0; done
+          echo "::error::The new version did not appear at $url"; exit 1
+      - if: env.CLOUDFLARE_API_TOKEN != '' && github.event_name == 'push'
+        name: Tag the release
+        run: git tag "release-${{ github.run_number }}" && git push origin "release-${{ github.run_number }}"

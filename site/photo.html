@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridge match test</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Titillium Web';font-weight:400;font-display:swap;src:url(f/tw400.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:600;font-display:swap;src:url(f/tw600.woff2) format('woff2')}
+@font-face{font-family:'Titillium Web';font-weight:700;font-display:swap;src:url(f/tw700.woff2) format('woff2')}
+:root{color-scheme:light dark;--park-green:#0B3D2E;--yellow:#F7CB15;--pine:light-dark(#00796B,#5CC9B8);--mist:light-dark(#EEF3EE,#16261E);--ink:light-dark(#14241C,#EEF3EE);--soft:light-dark(#45574D,#AFC0B6);--line:light-dark(#CBD8D0,#2C4236);--bg:light-dark(#fff,#0C1712);--head:light-dark(#0B3D2E,#F7CB15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Titillium Web','Segoe UI',sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{min-height:44px;cursor:pointer}a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:12px max(16px,2vw);background:var(--park-green);color:#fff}
+h1{flex:1 1 240px;margin:0;font-size:32px;line-height:1.1;color:var(--yellow)}
+#pick{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;background:var(--yellow);color:#14241C;font-weight:700;cursor:pointer}
+#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+#pick{outline:3px solid #fff;outline-offset:2px}
+#shoot{min-height:46px;padding:0 18px;border:2px solid var(--yellow);border-radius:4px;background:none;color:#fff;font-weight:700}
+#stage{position:relative;background:#0B1712;display:grid;place-items:center}
+#view{display:block;max-width:100%}
+#state{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:12px max(16px,2vw);background:var(--mist);min-height:52px}
+#state b{font-size:20px;color:var(--head)}#state i{display:block;flex:1 0 100%;height:4px;background:var(--pine);width:0}
+#where{padding:14px max(16px,2vw);border-bottom:1px solid var(--line)}#where p{margin:0 0 8px}
+#where form{display:flex;flex-wrap:wrap;gap:8px}#q{flex:1 1 220px;height:46px;font-size:17px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+#where button,#copy{border:0;border-radius:4px;background:var(--park-green);color:#fff;font-weight:600;padding:0 16px}
+#strip{display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,2vw)}
+#strip button{flex:none;width:136px;padding:0;border:2px solid transparent;border-radius:4px;background:none;text-align:left;font-size:14px;line-height:1.25}
+#strip button.on{border-color:var(--pine)}#strip img{display:block;width:132px;height:88px;object-fit:cover;border-radius:2px}#strip span{display:block;padding:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:12px max(16px,2vw) 24px}
+h2{margin:0 0 8px;font-size:22px;line-height:1.15;color:var(--head)}main p{margin:0 0 12px;max-width:64ch}
+ul{list-style:none;margin:0 0 12px;padding:0}li{padding:7px 0;border-bottom:1px solid var(--line)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.r b{font-size:20px;color:var(--head)}
+#help{display:flex;gap:10px;align-items:center;min-height:44px;margin:0 0 6px;font-weight:600}#aid{width:24px;height:24px;flex:none;accent-color:var(--park-green)}
+footer{padding:14px max(16px,2vw) 28px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><h1>Ridge match test</h1><input type="file" id="file" accept="image/jpeg,image/png"><label for="file" id="pick">Use my photo</label><input type="file" id="cam" accept="image/*" capture="environment" hidden><button id="shoot" hidden>Take a photo here</button></header>
+<div id="stage"><canvas id="view"></canvas></div>
+<div id="state" aria-live="polite"><b id="say">Loading</b><span id="more"></span><i id="bar"></i></div>
+<div id="where" hidden>
+  <p id="why"></p>
+  <form id="place"><input id="q" list="towns" placeholder="Town, or 41.5869, 13.5735" autocomplete="off" aria-label="Where the photo was taken"><datalist id="towns"></datalist><button>Match from here</button><button type="button" id="here" hidden>I’m still there: use my position</button></form>
+</div>
+<div id="strip" aria-label="Sample photos"></div>
+<main>
+  <section><h2>This photo</h2><label id="help"><input type="checkbox" id="aid" checked> <span id="aidtext"></span></label><ul id="checks"></ul><p id="note"></p><button id="copy" hidden>Copy these results</button></section>
+  <section><h2>Test results so far</h2><ul id="score"></ul>
+  <p>The compass limits were tightened on 28 December after four wrong greens on photos from other cameras. Compass and tilt were simulated, with errors like those measured on phones. No real phone has been tested. The photos on this page are examples, not the test, and most were picked because they work.</p></section>
+</main>
+<footer id="credits"></footer>
+<script src="photo.js"></script>
+</body>
+</html>
