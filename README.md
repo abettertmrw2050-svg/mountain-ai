@@ -29,7 +29,7 @@ Position and pictures are processed on the phone and are not sent. The host can 
 - **Recognition:** at least 11 of 16 sample photos are recognised, and no wrong place or direction is ever confirmed.
 - **Pages:** every page opens without errors, and the camera page works on a simulated phone.
 
-Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag.
+Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag. Releases go to Cloudflare and need the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Not proven yet
 
