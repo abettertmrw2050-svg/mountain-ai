@@ -144,7 +144,7 @@ function found(raw, w, h, t) {
   const p = { ...track.real(raw, shown), f: focal(shown.f) }, n = ground.a.length, half = Math.min(80, Math.atan(Math.hypot(w, h) / 2 / p.f) / RAD), step = 360 / n, sweep = calm ? 1 : Math.min(1, (t - foundAt) / 450), good = [], rest = [];
   const from = Math.floor((p.yaw - half) / step), to = Math.ceil((p.yaw + half) / step);
   for (let i = from; i <= to; i += 3) { const a = ground.a[(i % n + n) % n], q = a === a ? M.project(p, w, h, i * step, a) : null, ok = q && track.knows(i * step) && (i - from) / (to - from) <= sweep; good.push(ok ? q : null); rest.push(ok ? null : q); }
-  ridge(rest, '#fffa', 1.5); ridge(good, '#0B3D2E', 7); ridge(good, '#4DFF88', 3.5);
+  ridge(rest, '#fffa', 1.5); ridge(good, '#225023', 7); ridge(good, '#4DFF88', 3.5);
   if (sweep < 1) return place([]);
   place(named(p), p, w, h, t);
 }
@@ -172,8 +172,8 @@ function place(list, p, w, h, t) {
   for (const l of labels) {
     const s = at(l.p); if (!s || s[0] < -20 || s[0] > w + 20) { l.e.style.visibility = 'hidden'; continue; }
     const x = Math.max(2, Math.min(w - l.w - 2, s[0] - l.w / 2)), y = l.up > 0 ? s[1] - l.up - l.h : s[1] - l.up, end = l.up > 0 ? y + l.h : y; l.e.style.visibility = ''; l.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    for (const wide of [4, 1.5]) { g.lineWidth = wide; g.strokeStyle = wide > 2 ? '#0B3D2E' : '#fff'; g.beginPath(); g.moveTo(s[0], end); g.lineTo(s[0], s[1]); g.stroke(); }
-    g.fillStyle = l.p.ridge ? '#4DFF88' : '#fff'; g.beginPath(); g.arc(s[0], s[1], 4, 0, 7); g.fill(); g.strokeStyle = '#0B3D2E'; g.lineWidth = 1.5; g.stroke();
+    for (const wide of [4, 1.5]) { g.lineWidth = wide; g.strokeStyle = wide > 2 ? '#225023' : '#fff'; g.beginPath(); g.moveTo(s[0], end); g.lineTo(s[0], s[1]); g.stroke(); }
+    g.fillStyle = l.p.ridge ? '#4DFF88' : '#fff'; g.beginPath(); g.arc(s[0], s[1], 4, 0, 7); g.fill(); g.strokeStyle = '#225023'; g.lineWidth = 1.5; g.stroke();
   }
 }
 

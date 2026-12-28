@@ -29,9 +29,9 @@ function size(c) {
 }
 
 /* ---------- panorama ---------- */
-const DAY = { sky: ['#8fbfd6', '#e3eff2'], near: [42, 70, 52], mid: [104, 137, 128], far: [178, 204, 212], foot: '#1d3527', ink: '#0B3D2E' };
+const DAY = { sky: ['#8fbfd6', '#e3eff2'], near: [58, 88, 46], mid: [118, 142, 118], far: [184, 204, 208], foot: '#2F4F26', ink: '#1E3A1C' };
 const NIGHT = { sky: ['#07130f', '#24463c'], near: [14, 27, 21], mid: [32, 56, 48], far: [62, 94, 86], foot: '#08110d', ink: '#EEF3EE' };
-const GREEN = '#0B3D2E', YELLOW = '#F7CB15';
+const GREEN = '#225023', YELLOW = '#F5E85A', BLACK = '#1D1D1B';     // name plates: black on yellow
 let horizon = 0;
 function draw() {
   const r = size(pano), W = pano.width, H = pano.height, C = dark() ? NIGHT : DAY, ppd = W / fov, up = ppd * stretch;
@@ -68,7 +68,7 @@ function draw() {
   labels(r, W, H, ppd, up, y0, C); compass(r, W, H, ppd, C);
 }
 const at = (p, W, ppd) => W / 2 + wrap(p.bearing - face) * ppd;
-const NAME = r => `700 ${15 * r}px 'Titillium Web','Segoe UI',sans-serif`, NUM = r => `400 ${15 * r}px 'Titillium Web','Segoe UI',sans-serif`;
+const NAME = r => `700 ${15 * r}px 'Monte Sans','Segoe UI',sans-serif`, NUM = r => `400 ${15 * r}px 'Monte Sans','Segoe UI',sans-serif`;
 const short = n => { const s = n.split(/ - | \(/)[0]; return s.length > 26 ? s.slice(0, 25) + '…' : s; };
 function labels(r, W, H, ppd, up, y0, C) {
   const gap = 27 * r, least = .5 * fov / 60, most = Math.max(8, Math.round(W / r / 62)), names = new Set();
@@ -79,7 +79,7 @@ function labels(r, W, H, ppd, up, y0, C) {
     if (p !== sel && p.weight < least) break;
     const x = at(p, W, ppd); if (x < 8 * r || x > W - 26 * r) continue;
     const n = short(p.name), y = y0 - p.angle * up; if (y > H - 64 * r) continue;      // below the picture or behind the buttons
-    pc.font = `700 ${15 * r}px 'Titillium Web','Segoe UI',sans-serif`; if (p !== sel && x + (pc.measureText(n + ' 0000 m').width + 6 * r) * .53 > W) continue;
+    pc.font = `700 ${15 * r}px 'Monte Sans','Segoe UI',sans-serif`; if (p !== sel && x + (pc.measureText(n + ' 0000 m').width + 6 * r) * .53 > W) continue;
     if (shown.some(s => Math.abs(s.x - x) < gap) || (names.has(n) && p !== sel)) continue;
     names.add(n); shown.push({ p, x, y, n });
   }
@@ -93,14 +93,14 @@ function labels(r, W, H, ppd, up, y0, C) {
     pc.beginPath(); pc.moveTo(s.x, s.y + r); pc.lineTo(s.x - 5 * r, s.y - 7 * r); pc.lineTo(s.x + 5 * r, s.y - 7 * r); pc.fill(); pc.shadowBlur = 0;
     pc.save(); pc.translate(s.x + 3 * r, base - 5 * r); pc.rotate(A);
     pc.font = NAME(r); const w = pc.measureText(s.n + ' ').width; pc.font = NUM(r); const all = w + 2 * r + pc.measureText(hs).width;
-    if (plate) { pc.fillStyle = GREEN; pc.fillRect(-6 * r, -16 * r, all + 12 * r, 22 * r); }
-    pc.font = NAME(r); pc.fillStyle = plate ? YELLOW : C.ink; pc.fillText(s.n, 0, 0);
-    pc.font = NUM(r); pc.fillStyle = plate ? '#fff' : C.ink; pc.fillText(hs, w + 2 * r, 0); pc.restore();
+    if (plate) { pc.fillStyle = YELLOW; pc.fillRect(-6 * r, -16 * r, all + 12 * r, 22 * r); }
+    pc.font = NAME(r); pc.fillStyle = plate ? BLACK : C.ink; pc.fillText(s.n, 0, 0);
+    pc.font = NUM(r); pc.fillStyle = plate ? BLACK : C.ink; pc.fillText(hs, w + 2 * r, 0); pc.restore();
     s.w = w; s.base = base;
   }
 }
 function compass(r, W, H, ppd, C) {
-  pc.font = `600 ${14 * r}px 'Titillium Web','Segoe UI',sans-serif`; pc.textAlign = 'center';
+  pc.font = `600 ${14 * r}px 'Monte Sans','Segoe UI',sans-serif`; pc.textAlign = 'center';
   const step = fov > 50 ? 15 : 5, N = L.letters;
   for (let b = Math.ceil((face - fov / 2) / step) * step; b <= face + fov / 2; b += step) {
     const x = W / 2 + (b - face) * ppd, k = (b % 360 + 360) % 360;
@@ -114,7 +114,7 @@ function compass(r, W, H, ppd, C) {
 function makeRelief() {
   const F = T.far, c = document.createElement('canvas'), D = dark(); c.width = F.w; c.height = F.h;
   const g = c.getContext('2d'), im = g.createImageData(F.w, F.h), p = im.data, d = F.d;
-  const sea = D ? [18, 37, 31] : [188, 215, 227], lo = D ? [28, 46, 38] : [226, 234, 222], hi = D ? [98, 124, 112] : [122, 142, 126];
+  const sea = D ? [18, 37, 31] : [201, 221, 228], lo = D ? [28, 46, 38] : [226, 234, 222], hi = D ? [98, 124, 112] : [122, 142, 126];
   for (let y = 0; y < F.h; y++) for (let x = 0; x < F.w; x++) {
     const i = y * F.w + x, o = i * 4, h = d[i]; p[o + 3] = 255;
     if (h <= 0) { p[o] = sea[0]; p[o + 1] = sea[1]; p[o + 2] = sea[2]; continue; }
@@ -128,7 +128,7 @@ function drawMap() {
   if (!T || !T.far) return;
   if (!relief || relief.D !== dark()) makeRelief();
   const r = size(map), W = map.width, H = map.height, z = mapView.z * r, D = relief.D;
-  mc.fillStyle = D ? '#12251f' : '#bcd7e3'; mc.fillRect(0, 0, W, H);
+  mc.fillStyle = D ? '#12251f' : '#c9dde4'; mc.fillRect(0, 0, W, H);
   const [x0, y0] = toMap(E.NORTH, E.WEST, r); mc.imageSmoothingEnabled = true;
   mc.drawImage(relief.c, x0, y0, 8 * z * KX, 5 * z);
   // Dim everything outside the pilot area.
@@ -137,11 +137,11 @@ function drawMap() {
   mc.fillStyle = D ? 'rgba(12,23,18,.6)' : 'rgba(255,255,255,.62)'; mc.fill('evenodd');
   if (spot) {
     const [x, y] = toMap(spot.lat, spot.lon, r), a = (face - fov / 2 - 90) * E.RAD, b = (face + fov / 2 - 90) * E.RAD, R = Math.max(70 * r, z * .45);
-    mc.fillStyle = 'rgba(247,203,21,.42)'; mc.beginPath(); mc.moveTo(x, y); mc.arc(x, y, R, a, b); mc.fill();
+    mc.fillStyle = 'rgba(245,232,90,.5)'; mc.beginPath(); mc.moveTo(x, y); mc.arc(x, y, R, a, b); mc.fill();
   }
-  const used = [], ink = D ? '#EEF3EE' : '#14241C', halo = D ? '#0C1712' : '#fff';
+  const used = [], ink = D ? '#EEF3EE' : '#2F352C', halo = D ? '#0C1712' : '#fff';
   const text = (s, x, y, bold) => {
-    mc.font = `${bold ? 700 : 500} ${14 * r}px 'Titillium Web','Segoe UI',sans-serif`; const w = mc.measureText(s).width;
+    mc.font = `${bold ? 700 : 500} ${14 * r}px 'Monte Sans','Segoe UI',sans-serif`; const w = mc.measureText(s).width;
     const box = [x - 4 * r, y - 14 * r, x + w + 4 * r, y + 6 * r];
     if (x + w > W || used.some(u => u[0] < box[2] && box[0] < u[2] && u[1] < box[3] && box[1] < u[3])) return false;
     used.push(box); mc.lineWidth = 3 * r; mc.lineJoin = 'round'; mc.strokeStyle = halo; mc.strokeText(s, x, y); mc.fillStyle = ink; mc.fillText(s, x, y); return true;

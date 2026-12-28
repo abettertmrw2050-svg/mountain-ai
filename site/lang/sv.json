@@ -30,7 +30,7 @@
 "none": "Inget hittades i de fem regionerna.",
 "hint": "Tryck på kartan för att flytta dig. Dra för att panorera.",
 "outside": "Den punkten ligger utanför området: Toscana, Umbrien, Marche, Lazio och Abruzzo.",
-"tap": "Tryck på en topp för att öppna den. Gröna etiketter har mer att läsa. Zooma in för att se mindre höjder.",
+"tap": "Tryck på en topp för att öppna den. Gula etiketter har mer att läsa. Zooma in för att se mindre höjder.",
 "blind": "Ingen namngiven topp syns härifrån: något i närheten skymmer sikten. Prova en högre punkt.",
 "start": "Läser in terrängen…",
 "part": "Läser in terrängen, del {a} av {b}",

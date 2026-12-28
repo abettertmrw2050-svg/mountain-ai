@@ -30,7 +30,7 @@
 "none": "Nothing found in the five regions.",
 "hint": "Tap the map to move. Drag to pan.",
 "outside": "That point is outside the area: Tuscany, Umbria, Marche, Lazio and Abruzzo.",
-"tap": "Tap a peak to open it. Green labels have more to read. Zoom in for smaller hills.",
+"tap": "Tap a peak to open it. Yellow labels have more to read. Zoom in for smaller hills.",
 "blind": "No named peaks visible from here. Something close by blocks the view. Try a point a little higher.",
 "start": "Loading the terrain…",
 "part": "Loading the terrain, part {a} of {b}",

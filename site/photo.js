@@ -29,17 +29,17 @@ function draw() {
   const all = [], good = [], rest = [];
   for (let i = 0; i < out.x.length; i++) { const p = [out.x[i], out.y[i]], ok = out.fit[i] > 0; all.push(p); good.push(ok ? p : null); rest.push(ok ? null : p); }
   if (!out.green) { stroke(all, '#0009', 4.5, [10, 7]); stroke(all, '#FFB020', 2.5, [10, 7]); return; }
-  stroke(rest, '#fff', 1.5); stroke(good, '#0B3D2E', 6); stroke(good, '#4DFF88', 3);
+  stroke(rest, '#fff', 1.5); stroke(good, '#225023', 6); stroke(good, '#4DFF88', 3);
   // Names: the ones that stand out most first, up to eight (five on a phone), never overlapping.
   const used = []; let n = 0; g.textBaseline = 'middle';
   for (const p of out.shown) {
-    const x = p.x * s, y = p.y * s; g.font = "700 15px 'Titillium Web',sans-serif"; const text = p.name, high2 = p.height ? (p.approx ? '~' : '') + p.height + ' m' : '', tw = g.measureText(text).width, bw = Math.max(tw, 44) + 14, bh = high2 ? 38 : 22;
+    const x = p.x * s, y = p.y * s; g.font = "700 15px 'Monte Sans',sans-serif"; const text = p.name, high2 = p.height ? (p.approx ? '~' : '') + p.height + ' m' : '', tw = g.measureText(text).width, bw = Math.max(tw, 44) + 14, bh = high2 ? 38 : 22;
     const bx = Math.max(2, Math.min(w - bw - 2, x - bw / 2)); let by = null;
     for (const t of [y - 26 - bh, y - 70 - bh, y - 114 - bh, y - 158 - bh, y - 10 - bh, y + 16, y + 60]) { if (t < 2 || t + bh > h - 2) continue; if (!used.some(u => bx < u[0] + u[2] + 4 && bx + bw + 4 > u[0] && t < u[1] + u[3] + 3 && t + bh + 3 > u[1])) { by = t; break; } }
     if (by === null) continue;
     used.push([bx, by, bw, bh]); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, by > y ? by : by + bh); g.lineTo(x, y); g.stroke();
-    g.fillStyle = '#0B3D2E'; g.fillRect(bx, by, bw, bh); g.fillStyle = '#F7CB15'; g.fillText(text, bx + 7, by + 12);
-    if (high2) { g.font = "400 13px 'Titillium Web',sans-serif"; g.fillStyle = '#fff'; g.fillText(high2, bx + 7, by + 28); }
+    g.fillStyle = '#F5E85A'; g.fillRect(bx, by, bw, bh); g.fillStyle = '#1D1D1B'; g.fillText(text, bx + 7, by + 12);
+    if (high2) { g.font = "400 13px 'Monte Sans',sans-serif"; g.fillText(high2, bx + 7, by + 28); }
     g.fillStyle = p.ridge ? '#4DFF88' : '#fff'; g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill();
     if (++n >= (w < 600 ? 5 : 8)) break;
   }

@@ -30,7 +30,7 @@
 "none": "Ningún resultado en las cinco regiones.",
 "hint": "Toca el mapa para moverte. Arrastra para desplazarlo.",
 "outside": "Ese punto está fuera de la zona: Toscana, Umbría, Marcas, Lacio y Abruzo.",
-"tap": "Toca una cima para abrir su ficha. Las etiquetas verdes tienen más información. Amplía para ver las colinas.",
+"tap": "Toca una cima para abrir su ficha. Las etiquetas amarillas tienen más información. Amplía para ver las colinas.",
 "blind": "Desde aquí no se ve ninguna cima con nombre: algo cercano tapa la vista. Prueba un punto más alto.",
 "start": "Cargando el terreno…",
 "part": "Cargando el terreno, parte {a} de {b}",

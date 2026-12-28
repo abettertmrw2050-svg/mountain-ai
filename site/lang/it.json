@@ -30,7 +30,7 @@
 "none": "Nessun risultato nelle cinque regioni.",
 "hint": "Tocca la mappa per spostarti. Trascina per scorrere.",
 "outside": "Quel punto è fuori dall’area: Toscana, Umbria, Marche, Lazio e Abruzzo.",
-"tap": "Tocca una cima per aprire la scheda. Le etichette verdi hanno più informazioni. Ingrandisci per vedere le colline.",
+"tap": "Tocca una cima per aprire la scheda. Le etichette gialle hanno più informazioni. Ingrandisci per vedere le colline.",
 "blind": "Da qui non si vede nessuna cima con un nome: qualcosa di vicino copre la vista. Prova un punto più alto.",
 "start": "Carico il terreno…",
 "part": "Carico il terreno, parte {a} di {b}",

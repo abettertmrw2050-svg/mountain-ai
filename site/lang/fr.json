@@ -30,7 +30,7 @@
 "none": "Aucun résultat dans les cinq régions.",
 "hint": "Touchez la carte pour vous déplacer. Faites glisser pour la parcourir.",
 "outside": "Ce point est hors de la zone : Toscane, Ombrie, Marches, Latium et Abruzzes.",
-"tap": "Touchez un sommet pour ouvrir sa fiche. Les étiquettes vertes en disent plus. Zoomez pour voir les collines.",
+"tap": "Touchez un sommet pour ouvrir sa fiche. Les étiquettes jaunes en disent plus. Zoomez pour voir les collines.",
 "blind": "Aucun sommet nommé n’est visible d’ici : quelque chose de proche cache la vue. Essayez un point plus haut.",
 "start": "Chargement du terrain…",
 "part": "Chargement du terrain, partie {a} sur {b}",
