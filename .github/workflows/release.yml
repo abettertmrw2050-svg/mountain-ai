@@ -44,6 +44,7 @@ jobs:
       - if: env.CLOUDFLARE_API_TOKEN != ''
         name: Put online and confirm
         run: |
+          set -o pipefail
           npm ci
           git rev-parse HEAD > site/version.txt
           npx wrangler deploy | tee out.txt
