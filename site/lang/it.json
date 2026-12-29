@@ -86,7 +86,8 @@
 "aMapOut": "Riduci la mappa",
 "near": "Vicino a {t}",
 "main": "La vetta principale, {h}, è nascosta dietro.",
-"camera": "Riconosci i monti con la fotocamera"
+"camera": "Riconosci i monti con la fotocamera",
+"recheck": "Un limite di accesso qui va ricontrollato. Prima di partire, verificare con il Parco."
 },
 "text": {}
 }

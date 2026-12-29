@@ -195,7 +195,7 @@ function card(p) {
   const item = (name, url, info, flag) => { const li = make('li'), d = make('div'), b = make('b'); b.append(link(name, url)); d.append(b); if (info) d.append(make('small', info)); if (flag) li.append(make('span', flag, 'flag')); li.append(d); return li; };
   const note = t => { const e = make('small', t); e.style.marginBottom = '4px'; return e; };
   // Closures come first. The page never says that a trail is open.
-  const limit = x => { const e = make('p', '', 'limit'); e.append(say(x.text.it), ' '); if (x.source) e.append(link(L.src, x.source)); return e; };
+  const limit = x => { const e = make('p', '', 'limit'); if (!(x.review_by >= new Date().toISOString().slice(0, 10))) { e.append(L.recheck + ' ', link(L.park, x.park_url)); return e; } e.append(say(x.text.it), ' '); if (x.source) e.append(link(L.src, x.source)); return e; };
   if (t.access && t.access.length) box.append(make('h3', L.limits), ...t.access.map(limit));
   const trail = r => { const li = item(r.name || r.ref, r.url, [L.grade[r.difficulty] || r.difficulty, r.length_km && (+r.length_km.toFixed(1)).toLocaleString(code) + ' km', r.ascent_m && Math.round(r.ascent_m) + ' ' + L.up, r.time_forward && r.time_forward.replace(/^0/, '') + '\u00a0h'].filter(Boolean).join(', '), r.ref); (r.restrictions || []).forEach(x => li.lastChild.append(limit(x))); return li; };
   const all = t.trails || [];

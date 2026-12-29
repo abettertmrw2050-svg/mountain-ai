@@ -1,0 +1,4455 @@
+{
+ "editor": [
+  {
+   "id": "import",
+   "role": "import",
+   "active": 0
+  }
+ ],
+ "source": [
+  {
+   "url": "http://montinvisibili.it/monte-la-rocca",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://cai.it/wp-content/uploads/2021/11/004.pdf",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://cai.it/wp-content/uploads/2021/11/005.pdf",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Monte_Cornacchia_(Abruzzi_Apennines)",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://fondoambiente.it/luoghi/frattura-di-scanno",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://fondoambiente.it/luoghi/val-cervara",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monte_Genzana",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monte_Greco",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monte_Marsicano",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monte_Petroso",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monte_Rotella",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monti_Marsicani",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikipedia.org/wiki/Monti_della_Meta",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://it.wikivoyage.org/wiki/Parco_nazionale_d%27Abruzzo,_Lazio_e_Molise",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://italy.liberationroute.com/pois/1206/battle-of-monte-marrone",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/154278/1_relazione_generale_paf_villavallelonga_2019.pdf",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%206%20-%20Le%20tipologie%20forestali.pdf",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://siviaggia.it/idee-di-viaggio/cosa-fare-cosa-vedere-monte-pratello-gita-abruzzo/195623/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://summitpost.org/monte-argatone/985935",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://summitpost.org/monte-petroso/151911",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.altromolise.it/parco-dabruzzo-accessi-regolati-su-tre-sentieri-dal-25-luglio",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.caifrosinone.it/D7/news/monte-forcellone-mainarde",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.faggetevetuste.it/en/faggeta/abruzzo-lazio-and-molise-national-park/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.gulliver.it/?p=175487",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.gulliver.it/?p=180595",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.gulliver.it/itinerari/godi-monte-da-passo-godi/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.ildolomiti.it/ambiente/2025/via-libera-solo-alle-escursioni-a-pagamento-con-le-guide-del-parco-numero-chiuso-su-alcuni-sentieri-per-tutelare-gli-orsi-massimo-10-persone-al-giorno",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.ilturista.info/guide/monte-pratello-montepratello-sciare-localita-sciistica-rivisondoli/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.isnews.it/2025/05/27/pnalm-troppi-curiosi-sentiero-chiuso-per-la-tutela-dellorso/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.italia.it/it/abruzzo/villetta-barrea",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.komoot.com/guide/573626/peaks-around-pescasseroli",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.montagna.tv/251341/la-meta-una-vetta-per-tre-regioni-e-per-esperti/amp/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.montagna.tv/263979/sul-monte-amaro-di-opi-tra-colori-dautunno-e-camosci/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.montagna.tv/266903/al-santuario-di-monte-tranquillo-nel-parco-nazionale-dabruzzo-lazio-e-molise/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.openstreetmap.org/copyright",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/10483235",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/10483255",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/10484563",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/10484603",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/14529221",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9311822",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9630600",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9630707",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9634556",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9635714",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9635730",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9678481",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9678696",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9682069",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9684183",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9684217",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9684220",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9684456",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9684463",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9684467",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9786746",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9796303",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9796817",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/relation/9796991",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/1081092514",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/1106456268",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/127628418",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/1394945409",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/170301807",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/333612100",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/340379211",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/438606193",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/530052478",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/648525223",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/648525347",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.openstreetmap.org/way/764637248",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.parcoabruzzo.it/iti_dettaglio.php?id_iti=1824",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4213",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4248",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6117",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6118",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors"
+  },
+  {
+   "url": "https://www.sciareapescasseroli.it/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.terremarsicane.it/atlante-marsica/itinerari-escursione-al-monte-turchio/",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.wildlifeadventures.it/it/esperienze/con-le-ciaspole-nella-valle-di-terraegna",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.wildlifeadventures.it/it/esperienze/il-monte-marsicano-tra-orsi-cervi-e-camosci",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.wildlifeadventures.it/it/esperienze/monte-amaro-di-opi-evoluzioni-ad-alta-quota",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.wildlifeadventures.it/it/esperienze/monte-meta-una-terrazza-su-tre-regioni",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.wildlifeadventures.it/it/magazine/escursioni-ciaspole-pescasseroli-inverno",
+   "licence": "Facts only, own words",
+   "credit": null
+  },
+  {
+   "url": "https://www.wildlifeadventures.it/it/rifugio-di-prato-rosso",
+   "licence": "Facts only, own words",
+   "credit": null
+  }
+ ],
+ "peak": [
+  {
+   "id": "n10077767211",
+   "name": "Toppe del Tesoro",
+   "height_m": 2140
+  },
+  {
+   "id": "n10077779346",
+   "name": "Monte Pratello",
+   "height_m": 2058
+  },
+  {
+   "id": "n12211132309",
+   "name": "Balzo della Chiesa",
+   "height_m": 2073
+  },
+  {
+   "id": "n1323033863",
+   "name": "Monte Amaro",
+   "height_m": 1862
+  },
+  {
+   "id": "n1324420110",
+   "name": "Monte della Corte",
+   "height_m": 2182
+  },
+  {
+   "id": "n1325281772",
+   "name": "M. La Navetta",
+   "height_m": 2011
+  },
+  {
+   "id": "n1325281787",
+   "name": "Monte Palombo",
+   "height_m": 2013
+  },
+  {
+   "id": "n1325310595",
+   "name": "Monte Godi",
+   "height_m": 2011
+  },
+  {
+   "id": "n1326615566",
+   "name": "Monte Mattone",
+   "height_m": 1809
+  },
+  {
+   "id": "n1326915538",
+   "name": "Serra Rocca Chiarano",
+   "height_m": 2262
+  },
+  {
+   "id": "n1327344943",
+   "name": "Monte Sterpi d'Alto",
+   "height_m": 1966
+  },
+  {
+   "id": "n1327345091",
+   "name": "Monte Capraro",
+   "height_m": 2100
+  },
+  {
+   "id": "n1330100338",
+   "name": "Serra del Campitello",
+   "height_m": 2026
+  },
+  {
+   "id": "n1336134376",
+   "name": "Monte Genzana",
+   "height_m": 2170
+  },
+  {
+   "id": "n1342727064",
+   "name": "Cima della Terratta",
+   "height_m": 2208
+  },
+  {
+   "id": "n1346849400",
+   "name": "Balzo di Ciotto",
+   "height_m": 1944
+  },
+  {
+   "id": "n1783623767",
+   "name": "Monte Greco",
+   "height_m": 2285
+  },
+  {
+   "id": "n1792964162",
+   "name": "Monte Cavallo",
+   "height_m": 2038
+  },
+  {
+   "id": "n1919933303",
+   "name": "Cima di Serra Matarazzo",
+   "height_m": 2007
+  },
+  {
+   "id": "n1919933314",
+   "name": "Monte San Nicola",
+   "height_m": 1900
+  },
+  {
+   "id": "n1930903441",
+   "name": "Monte Mare",
+   "height_m": 2020
+  },
+  {
+   "id": "n2365956252",
+   "name": "Monte La Meta",
+   "height_m": 2242
+  },
+  {
+   "id": "n2373126885",
+   "name": "Monte Tartaro",
+   "height_m": 2191
+  },
+  {
+   "id": "n2392713449",
+   "name": "Monte Altare",
+   "height_m": 2174
+  },
+  {
+   "id": "n2483200099",
+   "name": "Monte La Metuccia",
+   "height_m": 2105
+  },
+  {
+   "id": "n26863897",
+   "name": "Monte Marsicano",
+   "height_m": 2245
+  },
+  {
+   "id": "n26863932",
+   "name": "Monte Petroso",
+   "height_m": 2249
+  },
+  {
+   "id": "n26863954",
+   "name": "Monte Rotella",
+   "height_m": 2127
+  },
+  {
+   "id": "n2924714805",
+   "name": "Monte Marcolano",
+   "height_m": 1940
+  },
+  {
+   "id": "n2942145669",
+   "name": "Monte Marsicano EST",
+   "height_m": 2253
+  },
+  {
+   "id": "n2964342856",
+   "name": "Monte La Rocca",
+   "height_m": 1924
+  },
+  {
+   "id": "n3114739228",
+   "name": "Monte Forcellone",
+   "height_m": 2030
+  },
+  {
+   "id": "n3350656923",
+   "name": "Monte Marrone",
+   "height_m": 1805
+  },
+  {
+   "id": "n3377735593",
+   "name": "Monte Turchio",
+   "height_m": 1898
+  },
+  {
+   "id": "n3847041364",
+   "name": "Monte Cornacchia",
+   "height_m": 2003
+  },
+  {
+   "id": "n5169012308",
+   "name": "Serra della Terratta",
+   "height_m": 2163
+  },
+  {
+   "id": "n5830204965",
+   "name": "Coste dell'Altare",
+   "height_m": 2075
+  },
+  {
+   "id": "n6044116102",
+   "name": "Argatone",
+   "height_m": 2148
+  },
+  {
+   "id": "n6609105768",
+   "name": "Serra Traversa",
+   "height_m": 1865
+  },
+  {
+   "id": "n6609115957",
+   "name": "Serra del Re",
+   "height_m": 1808
+  },
+  {
+   "id": "n6609116005",
+   "name": "Monte Tranquillo",
+   "height_m": 1841
+  },
+  {
+   "id": "n7172784685",
+   "name": "Cima di Coppo dell'Orso",
+   "height_m": 1963
+  },
+  {
+   "id": "n7172870272",
+   "name": "Cima Re Magi o Serra delle Gravare",
+   "height_m": 1960
+  },
+  {
+   "id": "n7175103684",
+   "name": "Cima dei Tre Confini",
+   "height_m": 1992
+  },
+  {
+   "id": "n7454314581",
+   "name": "Monte delle Vitelle",
+   "height_m": 1846
+  },
+  {
+   "id": "n7519628612",
+   "name": "Montagna di Godi",
+   "height_m": 1951
+  },
+  {
+   "id": "n8123717075",
+   "name": "Punta Mazza",
+   "height_m": 1788
+  }
+ ],
+ "item": [
+  {
+   "id": "activity-n1323033863-1",
+   "kind": "activity",
+   "peak": "n1323033863",
+   "sort": 300
+  },
+  {
+   "id": "activity-n1325310595-1",
+   "kind": "activity",
+   "peak": "n1325310595",
+   "sort": 800
+  },
+  {
+   "id": "activity-n1327345091-1",
+   "kind": "activity",
+   "peak": "n1327345091",
+   "sort": 900
+  },
+  {
+   "id": "activity-n1342727064-1",
+   "kind": "activity",
+   "peak": "n1342727064",
+   "sort": 700
+  },
+  {
+   "id": "activity-n2365956252-1",
+   "kind": "activity",
+   "peak": "n2365956252",
+   "sort": 400
+  },
+  {
+   "id": "activity-n26863897-1",
+   "kind": "activity",
+   "peak": "n26863897",
+   "sort": 0
+  },
+  {
+   "id": "activity-n26863897-2",
+   "kind": "activity",
+   "peak": "n26863897",
+   "sort": 1
+  },
+  {
+   "id": "activity-n26863932-1",
+   "kind": "activity",
+   "peak": "n26863932",
+   "sort": 100
+  },
+  {
+   "id": "activity-n2942145669-1",
+   "kind": "activity",
+   "peak": "n2942145669",
+   "sort": 2200
+  },
+  {
+   "id": "activity-n6044116102-1",
+   "kind": "activity",
+   "peak": "n6044116102",
+   "sort": 1100
+  },
+  {
+   "id": "activity-n6044116102-2",
+   "kind": "activity",
+   "peak": "n6044116102",
+   "sort": 1101
+  },
+  {
+   "id": "activity-n7454314581-1",
+   "kind": "activity",
+   "peak": "n7454314581",
+   "sort": 1400
+  },
+  {
+   "id": "hut-n1324420110-w530052478",
+   "kind": "hut",
+   "peak": "n1324420110",
+   "sort": 1000
+  },
+  {
+   "id": "hut-n1325310595-w127628418",
+   "kind": "hut",
+   "peak": "n1325310595",
+   "sort": 800
+  },
+  {
+   "id": "hut-n1327345091-w170301807",
+   "kind": "hut",
+   "peak": "n1327345091",
+   "sort": 900
+  },
+  {
+   "id": "hut-n1342727064-w764637248",
+   "kind": "hut",
+   "peak": "n1342727064",
+   "sort": 700
+  },
+  {
+   "id": "hut-n2365956252-w1081092514",
+   "kind": "hut",
+   "peak": "n2365956252",
+   "sort": 400
+  },
+  {
+   "id": "hut-n2392713449-w170301807",
+   "kind": "hut",
+   "peak": "n2392713449",
+   "sort": 200
+  },
+  {
+   "id": "hut-n26863897-w530052478",
+   "kind": "hut",
+   "peak": "n26863897",
+   "sort": 0
+  },
+  {
+   "id": "hut-n26863932-w170301807",
+   "kind": "hut",
+   "peak": "n26863932",
+   "sort": 100
+  },
+  {
+   "id": "hut-n2942145669-w530052478",
+   "kind": "hut",
+   "peak": "n2942145669",
+   "sort": 2200
+  },
+  {
+   "id": "hut-n2964342856-w333612100",
+   "kind": "hut",
+   "peak": "n2964342856",
+   "sort": 1600
+  },
+  {
+   "id": "hut-n2964342856-w340379211",
+   "kind": "hut",
+   "peak": "n2964342856",
+   "sort": 1601
+  },
+  {
+   "id": "hut-n3114739228-w648525223",
+   "kind": "hut",
+   "peak": "n3114739228",
+   "sort": 1800
+  },
+  {
+   "id": "hut-n3114739228-w648525347",
+   "kind": "hut",
+   "peak": "n3114739228",
+   "sort": 1801
+  },
+  {
+   "id": "hut-n3377735593-w438606193",
+   "kind": "hut",
+   "peak": "n3377735593",
+   "sort": 1900
+  },
+  {
+   "id": "hut-n6044116102-w764637248",
+   "kind": "hut",
+   "peak": "n6044116102",
+   "sort": 1100
+  },
+  {
+   "id": "hut-n6609116005-w1394945409",
+   "kind": "hut",
+   "peak": "n6609116005",
+   "sort": 501
+  },
+  {
+   "id": "hut-n6609116005-w340379211",
+   "kind": "hut",
+   "peak": "n6609116005",
+   "sort": 500
+  },
+  {
+   "id": "hut-n7454314581-w1106456268",
+   "kind": "hut",
+   "peak": "n7454314581",
+   "sort": 1400
+  },
+  {
+   "id": "limit-1",
+   "kind": "limit",
+   "peak": null,
+   "sort": 0
+  },
+  {
+   "id": "limit-2",
+   "kind": "limit",
+   "peak": null,
+   "sort": 1
+  },
+  {
+   "id": "limit-3",
+   "kind": "limit",
+   "peak": null,
+   "sort": 2
+  },
+  {
+   "id": "limit-4",
+   "kind": "limit",
+   "peak": null,
+   "sort": 3
+  },
+  {
+   "id": "limit-5",
+   "kind": "limit",
+   "peak": null,
+   "sort": 4
+  },
+  {
+   "id": "note-n1324420110",
+   "kind": "note",
+   "peak": "n1324420110",
+   "sort": 1000
+  },
+  {
+   "id": "note-n1325281787",
+   "kind": "note",
+   "peak": "n1325281787",
+   "sort": 600
+  },
+  {
+   "id": "note-n1327345091",
+   "kind": "note",
+   "peak": "n1327345091",
+   "sort": 900
+  },
+  {
+   "id": "note-n1330100338",
+   "kind": "note",
+   "peak": "n1330100338",
+   "sort": 1300
+  },
+  {
+   "id": "note-n1792964162",
+   "kind": "note",
+   "peak": "n1792964162",
+   "sort": 2000
+  },
+  {
+   "id": "note-n1919933314",
+   "kind": "note",
+   "peak": "n1919933314",
+   "sort": 1700
+  },
+  {
+   "id": "note-n2373126885",
+   "kind": "note",
+   "peak": "n2373126885",
+   "sort": 1200
+  },
+  {
+   "id": "note-n2392713449",
+   "kind": "note",
+   "peak": "n2392713449",
+   "sort": 200
+  },
+  {
+   "id": "note-n26863932",
+   "kind": "note",
+   "peak": "n26863932",
+   "sort": 100
+  },
+  {
+   "id": "note-n2942145669",
+   "kind": "note",
+   "peak": "n2942145669",
+   "sort": 2200
+  },
+  {
+   "id": "note-n6044116102",
+   "kind": "note",
+   "peak": "n6044116102",
+   "sort": 1100
+  },
+  {
+   "id": "note-n6609116005",
+   "kind": "note",
+   "peak": "n6609116005",
+   "sort": 500
+  },
+  {
+   "id": "text-n10077767211",
+   "kind": "text",
+   "peak": "n10077767211",
+   "sort": 37
+  },
+  {
+   "id": "text-n10077779346",
+   "kind": "text",
+   "peak": "n10077779346",
+   "sort": 36
+  },
+  {
+   "id": "text-n12211132309",
+   "kind": "text",
+   "peak": "n12211132309",
+   "sort": 17
+  },
+  {
+   "id": "text-n1323033863",
+   "kind": "text",
+   "peak": "n1323033863",
+   "sort": 10
+  },
+  {
+   "id": "text-n1324420110",
+   "kind": "text",
+   "peak": "n1324420110",
+   "sort": 2
+  },
+  {
+   "id": "text-n1325281772",
+   "kind": "text",
+   "peak": "n1325281772",
+   "sort": 6
+  },
+  {
+   "id": "text-n1325281787",
+   "kind": "text",
+   "peak": "n1325281787",
+   "sort": 8
+  },
+  {
+   "id": "text-n1325310595",
+   "kind": "text",
+   "peak": "n1325310595",
+   "sort": 19
+  },
+  {
+   "id": "text-n1326615566",
+   "kind": "text",
+   "peak": "n1326615566",
+   "sort": 18
+  },
+  {
+   "id": "text-n1326915538",
+   "kind": "text",
+   "peak": "n1326915538",
+   "sort": 21
+  },
+  {
+   "id": "text-n1327344943",
+   "kind": "text",
+   "peak": "n1327344943",
+   "sort": 16
+  },
+  {
+   "id": "text-n1327345091",
+   "kind": "text",
+   "peak": "n1327345091",
+   "sort": 15
+  },
+  {
+   "id": "text-n1330100338",
+   "kind": "text",
+   "peak": "n1330100338",
+   "sort": 7
+  },
+  {
+   "id": "text-n1336134376",
+   "kind": "text",
+   "peak": "n1336134376",
+   "sort": 23
+  },
+  {
+   "id": "text-n1342727064",
+   "kind": "text",
+   "peak": "n1342727064",
+   "sort": 3
+  },
+  {
+   "id": "text-n1346849400",
+   "kind": "text",
+   "peak": "n1346849400",
+   "sort": 29
+  },
+  {
+   "id": "text-n1783623767",
+   "kind": "text",
+   "peak": "n1783623767",
+   "sort": 22
+  },
+  {
+   "id": "text-n1792964162",
+   "kind": "text",
+   "peak": "n1792964162",
+   "sort": 41
+  },
+  {
+   "id": "text-n1919933303",
+   "kind": "text",
+   "peak": "n1919933303",
+   "sort": 35
+  },
+  {
+   "id": "text-n1919933314",
+   "kind": "text",
+   "peak": "n1919933314",
+   "sort": 33
+  },
+  {
+   "id": "text-n1930903441",
+   "kind": "text",
+   "peak": "n1930903441",
+   "sort": 40
+  },
+  {
+   "id": "text-n2365956252",
+   "kind": "text",
+   "peak": "n2365956252",
+   "sort": 14
+  },
+  {
+   "id": "text-n2373126885",
+   "kind": "text",
+   "peak": "n2373126885",
+   "sort": 13
+  },
+  {
+   "id": "text-n2392713449",
+   "kind": "text",
+   "peak": "n2392713449",
+   "sort": 12
+  },
+  {
+   "id": "text-n2483200099",
+   "kind": "text",
+   "peak": "n2483200099",
+   "sort": 38
+  },
+  {
+   "id": "text-n26863897",
+   "kind": "text",
+   "peak": "n26863897",
+   "sort": 0
+  },
+  {
+   "id": "text-n26863932",
+   "kind": "text",
+   "peak": "n26863932",
+   "sort": 11
+  },
+  {
+   "id": "text-n26863954",
+   "kind": "text",
+   "peak": "n26863954",
+   "sort": 24
+  },
+  {
+   "id": "text-n2924714805",
+   "kind": "text",
+   "peak": "n2924714805",
+   "sort": 25
+  },
+  {
+   "id": "text-n2942145669",
+   "kind": "text",
+   "peak": "n2942145669",
+   "sort": 1
+  },
+  {
+   "id": "text-n2964342856",
+   "kind": "text",
+   "peak": "n2964342856",
+   "sort": 44
+  },
+  {
+   "id": "text-n3114739228",
+   "kind": "text",
+   "peak": "n3114739228",
+   "sort": 45
+  },
+  {
+   "id": "text-n3350656923",
+   "kind": "text",
+   "peak": "n3350656923",
+   "sort": 42
+  },
+  {
+   "id": "text-n3377735593",
+   "kind": "text",
+   "peak": "n3377735593",
+   "sort": 46
+  },
+  {
+   "id": "text-n3847041364",
+   "kind": "text",
+   "peak": "n3847041364",
+   "sort": 26
+  },
+  {
+   "id": "text-n5169012308",
+   "kind": "text",
+   "peak": "n5169012308",
+   "sort": 4
+  },
+  {
+   "id": "text-n5830204965",
+   "kind": "text",
+   "peak": "n5830204965",
+   "sort": 39
+  },
+  {
+   "id": "text-n6044116102",
+   "kind": "text",
+   "peak": "n6044116102",
+   "sort": 5
+  },
+  {
+   "id": "text-n6609105768",
+   "kind": "text",
+   "peak": "n6609105768",
+   "sort": 31
+  },
+  {
+   "id": "text-n6609115957",
+   "kind": "text",
+   "peak": "n6609115957",
+   "sort": 32
+  },
+  {
+   "id": "text-n6609116005",
+   "kind": "text",
+   "peak": "n6609116005",
+   "sort": 9
+  },
+  {
+   "id": "text-n7172784685",
+   "kind": "text",
+   "peak": "n7172784685",
+   "sort": 28
+  },
+  {
+   "id": "text-n7172870272",
+   "kind": "text",
+   "peak": "n7172870272",
+   "sort": 34
+  },
+  {
+   "id": "text-n7175103684",
+   "kind": "text",
+   "peak": "n7175103684",
+   "sort": 27
+  },
+  {
+   "id": "text-n7454314581",
+   "kind": "text",
+   "peak": "n7454314581",
+   "sort": 43
+  },
+  {
+   "id": "text-n7519628612",
+   "kind": "text",
+   "peak": "n7519628612",
+   "sort": 20
+  },
+  {
+   "id": "text-n8123717075",
+   "kind": "text",
+   "peak": "n8123717075",
+   "sort": 30
+  },
+  {
+   "id": "trail-n1323033863-9678696",
+   "kind": "trail",
+   "peak": "n1323033863",
+   "sort": 300
+  },
+  {
+   "id": "trail-n1325310595-10484563",
+   "kind": "trail",
+   "peak": "n1325310595",
+   "sort": 800
+  },
+  {
+   "id": "trail-n1325310595-10484603",
+   "kind": "trail",
+   "peak": "n1325310595",
+   "sort": 801
+  },
+  {
+   "id": "trail-n1327345091-9682069",
+   "kind": "trail",
+   "peak": "n1327345091",
+   "sort": 901
+  },
+  {
+   "id": "trail-n1327345091-9684217",
+   "kind": "trail",
+   "peak": "n1327345091",
+   "sort": 902
+  },
+  {
+   "id": "trail-n1327345091-9684467",
+   "kind": "trail",
+   "peak": "n1327345091",
+   "sort": 900
+  },
+  {
+   "id": "trail-n1330100338-9630600",
+   "kind": "trail",
+   "peak": "n1330100338",
+   "sort": 1300
+  },
+  {
+   "id": "trail-n1342727064-10483235",
+   "kind": "trail",
+   "peak": "n1342727064",
+   "sort": 700
+  },
+  {
+   "id": "trail-n1342727064-10483255",
+   "kind": "trail",
+   "peak": "n1342727064",
+   "sort": 701
+  },
+  {
+   "id": "trail-n1792964162-16153973",
+   "kind": "trail",
+   "peak": "n1792964162",
+   "sort": 2000
+  },
+  {
+   "id": "trail-n1792964162-16158396",
+   "kind": "trail",
+   "peak": "n1792964162",
+   "sort": 2002
+  },
+  {
+   "id": "trail-n1792964162-16158419",
+   "kind": "trail",
+   "peak": "n1792964162",
+   "sort": 2001
+  },
+  {
+   "id": "trail-n1919933314-16170574",
+   "kind": "trail",
+   "peak": "n1919933314",
+   "sort": 1701
+  },
+  {
+   "id": "trail-n1919933314-9796991",
+   "kind": "trail",
+   "peak": "n1919933314",
+   "sort": 1700
+  },
+  {
+   "id": "trail-n1930903441-9796879",
+   "kind": "trail",
+   "peak": "n1930903441",
+   "sort": 1500
+  },
+  {
+   "id": "trail-n2365956252-9684220",
+   "kind": "trail",
+   "peak": "n2365956252",
+   "sort": 400
+  },
+  {
+   "id": "trail-n2365956252-9684456",
+   "kind": "trail",
+   "peak": "n2365956252",
+   "sort": 401
+  },
+  {
+   "id": "trail-n2365956252-9796879",
+   "kind": "trail",
+   "peak": "n2365956252",
+   "sort": 402
+  },
+  {
+   "id": "trail-n2373126885-9684183",
+   "kind": "trail",
+   "peak": "n2373126885",
+   "sort": 1200
+  },
+  {
+   "id": "trail-n26863897-9630707",
+   "kind": "trail",
+   "peak": "n26863897",
+   "sort": 1
+  },
+  {
+   "id": "trail-n26863897-9678481",
+   "kind": "trail",
+   "peak": "n26863897",
+   "sort": 0
+  },
+  {
+   "id": "trail-n26863897-9796817",
+   "kind": "trail",
+   "peak": "n26863897",
+   "sort": 2
+  },
+  {
+   "id": "trail-n2942145669-9796817",
+   "kind": "trail",
+   "peak": "n2942145669",
+   "sort": 2200
+  },
+  {
+   "id": "trail-n2964342856-9635730",
+   "kind": "trail",
+   "peak": "n2964342856",
+   "sort": 1600
+  },
+  {
+   "id": "trail-n3114739228-16158396",
+   "kind": "trail",
+   "peak": "n3114739228",
+   "sort": 1800
+  },
+  {
+   "id": "trail-n3350656923-9684463",
+   "kind": "trail",
+   "peak": "n3350656923",
+   "sort": 2101
+  },
+  {
+   "id": "trail-n3350656923-9796879",
+   "kind": "trail",
+   "peak": "n3350656923",
+   "sort": 2100
+  },
+  {
+   "id": "trail-n3377735593-14529221",
+   "kind": "trail",
+   "peak": "n3377735593",
+   "sort": 1900
+  },
+  {
+   "id": "trail-n3377735593-9786746",
+   "kind": "trail",
+   "peak": "n3377735593",
+   "sort": 1901
+  },
+  {
+   "id": "trail-n6044116102-9796303",
+   "kind": "trail",
+   "peak": "n6044116102",
+   "sort": 1100
+  },
+  {
+   "id": "trail-n6609116005-9311822",
+   "kind": "trail",
+   "peak": "n6609116005",
+   "sort": 500
+  },
+  {
+   "id": "trail-n6609116005-9635714",
+   "kind": "trail",
+   "peak": "n6609116005",
+   "sort": 501
+  },
+  {
+   "id": "trail-n6609116005-9635730",
+   "kind": "trail",
+   "peak": "n6609116005",
+   "sort": 502
+  },
+  {
+   "id": "trail-n7454314581-9634556",
+   "kind": "trail",
+   "peak": "n7454314581",
+   "sort": 1400
+  }
+ ],
+ "version": [
+  {
+   "id": 1,
+   "item": "text-n26863897",
+   "body": "{\"text\": {\"it\": \"Domina la conca di Pescasseroli e Opi. Negli anni Settanta WWF e CAI fermarono un progetto di impianti di risalita, e nel 1976 il Parco si allargò fino a comprenderlo.\", \"en\": \"It towers over the Pescasseroli and Opi basin. In the 1970s WWF and the Italian Alpine Club stopped a ski lift project, and in 1976 the park was extended to include it.\", \"fr\": \"Il domine le bassin de Pescasseroli et d’Opi. Dans les années 1970, le WWF et le Club alpin italien ont arrêté un projet de remontées mécaniques, et en 1976 le parc s’est agrandi jusqu’à l’inclure.\", \"es\": \"Domina la cuenca de Pescasseroli y Opi. En los años setenta, WWF y el Club Alpino Italiano frenaron un proyecto de remontes, y en 1976 el parque se amplió hasta incluirlo.\", \"de\": \"Er beherrscht das Becken von Pescasseroli und Opi. In den 1970er-Jahren stoppten der WWF und der italienische Alpenverein ein Liftprojekt, und 1976 wurde der Park bis hierher erweitert.\", \"sv\": \"Berget reser sig över dalgången vid Pescasseroli och Opi. På 1970-talet stoppade WWF och den italienska alpklubben ett liftprojekt, och 1976 utvidgades parken så att berget kom med.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Marsicano\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 2,
+   "item": "text-n2942145669",
+   "body": "{\"text\": {\"it\": \"È il punto più alto del Marsicano, qualche metro sopra la cima da 2245 m che porta il nome del monte.\", \"en\": \"The highest point of the Marsicano, a few metres above the 2,245 m top that carries the mountain’s name.\", \"fr\": \"C’est le point le plus haut du Marsicano, quelques mètres au-dessus de la cime de 2245 m qui porte le nom de la montagne.\", \"es\": \"Es el punto más alto del Marsicano, unos metros por encima de la cima de 2245 m que lleva el nombre de la montaña.\", \"de\": \"Der höchste Punkt des Marsicano, wenige Meter über dem 2245 m hohen Gipfel, der den Namen des Berges trägt.\", \"sv\": \"Marsicanos högsta punkt, några meter över den 2245 m höga topp som bär bergets namn.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Marsicano\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 3,
+   "item": "text-n1324420110",
+   "body": "{\"text\": {\"it\": \"Chiude in alto la Val di Corte, che parte tra i prati, si stringe in una forra e si apre in un anfiteatro senza alberi. I boschi della valle ospitano orsi e cervi.\", \"en\": \"It closes the head of the Val di Corte, which starts among meadows, narrows into a gorge and opens into a treeless amphitheatre. The valley’s woods are home to bears and deer.\", \"fr\": \"Il ferme le haut du Val di Corte, qui commence parmi les prés, se resserre en gorge et s’ouvre en un amphithéâtre sans arbres. Les bois de la vallée abritent des ours et des cerfs.\", \"es\": \"Cierra por arriba el Val di Corte, que empieza entre prados, se estrecha en una garganta y se abre en un anfiteatro sin árboles. En los bosques del valle viven osos y ciervos.\", \"de\": \"Er schließt oben das Val di Corte ab, das zwischen Wiesen beginnt, sich zu einer Schlucht verengt und in einen baumlosen Kessel öffnet. In den Wäldern des Tals leben Bären und Hirsche.\", \"sv\": \"Berget stänger den övre änden av Val di Corte, som börjar bland ängar, smalnar till en ravin och öppnar sig i en trädlös gryta. I dalens skogar lever björnar och hjortar.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 4,
+   "item": "text-n1342727064",
+   "body": "{\"text\": {\"it\": \"Fa parte della Montagna Grande, la lunga cresta tra Pescasseroli e Scanno. Dalla cima si vede il Lago di Scanno.\", \"en\": \"Part of the Montagna Grande, the long ridge between Pescasseroli and Scanno. Lake Scanno can be seen from the top.\", \"fr\": \"Il fait partie de la Montagna Grande, la longue crête entre Pescasseroli et Scanno. Du sommet, on voit le lac de Scanno.\", \"es\": \"Forma parte de la Montagna Grande, la larga cresta entre Pescasseroli y Scanno. Desde la cima se ve el lago de Scanno.\", \"de\": \"Teil der Montagna Grande, des langen Kamms zwischen Pescasseroli und Scanno. Vom Gipfel sieht man den Lago di Scanno.\", \"sv\": \"En del av Montagna Grande, den långa kammen mellan Pescasseroli och Scanno. Från toppen ser man Scannosjön.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 5,
+   "item": "text-n5169012308",
+   "body": "{\"text\": {\"it\": \"Tratto della cresta della Montagna Grande, scavato da circhi glaciali: conche lasciate dai ghiacciai.\", \"en\": \"A stretch of the Montagna Grande ridge, carved by glacial cirques: hollows left by glaciers.\", \"fr\": \"Partie de la crête de la Montagna Grande, creusée de cirques glaciaires : des cuvettes laissées par les glaciers.\", \"es\": \"Tramo de la cresta de la Montagna Grande, excavado por circos glaciares: hondonadas que dejaron los glaciares.\", \"de\": \"Ein Abschnitt des Kamms der Montagna Grande, geprägt von Karen: Mulden, die Gletscher hinterlassen haben.\", \"sv\": \"En del av Montagna Grandes kam, formad av glaciärnischer: sänkor som glaciärerna lämnat efter sig.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 6,
+   "item": "text-n6044116102",
+   "body": "{\"text\": {\"it\": \"È la prosecuzione verso nord della Terratta, sulla cresta della Montagna Grande, a ovest del Lago di Scanno.\", \"en\": \"The northern continuation of the Terratta, on the Montagna Grande ridge, west of Lake Scanno.\", \"fr\": \"C’est le prolongement nord de la Terratta, sur la crête de la Montagna Grande, à l’ouest du lac de Scanno.\", \"es\": \"Es la continuación hacia el norte de la Terratta, en la cresta de la Montagna Grande, al oeste del lago de Scanno.\", \"de\": \"Die nördliche Fortsetzung der Terratta, auf dem Kamm der Montagna Grande westlich des Lago di Scanno.\", \"sv\": \"Terrattas fortsättning norrut, på Montagna Grandes kam väster om Scannosjön.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 7,
+   "item": "text-n1325281772",
+   "body": "{\"text\": {\"it\": \"Una delle cime della Montagna Grande, sulla cresta che scende a sud della Terratta verso la Serra del Campitello.\", \"en\": \"One of the tops of the Montagna Grande, on the ridge that runs south from the Terratta towards the Serra del Campitello.\", \"fr\": \"L’une des cimes de la Montagna Grande, sur la crête qui descend au sud de la Terratta vers la Serra del Campitello.\", \"es\": \"Una de las cimas de la Montagna Grande, en la cresta que baja al sur de la Terratta hacia la Serra del Campitello.\", \"de\": \"Einer der Gipfel der Montagna Grande, auf dem Kamm, der südlich der Terratta zur Serra del Campitello abfällt.\", \"sv\": \"En av topparna på Montagna Grande, på kammen som går söderut från Terratta mot Serra del Campitello.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 8,
+   "item": "text-n1330100338",
+   "body": "{\"text\": {\"it\": \"Tratto meridionale della cresta che dalla Terratta passa per la Navetta, tra Pescasseroli e Scanno.\", \"en\": \"The southern stretch of the ridge that runs from the Terratta over the Navetta, between Pescasseroli and Scanno.\", \"fr\": \"Partie sud de la crête qui va de la Terratta à la Serra del Campitello en passant par la Navetta, entre Pescasseroli et Scanno.\", \"es\": \"Tramo sur de la cresta que desde la Terratta pasa por la Navetta, entre Pescasseroli y Scanno.\", \"de\": \"Südlicher Abschnitt des Kamms, der von der Terratta über die Navetta führt, zwischen Pescasseroli und Scanno.\", \"sv\": \"Den södra delen av kammen som går från Terratta via Navetta, mellan Pescasseroli och Scanno.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 9,
+   "item": "text-n1325281787",
+   "body": "{\"text\": {\"it\": \"Sui suoi fianchi ci sono circhi glaciali e un sito di interesse paleontologico. È entrato nel Parco con l’ampliamento del 1976.\", \"en\": \"Its sides hold glacial cirques and a site of palaeontological interest. It joined the park with the 1976 extension.\", \"fr\": \"Ses flancs abritent des cirques glaciaires et un site d’intérêt paléontologique. Il est entré dans le parc avec l’agrandissement de 1976.\", \"es\": \"En sus laderas hay circos glaciares y un sitio de interés paleontológico. Entró en el parque con la ampliación de 1976.\", \"de\": \"An seinen Flanken liegen Kare und eine paläontologisch bedeutende Fundstelle. Seit der Erweiterung von 1976 gehört er zum Park.\", \"sv\": \"På sidorna finns glaciärnischer och en plats av paleontologiskt intresse. Berget kom med i parken vid utvidgningen 1976.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Palombo\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 10,
+   "item": "text-n6609116005",
+   "body": "{\"text\": {\"it\": \"Il nome verrebbe da «Tronchillo», per i suoi boschi. Più in basso c’è il santuario della Madonna Nera, nato come chiesa-rifugio nel XII secolo e ricostruito nel 1956 dopo il terremoto del 1915.\", \"en\": \"The name may come from “Tronchillo”, after its woods. Lower down stands the sanctuary of the Black Madonna, which began as a refuge church in the 12th century and was rebuilt in 1956 after the 1915 earthquake.\", \"fr\": \"Son nom viendrait de « Tronchillo », à cause de ses bois. Plus bas se trouve le sanctuaire de la Vierge noire, né comme église-refuge au XIIe siècle et reconstruit en 1956 après le séisme de 1915.\", \"es\": \"El nombre vendría de «Tronchillo», por sus bosques. Más abajo está el santuario de la Virgen Negra, que nació como iglesia refugio en el siglo XII y se reconstruyó en 1956 tras el terremoto de 1915.\", \"de\": \"Der Name soll von „Tronchillo“ kommen, wegen seiner Wälder. Weiter unten steht das Heiligtum der Schwarzen Madonna, im 12. Jahrhundert als Zufluchtskirche entstanden und nach dem Erdbeben von 1915 im Jahr 1956 wieder aufgebaut.\", \"sv\": \"Namnet ska komma från ”Tronchillo”, efter skogarna. Längre ner ligger den svarta madonnans helgedom, som började som en tillflyktskyrka på 1100-talet och byggdes upp igen 1956 efter jordbävningen 1915.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 11,
+   "item": "text-n1323033863",
+   "body": "{\"text\": {\"it\": \"È il Monte Amaro di Opi, da non confondere con quello della Maiella. Si affaccia sulla Val Fondillo e sulla valle del Sangro, e sui suoi prati ripidi è facile vedere i camosci.\", \"en\": \"This is the Monte Amaro of Opi, not to be confused with the one in the Maiella. It overlooks the Val Fondillo and the Sangro valley, and chamois are easy to spot on its steep meadows.\", \"fr\": \"C’est le Monte Amaro d’Opi, à ne pas confondre avec celui de la Maiella. Il donne sur le Val Fondillo et la vallée du Sangro, et l’on voit facilement des chamois sur ses prés raides.\", \"es\": \"Es el Monte Amaro de Opi, que no hay que confundir con el de la Maiella. Se asoma al Val Fondillo y al valle del Sangro, y en sus prados empinados es fácil ver rebecos.\", \"de\": \"Dies ist der Monte Amaro von Opi, nicht zu verwechseln mit dem der Maiella. Er blickt auf das Val Fondillo und das Sangro-Tal, und auf seinen steilen Wiesen sieht man leicht Gämsen.\", \"sv\": \"Det här är Opis Monte Amaro, inte att förväxla med det i Maiella. Det blickar ut över Val Fondillo och Sangrodalen, och på de branta ängarna är det lätt att få syn på gemser.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 12,
+   "item": "text-n26863932",
+   "body": "{\"text\": {\"it\": \"È la cima più alta dei Monti della Meta, al confine tra Abruzzo e Lazio. A est scende nella Val Cupella, scavata dai ghiacciai.\", \"en\": \"The highest top of the Monti della Meta, on the border between Abruzzo and Lazio. To the east it drops into the Val Cupella, carved by glaciers.\", \"fr\": \"C’est la plus haute cime des Monti della Meta, à la limite entre les Abruzzes et le Latium. À l’est, il descend dans le Val Cupella, creusé par les glaciers.\", \"es\": \"Es la cima más alta de los Monti della Meta, en el límite entre Abruzo y Lacio. Al este baja al Val Cupella, excavado por los glaciares.\", \"de\": \"Der höchste Gipfel der Monti della Meta, an der Grenze zwischen Abruzzen und Latium. Nach Osten fällt er ins Val Cupella ab, das Gletscher ausgeschürft haben.\", \"sv\": \"Den högsta toppen i Monti della Meta, på gränsen mellan Abruzzo och Lazio. Mot öster sluttar den ner i Val Cupella, som glaciärer har grävt ut.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Petroso\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 13,
+   "item": "text-n2392713449",
+   "body": "{\"text\": {\"it\": \"Sta sulla cresta rocciosa che parte dal Petroso e prosegue verso il Tartaro e la Meta.\", \"en\": \"It stands on the rocky ridge that starts at the Petroso and continues towards the Tartaro and the Meta.\", \"fr\": \"Il se trouve sur la crête rocheuse qui part du Petroso et continue vers le Tartaro et la Meta.\", \"es\": \"Está en la cresta rocosa que parte del Petroso y sigue hacia el Tartaro y la Meta.\", \"de\": \"Er steht auf dem Felskamm, der am Petroso beginnt und zum Tartaro und zur Meta weiterführt.\", \"sv\": \"Toppen ligger på klippkammen som börjar vid Petroso och fortsätter mot Tartaro och Meta.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 14,
+   "item": "text-n2373126885",
+   "body": "{\"text\": {\"it\": \"Si riconosce dalla forma a triangolo, tra il Petroso e la Meta. Dalla cima si vede la Valle di Canneto.\", \"en\": \"Known by its triangular shape, between the Petroso and the Meta. The Canneto valley can be seen from the top.\", \"fr\": \"On le reconnaît à sa forme de triangle, entre le Petroso et la Meta. Du sommet, on voit la vallée de Canneto.\", \"es\": \"Se reconoce por su forma de triángulo, entre el Petroso y la Meta. Desde la cima se ve el valle de Canneto.\", \"de\": \"Man erkennt ihn an seiner Dreiecksform, zwischen dem Petroso und der Meta. Vom Gipfel sieht man das Tal von Canneto.\", \"sv\": \"Känns igen på sin triangelform, mellan Petroso och Meta. Från toppen ser man Cannetodalen.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 15,
+   "item": "text-n2365956252",
+   "body": "{\"text\": {\"it\": \"Qui si incontrano Abruzzo, Lazio e Molise. Dal vicino Passo dei Monaci si andava dall’abbazia di Montecassino a quella di San Vincenzo al Volturno. Nelle giornate limpide si vede il Vesuvio.\", \"en\": \"Abruzzo, Lazio and Molise meet here. The nearby Passo dei Monaci was the way from the abbey of Montecassino to that of San Vincenzo al Volturno. On clear days you can see Vesuvius.\", \"fr\": \"Les Abruzzes, le Latium et le Molise se rejoignent ici. Par le Passo dei Monaci, tout proche, on allait de l’abbaye du Mont-Cassin à celle de San Vincenzo al Volturno. Par temps clair, on voit le Vésuve.\", \"es\": \"Aquí se encuentran Abruzo, Lacio y Molise. Por el cercano Passo dei Monaci se iba de la abadía de Montecassino a la de San Vincenzo al Volturno. En los días claros se ve el Vesubio.\", \"de\": \"Hier treffen sich die Abruzzen, Latium und Molise. Über den nahen Passo dei Monaci ging man von der Abtei Montecassino zu der von San Vincenzo al Volturno. An klaren Tagen sieht man den Vesuv.\", \"sv\": \"Här möts Abruzzo, Lazio och Molise. Över det närliggande Passo dei Monaci gick man från klostret Montecassino till klostret San Vincenzo al Volturno. Klara dagar ser man Vesuvius.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 16,
+   "item": "text-n1327345091",
+   "body": "{\"text\": {\"it\": \"Una delle cime sopra la Camosciara, l’anfiteatro di calcare e dolomia che prende il nome dai camosci.\", \"en\": \"One of the tops above the Camosciara, the limestone and dolomite amphitheatre named after the chamois.\", \"fr\": \"L’une des cimes au-dessus de la Camosciara, l’amphithéâtre de calcaire et de dolomie qui tire son nom des chamois.\", \"es\": \"Una de las cimas sobre la Camosciara, el anfiteatro de caliza y dolomía que toma su nombre de los rebecos.\", \"de\": \"Einer der Gipfel über der Camosciara, dem Kessel aus Kalk und Dolomit, der nach den Gämsen benannt ist.\", \"sv\": \"En av topparna ovanför Camosciara, grytan av kalksten och dolomit som fått sitt namn av gemserna.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 17,
+   "item": "text-n1327344943",
+   "body": "{\"text\": {\"it\": \"Chiude l’anfiteatro della Camosciara, tra boschi di faggio e pino nero. Le sue conche sono opera di antichi ghiacciai.\", \"en\": \"It closes the Camosciara amphitheatre, among beech and black pine woods. Its hollows are the work of ancient glaciers.\", \"fr\": \"Il ferme l’amphithéâtre de la Camosciara, parmi les bois de hêtres et de pins noirs. Ses cuvettes sont l’œuvre d’anciens glaciers.\", \"es\": \"Cierra el anfiteatro de la Camosciara, entre bosques de hayas y pino negro. Sus hondonadas son obra de antiguos glaciares.\", \"de\": \"Er schließt den Kessel der Camosciara ab, zwischen Buchen- und Schwarzkiefernwäldern. Seine Mulden sind das Werk alter Gletscher.\", \"sv\": \"Berget avslutar Camosciaras gryta, bland bok- och svarttallsskog. Sänkorna är forntida glaciärers verk.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 18,
+   "item": "text-n12211132309",
+   "body": "{\"text\": {\"it\": \"Fa parte delle balze rocciose della Camosciara, territorio del camoscio appenninico.\", \"en\": \"Part of the rocky cliffs of the Camosciara, home of the Apennine chamois.\", \"fr\": \"Il fait partie des falaises de la Camosciara, territoire du chamois des Apennins.\", \"es\": \"Forma parte de los riscos de la Camosciara, territorio del rebeco de los Apeninos.\", \"de\": \"Teil der Felswände der Camosciara, Heimat der Apennin-Gämse.\", \"sv\": \"En del av Camosciaras klippbranter, den apenninska gemsens hemtrakt.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 19,
+   "item": "text-n1326615566",
+   "body": "{\"text\": {\"it\": \"Villetta Barrea sta ai suoi piedi. Sulle pendici sud cresce il pino nero di Villetta Barrea, una varietà locale.\", \"en\": \"Villetta Barrea lies at its foot. The southern slopes grow the Villetta Barrea black pine, a local variety.\", \"fr\": \"Villetta Barrea se trouve à ses pieds. Sur les pentes sud pousse le pin noir de Villetta Barrea, une variété locale.\", \"es\": \"Villetta Barrea está a sus pies. En las laderas del sur crece el pino negro de Villetta Barrea, una variedad local.\", \"de\": \"Villetta Barrea liegt an seinem Fuß. An den Südhängen wächst die Schwarzkiefer von Villetta Barrea, eine örtliche Varietät.\", \"sv\": \"Villetta Barrea ligger vid bergets fot. På sydsluttningarna växer Villetta Barreas svarttall, en lokal varietet.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 20,
+   "item": "text-n1325310595",
+   "body": "{\"text\": {\"it\": \"Sopra Passo Godi, sulla strada per Scanno. È segnato da doline, conche che l’acqua ha scavato nel calcare.\", \"en\": \"Above Passo Godi, on the road to Scanno. It is marked by dolines, hollows that water has dug into the limestone.\", \"fr\": \"Au-dessus du Passo Godi, sur la route de Scanno. Il est marqué de dolines, des cuvettes que l’eau a creusées dans le calcaire.\", \"es\": \"Sobre el Passo Godi, en la carretera a Scanno. Está marcado por dolinas, hondonadas que el agua ha excavado en la caliza.\", \"de\": \"Über dem Passo Godi, an der Straße nach Scanno. Er ist von Dolinen geprägt, Mulden, die das Wasser in den Kalk gegraben hat.\", \"sv\": \"Ovanför Passo Godi, på vägen mot Scanno. Berget präglas av doliner, sänkor som vattnet har grävt i kalkstenen.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 21,
+   "item": "text-n7519628612",
+   "body": "{\"text\": {\"it\": \"È cosparsa di doline: l’acqua scioglie il calcare e lascia un campo di conche nel terreno.\", \"en\": \"It is dotted with dolines: water dissolves the limestone and leaves a field of hollows in the ground.\", \"fr\": \"Elle est parsemée de dolines : l’eau dissout le calcaire et laisse un champ de cuvettes dans le sol.\", \"es\": \"Está salpicada de dolinas: el agua disuelve la caliza y deja un campo de hondonadas en el suelo.\", \"de\": \"Sie ist mit Dolinen übersät: Das Wasser löst den Kalk und hinterlässt ein Feld von Mulden im Boden.\", \"sv\": \"Berget är fullt av doliner: vattnet löser upp kalkstenen och lämnar ett fält av sänkor i marken.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 22,
+   "item": "text-n1326915538",
+   "body": "{\"text\": {\"it\": \"Fa parte del massiccio del Monte Greco e sovrasta Passo Godi. Conserva circhi scavati dai ghiacciai.\", \"en\": \"Part of the Monte Greco massif, overlooking Passo Godi. It keeps cirques carved by glaciers.\", \"fr\": \"Elle fait partie du massif du Monte Greco et domine le Passo Godi. Elle conserve des cirques creusés par les glaciers.\", \"es\": \"Forma parte del macizo del Monte Greco y domina el Passo Godi. Conserva circos excavados por los glaciares.\", \"de\": \"Teil des Massivs des Monte Greco, über dem Passo Godi. Hier sind Kare erhalten, die Gletscher ausgeschürft haben.\", \"sv\": \"En del av Monte Grecos massiv, ovanför Passo Godi. Här finns nischer som glaciärer har grävt ut.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 23,
+   "item": "text-n1783623767",
+   "body": "{\"text\": {\"it\": \"È la vetta più alta dei Monti Marsicani. Intorno alla cima si stendono altipiani con il piccolo lago Pantaniello, a circa 1800 m.\", \"en\": \"The highest summit of the Monti Marsicani. High plateaus spread around the top, with the small lake Pantaniello at about 1,800 m.\", \"fr\": \"C’est le plus haut sommet des Monti Marsicani. Autour de la cime s’étendent des plateaux avec le petit lac Pantaniello, à environ 1800 m.\", \"es\": \"Es la cumbre más alta de los Monti Marsicani. Alrededor de la cima se extienden altiplanos con el pequeño lago Pantaniello, a unos 1800 m.\", \"de\": \"Der höchste Gipfel der Monti Marsicani. Rund um den Gipfel liegen Hochebenen mit dem kleinen See Pantaniello auf etwa 1800 m.\", \"sv\": \"Den högsta toppen i Monti Marsicani. Runt toppen breder högplatåer ut sig med den lilla sjön Pantaniello på omkring 1800 m.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Greco\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 24,
+   "item": "text-n1336134376",
+   "body": "{\"text\": {\"it\": \"Separa la valle di Scanno da quella del Gizio. Sul versante del lago c’è Frattura, il cui vecchio borgo fu distrutto dal terremoto del 1915. Dal 1996 è riserva naturale.\", \"en\": \"It separates the Scanno valley from the Gizio valley. On the lake side is Frattura, whose old village was destroyed by the 1915 earthquake. It has been a nature reserve since 1996.\", \"fr\": \"Il sépare la vallée de Scanno de celle du Gizio. Côté lac se trouve Frattura, dont le vieux village a été détruit par le séisme de 1915. C’est une réserve naturelle depuis 1996.\", \"es\": \"Separa el valle de Scanno del valle del Gizio. En la ladera del lago está Frattura, cuyo antiguo pueblo fue destruido por el terremoto de 1915. Desde 1996 es reserva natural.\", \"de\": \"Er trennt das Tal von Scanno vom Gizio-Tal. Auf der Seeseite liegt Frattura, dessen altes Dorf das Erdbeben von 1915 zerstörte. Seit 1996 ist er Naturschutzgebiet.\", \"sv\": \"Berget skiljer Scannos dal från Giziodalen. På sjösidan ligger Frattura, vars gamla by förstördes av jordbävningen 1915. Sedan 1996 är det naturreservat.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Genzana\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 25,
+   "item": "text-n26863954",
+   "body": "{\"text\": {\"it\": \"Sovrasta l’altopiano delle Cinquemiglia. In vetta ci sono una croce e un monumento agli alpini del 1986.\", \"en\": \"It overlooks the Cinquemiglia plateau. At the top are a cross and a monument to the Alpini mountain troops from 1986.\", \"fr\": \"Il domine le plateau des Cinquemiglia. Au sommet se trouvent une croix et un monument aux Alpini, les troupes de montagne, de 1986.\", \"es\": \"Domina el altiplano de las Cinquemiglia. En la cumbre hay una cruz y un monumento a los Alpini, las tropas de montaña, de 1986.\", \"de\": \"Er überragt die Hochebene der Cinquemiglia. Auf dem Gipfel stehen ein Kreuz und ein Denkmal für die Alpini, die Gebirgstruppen, von 1986.\", \"sv\": \"Berget reser sig över Cinquemigliaplatån. På toppen finns ett kors och ett monument över alpinjägarna från 1986.\"}, \"article\": \"https://it.wikipedia.org/wiki/Monte_Rotella\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 26,
+   "item": "text-n2924714805",
+   "body": "{\"text\": {\"it\": \"Sotto la cima c’è la Val Cervara, una delle faggete più antiche d’Europa e patrimonio UNESCO. Alcuni faggi hanno più di 500 anni.\", \"en\": \"Below the top is the Val Cervara, one of the oldest beech forests in Europe and a UNESCO site. Some beeches are over 500 years old.\", \"fr\": \"Sous la cime se trouve la Val Cervara, l’une des plus anciennes hêtraies d’Europe, inscrite à l’UNESCO. Certains hêtres ont plus de 500 ans.\", \"es\": \"Bajo la cima está la Val Cervara, uno de los hayedos más antiguos de Europa y patrimonio de la UNESCO. Algunas hayas tienen más de 500 años.\", \"de\": \"Unter dem Gipfel liegt die Val Cervara, einer der ältesten Buchenwälder Europas und UNESCO-Welterbe. Einige Buchen sind über 500 Jahre alt.\", \"sv\": \"Nedanför toppen ligger Val Cervara, en av Europas äldsta bokskogar och ett världsarv. Vissa bokar är över 500 år gamla.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 27,
+   "item": "text-n3847041364",
+   "body": "{\"text\": {\"it\": \"Cima rocciosa e solitaria al confine tra Abruzzo e Lazio, la più alta del comune di Villavallelonga. Guarda sulla Val Roveto e sul Pizzo Deta.\", \"en\": \"A rocky, solitary top on the border between Abruzzo and Lazio, the highest in the municipality of Villavallelonga. It faces the Val Roveto and the Pizzo Deta.\", \"fr\": \"Cime rocheuse et solitaire à la limite entre les Abruzzes et le Latium, la plus haute de la commune de Villavallelonga. Elle regarde vers la Val Roveto et le Pizzo Deta.\", \"es\": \"Cima rocosa y solitaria en el límite entre Abruzo y Lacio, la más alta del municipio de Villavallelonga. Mira hacia la Val Roveto y el Pizzo Deta.\", \"de\": \"Ein felsiger, einsamer Gipfel an der Grenze zwischen Abruzzen und Latium, der höchste der Gemeinde Villavallelonga. Er blickt auf die Val Roveto und den Pizzo Deta.\", \"sv\": \"En klippig och ensam topp på gränsen mellan Abruzzo och Lazio, den högsta i kommunen Villavallelonga. Den vetter mot Val Roveto och Pizzo Deta.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 28,
+   "item": "text-n7175103684",
+   "body": "{\"text\": {\"it\": \"Sulla cresta che porta al Monte Cornacchia, sopra i ghiaioni del Macerone e della Brecciosa.\", \"en\": \"On the ridge that leads to Monte Cornacchia, above the screes of the Macerone and the Brecciosa.\", \"fr\": \"Sur la crête qui mène au Monte Cornacchia, au-dessus des éboulis du Macerone et de la Brecciosa.\", \"es\": \"En la cresta que lleva al Monte Cornacchia, sobre los pedregales del Macerone y de la Brecciosa.\", \"de\": \"Auf dem Kamm, der zum Monte Cornacchia führt, über den Geröllfeldern des Macerone und der Brecciosa.\", \"sv\": \"På kammen som leder till Monte Cornacchia, ovanför rasbranterna vid Macerone och Brecciosa.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 29,
+   "item": "text-n7172784685",
+   "body": "{\"text\": {\"it\": \"Vicino alla cima c’è il rifugio di Coppo dell’Orso, costruito dal Parco circa un secolo fa sopra le faggete della Vallelonga. Qui passano i cervi e, più di rado, gli orsi.\", \"en\": \"Near the top is the Coppo dell’Orso hut, built by the park about a century ago above the beech woods of the Vallelonga. Deer pass here and, more rarely, bears.\", \"fr\": \"Près de la cime se trouve le refuge de Coppo dell’Orso, construit par le parc il y a environ un siècle au-dessus des hêtraies de la Vallelonga. Des cerfs passent ici et, plus rarement, des ours.\", \"es\": \"Cerca de la cima está el refugio de Coppo dell’Orso, construido por el parque hace alrededor de un siglo sobre los hayedos de la Vallelonga. Por aquí pasan ciervos y, más rara vez, osos.\", \"de\": \"Nahe dem Gipfel steht die Hütte Coppo dell’Orso, die der Park vor etwa einem Jahrhundert über den Buchenwäldern der Vallelonga baute. Hier ziehen Hirsche vorbei und seltener Bären.\", \"sv\": \"Nära toppen ligger stugan Coppo dell’Orso, som parken byggde för omkring hundra år sedan ovanför Vallelongas bokskogar. Här passerar hjortar och, mer sällan, björnar.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 30,
+   "item": "text-n1346849400",
+   "body": "{\"text\": {\"it\": \"Ha circhi glaciali, conche scavate dai ghiacciai che un tempo coprivano queste montagne.\", \"en\": \"It has glacial cirques, hollows carved by the glaciers that once covered these mountains.\", \"fr\": \"Il a des cirques glaciaires, des cuvettes creusées par les glaciers qui couvraient autrefois ces montagnes.\", \"es\": \"Tiene circos glaciares, hondonadas excavadas por los glaciares que antes cubrían estas montañas.\", \"de\": \"Er hat Kare, Mulden, die von Gletschern ausgeschürft wurden, die einst diese Berge bedeckten.\", \"sv\": \"Här finns glaciärnischer, sänkor grävda av de glaciärer som en gång täckte de här bergen.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 31,
+   "item": "text-n8123717075",
+   "body": "{\"text\": {\"it\": \"Sul confine del Parco. Dalla cima si vedono Sora, i Monti Lepini e la Valle del Sacco.\", \"en\": \"On the park boundary. From the top you can see Sora, the Monti Lepini and the Sacco valley.\", \"fr\": \"À la limite du parc. Du sommet, on voit Sora, les Monti Lepini et la vallée du Sacco.\", \"es\": \"En el límite del parque. Desde la cima se ven Sora, los Monti Lepini y el valle del Sacco.\", \"de\": \"An der Parkgrenze. Vom Gipfel sieht man Sora, die Monti Lepini und das Sacco-Tal.\", \"sv\": \"På parkens gräns. Från toppen ser man Sora, Monti Lepini och Saccodalen.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 32,
+   "item": "text-n6609105768",
+   "body": "{\"text\": {\"it\": \"Ha un campo di doline, conche scavate dall’acqua nel calcare, e tracce di antichi ghiacciai.\", \"en\": \"It has a field of dolines, hollows dug by water in the limestone, and traces of ancient glaciers.\", \"fr\": \"Elle a un champ de dolines, des cuvettes creusées par l’eau dans le calcaire, et des traces d’anciens glaciers.\", \"es\": \"Tiene un campo de dolinas, hondonadas que el agua excavó en la caliza, y huellas de antiguos glaciares.\", \"de\": \"Sie hat ein Feld von Dolinen, Mulden, die das Wasser in den Kalk gegraben hat, und Spuren alter Gletscher.\", \"sv\": \"Här finns ett fält av doliner, sänkor som vattnet grävt i kalkstenen, och spår av forntida glaciärer.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 33,
+   "item": "text-n6609115957",
+   "body": "{\"text\": {\"it\": \"Con la vicina Serra Traversa conserva circhi glaciali, scavati dai ghiacciai.\", \"en\": \"Together with the nearby Serra Traversa it keeps glacial cirques, carved by glaciers.\", \"fr\": \"Avec la Serra Traversa voisine, elle conserve des cirques creusés par les glaciers.\", \"es\": \"Junto con la cercana Serra Traversa, conserva circos excavados por los glaciares.\", \"de\": \"Zusammen mit der nahen Serra Traversa zeigt sie Kare, die Gletscher ausgeschürft haben.\", \"sv\": \"Tillsammans med närliggande Serra Traversa har berget nischer som glaciärer har grävt ut.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 34,
+   "item": "text-n1919933314",
+   "body": "{\"text\": {\"it\": \"Anche qui i ghiacciai hanno lasciato i loro circhi, conche a forma di anfiteatro.\", \"en\": \"Here too the glaciers left their cirques, hollows shaped like an amphitheatre.\", \"fr\": \"Ici aussi, les glaciers ont laissé leurs cirques, des cuvettes en forme d’amphithéâtre.\", \"es\": \"También aquí los glaciares dejaron sus circos, hondonadas en forma de anfiteatro.\", \"de\": \"Auch hier haben die Gletscher ihre Kare hinterlassen, Mulden in der Form eines Amphitheaters.\", \"sv\": \"Även här har glaciärerna lämnat nischer, sänkor formade som en amfiteater.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 35,
+   "item": "text-n7172870272",
+   "body": "{\"text\": {\"it\": \"Sulla cresta delle Gravare, segnata da circhi glaciali.\", \"en\": \"On the Gravare ridge, marked by glacial cirques.\", \"fr\": \"Sur la crête des Gravare, marquée de cirques glaciaires.\", \"es\": \"En la cresta de las Gravare, marcada por circos glaciares.\", \"de\": \"Auf dem Kamm der Gravare, geprägt von Karen.\", \"sv\": \"På Gravarekammen, som präglas av glaciärnischer.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 36,
+   "item": "text-n1919933303",
+   "body": "{\"text\": {\"it\": \"È il punto più alto della cresta che da Colle Nero va verso la Serra delle Gravare.\", \"en\": \"The highest point of the ridge that runs from Colle Nero towards the Serra delle Gravare.\", \"fr\": \"C’est le point le plus haut de la crête qui va du Colle Nero vers la Serra delle Gravare.\", \"es\": \"Es el punto más alto de la cresta que va de Colle Nero hacia la Serra delle Gravare.\", \"de\": \"Der höchste Punkt des Kamms, der vom Colle Nero zur Serra delle Gravare führt.\", \"sv\": \"Den högsta punkten på kammen som går från Colle Nero mot Serra delle Gravare.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 37,
+   "item": "text-n10077779346",
+   "body": "{\"text\": {\"it\": \"Una delle montagne da sci di Rivisondoli, nel comprensorio dell’Alto Sangro. Fa parte del massiccio del Monte Greco.\", \"en\": \"One of Rivisondoli’s ski mountains, in the Alto Sangro ski area. Part of the Monte Greco massif.\", \"fr\": \"L’une des montagnes à ski de Rivisondoli, dans le domaine de l’Alto Sangro. Il fait partie du massif du Monte Greco.\", \"es\": \"Una de las montañas de esquí de Rivisondoli, en la estación del Alto Sangro. Forma parte del macizo del Monte Greco.\", \"de\": \"Einer der Skiberge von Rivisondoli, im Skigebiet Alto Sangro. Teil des Massivs des Monte Greco.\", \"sv\": \"Ett av Rivisondolis skidberg, i skidområdet Alto Sangro. En del av Monte Grecos massiv.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 38,
+   "item": "text-n10077767211",
+   "body": "{\"text\": {\"it\": \"Domina l’Aremogna, tra gli impianti da sci di Roccaraso.\", \"en\": \"It overlooks the Aremogna, among the ski lifts of Roccaraso.\", \"fr\": \"Il domine l’Aremogna, parmi les remontées mécaniques de Roccaraso.\", \"es\": \"Domina la Aremogna, entre los remontes de Roccaraso.\", \"de\": \"Er überragt die Aremogna, zwischen den Skiliften von Roccaraso.\", \"sv\": \"Berget reser sig över Aremogna, bland Roccarasos skidliftar.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 39,
+   "item": "text-n2483200099",
+   "body": "{\"text\": {\"it\": \"Nelle Mainarde, subito a sud della Meta. Ha circhi scavati dai ghiacciai.\", \"en\": \"In the Mainarde, just south of the Meta. It has cirques carved by glaciers.\", \"fr\": \"Dans les Mainarde, juste au sud de la Meta. Il a des cirques creusés par les glaciers.\", \"es\": \"En las Mainarde, justo al sur de la Meta. Tiene circos excavados por los glaciares.\", \"de\": \"In den Mainarde, direkt südlich der Meta. Er hat Kare, die Gletscher ausgeschürft haben.\", \"sv\": \"I Mainarde, strax söder om Meta. Här finns nischer som glaciärer har grävt ut.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 40,
+   "item": "text-n5830204965",
+   "body": "{\"text\": {\"it\": \"Una delle cime delle Mainarde, con circhi scavati dai ghiacciai.\", \"en\": \"One of the tops of the Mainarde, with cirques carved by glaciers.\", \"fr\": \"L’une des cimes des Mainarde, avec des cirques creusés par les glaciers.\", \"es\": \"Una de las cimas de las Mainarde, con circos excavados por los glaciares.\", \"de\": \"Einer der Gipfel der Mainarde, mit Karen, die Gletscher ausgeschürft haben.\", \"sv\": \"En av Mainardes toppar, med nischer som glaciärer har grävt ut.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 41,
+   "item": "text-n1930903441",
+   "body": "{\"text\": {\"it\": \"Cima esterna delle Mainarde, sopra Castel San Vincenzo. Conserva circhi glaciali.\", \"en\": \"An outer top of the Mainarde, above Castel San Vincenzo. It keeps glacial cirques.\", \"fr\": \"Cime extérieure des Mainarde, au-dessus de Castel San Vincenzo. Elle conserve des cirques glaciaires.\", \"es\": \"Cima exterior de las Mainarde, sobre Castel San Vincenzo. Conserva circos glaciares.\", \"de\": \"Ein äußerer Gipfel der Mainarde, über Castel San Vincenzo. Hier sind Kare erhalten.\", \"sv\": \"En yttre topp i Mainarde, ovanför Castel San Vincenzo. Här finns glaciärnischer.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 42,
+   "item": "text-n1792964162",
+   "body": "{\"text\": {\"it\": \"Una delle cime esterne delle Mainarde, che da qui scendono verso le valli del Rapido e del Volturno.\", \"en\": \"One of the outer tops of the Mainarde, which drop from here towards the Rapido and Volturno valleys.\", \"fr\": \"L’une des cimes extérieures des Mainarde, qui descendent d’ici vers les vallées du Rapido et du Volturno.\", \"es\": \"Una de las cimas exteriores de las Mainarde, que desde aquí bajan hacia los valles del Rapido y del Volturno.\", \"de\": \"Einer der äußeren Gipfel der Mainarde, die von hier zu den Tälern des Rapido und des Volturno abfallen.\", \"sv\": \"En av Mainardes yttre toppar. Härifrån sluttar bergen ner mot Rapidos och Volturnos dalar.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 43,
+   "item": "text-n3350656923",
+   "body": "{\"text\": {\"it\": \"Il 31 marzo 1944 gli alpini del battaglione Piemonte lo occuparono salendo di notte, al buio, e arrivarono in cima verso le sei del mattino.\", \"en\": \"On 31 March 1944 the Alpini of the Piemonte battalion took it, climbing at night in the dark and reaching the top at about six in the morning.\", \"fr\": \"Le 31 mars 1944, les Alpini du bataillon Piemonte l’ont occupé en montant de nuit, dans le noir, et sont arrivés au sommet vers six heures du matin.\", \"es\": \"El 31 de marzo de 1944, los Alpini del batallón Piemonte lo ocuparon subiendo de noche, a oscuras, y llegaron a la cima hacia las seis de la mañana.\", \"de\": \"Am 31. März 1944 nahmen ihn die Alpini des Bataillons Piemonte ein. Sie stiegen nachts im Dunkeln auf und erreichten den Gipfel gegen sechs Uhr morgens.\", \"sv\": \"Den 31 mars 1944 intog bataljonen Piemontes alpinjägare berget. De klättrade på natten, i mörker, och nådde toppen vid sextiden på morgonen.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 44,
+   "item": "text-n7454314581",
+   "body": "{\"text\": {\"it\": \"È la montagna degli impianti da sci di Pescasseroli, a ovest del paese.\", \"en\": \"The mountain of the Pescasseroli ski lifts, west of the village.\", \"fr\": \"C’est la montagne des remontées mécaniques de Pescasseroli, à l’ouest du village.\", \"es\": \"Es la montaña de los remontes de Pescasseroli, al oeste del pueblo.\", \"de\": \"Der Berg der Skilifte von Pescasseroli, westlich des Ortes.\", \"sv\": \"Berget med Pescasserolis skidliftar, väster om byn.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 45,
+   "item": "text-n2964342856",
+   "body": "{\"text\": {\"it\": \"Sta sulla lunga cresta a ovest di Pescasseroli che continua fino al Monte Tranquillo. Sotto la cima ci sono faggete.\", \"en\": \"It stands on the long ridge west of Pescasseroli that runs on to Monte Tranquillo. Below the top are beech woods.\", \"fr\": \"Il se trouve sur la longue crête à l’ouest de Pescasseroli qui continue jusqu’au Monte Tranquillo. Sous la cime s’étendent des hêtraies.\", \"es\": \"Está en la larga cresta al oeste de Pescasseroli que sigue hasta el Monte Tranquillo. Bajo la cima hay hayedos.\", \"de\": \"Er steht auf dem langen Kamm westlich von Pescasseroli, der bis zum Monte Tranquillo weiterführt. Unter dem Gipfel liegen Buchenwälder.\", \"sv\": \"Toppen ligger på den långa kammen väster om Pescasseroli som fortsätter till Monte Tranquillo. Nedanför toppen finns bokskogar.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 46,
+   "item": "text-n3114739228",
+   "body": "{\"text\": {\"it\": \"Una delle cime delle Mainarde, con una cresta rocciosa in vetta. Si trova sul versante laziale, sopra Picinisco e San Biagio Saracinisco.\", \"en\": \"One of the tops of the Mainarde, with a rocky summit ridge. It is on the Lazio side, above Picinisco and San Biagio Saracinisco.\", \"fr\": \"L’une des cimes des Mainarde, avec une crête rocheuse au sommet. Il se trouve côté Latium, au-dessus de Picinisco et de San Biagio Saracinisco.\", \"es\": \"Una de las cimas de las Mainarde, con una cresta rocosa en la cumbre. Está en la vertiente del Lacio, sobre Picinisco y San Biagio Saracinisco.\", \"de\": \"Einer der Gipfel der Mainarde, mit einem felsigen Gipfelkamm. Er liegt auf der Seite Latiums, über Picinisco und San Biagio Saracinisco.\", \"sv\": \"En av Mainardes toppar, med en klippig toppkam. Den ligger på Laziosidan, ovanför Picinisco och San Biagio Saracinisco.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 47,
+   "item": "text-n3377735593",
+   "body": "{\"text\": {\"it\": \"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.\", \"en\": \"A balcony over the Fucino basin, with the Velino and the Gran Sasso in the background.\", \"fr\": \"C’est un balcon sur le bassin du Fucino, avec le Velino et le Gran Sasso en arrière-plan.\", \"es\": \"Es un balcón sobre la cuenca del Fucino, con el Velino y el Gran Sasso al fondo.\", \"de\": \"Ein Balkon über dem Becken des Fucino, mit dem Velino und dem Gran Sasso im Hintergrund.\", \"sv\": \"En balkong över Fucinoslätten, med Velino och Gran Sasso i bakgrunden.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 48,
+   "item": "trail-n26863897-9678481",
+   "body": "{\"ref\": \"E6\", \"name\": \"Le Casette - Monte Marsicano\", \"start\": \"Le Casette\", \"end\": \"Monte Marsicano\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 6.0, \"ascent_m\": 1125.0, \"time_forward\": \"04:00\", \"reach\": \"summit\", \"distance_to_summit_m\": 0, \"url\": \"https://www.openstreetmap.org/relation/9678481\", \"osm_relation\": 9678481, \"surveyed\": \"2022-07-03\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 49,
+   "item": "trail-n26863897-9630707",
+   "body": "{\"ref\": \"A6\", \"name\": \"Stazzo Prato Rosso - Fonte dello Schiappito\", \"start\": \"Stazzo Prato Rosso\", \"end\": \"Fonte dello Schiappito\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"EE\", \"length_km\": 6.09, \"ascent_m\": 779.0, \"time_forward\": \"4:00\", \"reach\": \"summit\", \"distance_to_summit_m\": 7, \"url\": \"https://www.openstreetmap.org/relation/9630707\", \"osm_relation\": 9630707, \"surveyed\": \"2012-08-05\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 50,
+   "item": "trail-n26863897-9796817",
+   "body": "{\"ref\": \"F10\", \"name\": \"Ponte Forcone - Monte Marsicano\", \"start\": \"Ponte Forcone\", \"end\": \"Monte Marsicano\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 5.43, \"ascent_m\": 1166.0, \"time_forward\": \"03:30\", \"reach\": \"summit\", \"distance_to_summit_m\": 10, \"url\": \"https://www.openstreetmap.org/relation/9796817\", \"osm_relation\": 9796817, \"surveyed\": \"2022-07-03\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 51,
+   "item": "hut-n26863897-w530052478",
+   "body": "{\"name\": \"Stazzo di Monte Marsicano (Rifugio non gestito)\", \"distance_km\": 1.7, \"osm_id\": \"w530052478\", \"url\": \"https://www.openstreetmap.org/way/530052478\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 52,
+   "item": "activity-n26863897-1",
+   "body": "{\"type\": \"guided_hike\", \"text\": {\"it\": \"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.\", \"en\": \"Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding.\", \"fr\": \"Randonnée guidée au sommet depuis Pescasseroli : environ 17 km, 8 à 9 heures, exigeante.\", \"es\": \"Excursión guiada a la cumbre desde Pescasseroli: unos 17 km, 8-9 horas, exigente.\", \"de\": \"Geführte Gipfeltour ab Pescasseroli: etwa 17 km, 8 bis 9 Stunden, anspruchsvoll.\", \"sv\": \"Guidad topptur från Pescasseroli: cirka 17 km, 8–9 timmar, krävande.\"}, \"season\": \"spring, autumn\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 53,
+   "item": "activity-n26863897-2",
+   "body": "{\"type\": \"hut_stay\", \"text\": {\"it\": \"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.\", \"en\": \"Self-catered night at the Prato Rosso hut (1,536 m, 8 beds), about 3 hours from the summit.\", \"fr\": \"Nuit en autonomie au refuge de Prato Rosso (1536 m, 8 places), à environ 3 heures du sommet.\", \"es\": \"Noche por cuenta propia en el refugio de Prato Rosso (1536 m, 8 plazas), a unas 3 horas de la cima.\", \"de\": \"Übernachtung mit Selbstversorgung in der Hütte Prato Rosso (1536 m, 8 Plätze), etwa 3 Stunden vom Gipfel.\", \"sv\": \"Natt med självhushåll i stugan Prato Rosso (1536 m, 8 platser), cirka 3 timmar från toppen.\"}, \"season\": \"all year, booking required\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 54,
+   "item": "hut-n26863932-w170301807",
+   "body": "{\"name\": \"Rifugio di Forca Resuni\", \"distance_km\": 1.2, \"osm_id\": \"w170301807\", \"url\": \"https://www.openstreetmap.org/way/170301807\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 55,
+   "item": "activity-n26863932-1",
+   "body": "{\"type\": \"hike\", \"text\": {\"it\": \"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.\", \"en\": \"Val di Rose walk to the Forca Resuni hut (1,952 m): about 3 hours up, chamois country.\", \"fr\": \"Itinéraire du Val di Rose jusqu’au refuge de Forca Resuni (1952 m) : environ 3 heures de montée, un lieu à chamois.\", \"es\": \"Itinerario del Val di Rose hasta el refugio de Forca Resuni (1952 m): unas 3 horas de subida, tierra de rebecos.\", \"de\": \"Weg durch das Val di Rose bis zur Hütte Forca Resuni (1952 m): etwa 3 Stunden Aufstieg, Gämsengebiet.\", \"sv\": \"Leden genom Val di Rose till stugan Forca Resuni (1952 m): cirka 3 timmar uppför, gemsernas trakter.\"}, \"season\": null, \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 56,
+   "item": "note-n26863932",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 57,
+   "item": "hut-n2392713449-w170301807",
+   "body": "{\"name\": \"Rifugio di Forca Resuni\", \"distance_km\": 2.3, \"osm_id\": \"w170301807\", \"url\": \"https://www.openstreetmap.org/way/170301807\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 58,
+   "item": "note-n2392713449",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 59,
+   "item": "trail-n1323033863-9678696",
+   "body": "{\"ref\": \"F1\", \"name\": \"Grotta Fondillo - Monte Amaro\", \"start\": \"Grotta Fondillo\", \"end\": \"Monte Amaro\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 3.42, \"ascent_m\": 794.0, \"time_forward\": \"2:30\", \"reach\": \"summit\", \"distance_to_summit_m\": 2, \"url\": \"https://www.openstreetmap.org/relation/9678696\", \"osm_relation\": 9678696, \"surveyed\": \"2015-05-31\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 60,
+   "item": "activity-n1323033863-1",
+   "body": "{\"type\": \"guided_hike\", \"text\": {\"it\": \"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.\", \"en\": \"Guided hike from Val Fondillo: about 10 km, 7 hours, with exposed sections on the ridge.\", \"fr\": \"Randonnée guidée depuis le Val Fondillo : environ 10 km, 7 heures, avec des passages exposés sur la crête.\", \"es\": \"Excursión guiada desde el Val Fondillo: unos 10 km, 7 horas, con tramos expuestos en la cresta.\", \"de\": \"Geführte Wanderung ab dem Val Fondillo: etwa 10 km, 7 Stunden, mit ausgesetzten Stellen am Kamm.\", \"sv\": \"Guidad vandring från Val Fondillo: cirka 10 km, 7 timmar, med utsatta partier på kammen.\"}, \"season\": \"spring, autumn\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 61,
+   "item": "trail-n2365956252-9684220",
+   "body": "{\"ref\": \"L1\", \"name\": \"Campitelli - Monte La Meta\", \"start\": \"Campitelli\", \"end\": \"Monte La Meta\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 6.18, \"ascent_m\": 881.0, \"time_forward\": \"2:30\", \"reach\": \"summit\", \"distance_to_summit_m\": 2, \"url\": \"https://www.openstreetmap.org/relation/9684220\", \"osm_relation\": 9684220, \"surveyed\": \"2014-10-18\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 62,
+   "item": "trail-n2365956252-9684456",
+   "body": "{\"ref\": \"M1\", \"name\": \"Le Forme - Passo dei Monaci\", \"start\": \"Le Forme\", \"end\": \"Passo dei Monaci\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 3.8, \"ascent_m\": 599.0, \"time_forward\": \"1:30\", \"reach\": \"near\", \"distance_to_summit_m\": 517, \"url\": \"https://www.openstreetmap.org/relation/9684456\", \"osm_relation\": 9684456}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 63,
+   "item": "trail-n2365956252-9796879",
+   "body": "{\"ref\": \"M10\", \"name\": \"Passo dei Monaci - Capanna di Moulin\", \"start\": \"Passo dei Monaci\", \"end\": \"Capanna di Moulin\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"EE\", \"length_km\": 11.0, \"ascent_m\": 440.0, \"time_forward\": \"04:10\", \"reach\": \"near\", \"distance_to_summit_m\": 597, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=4229\", \"osm_relation\": 9796879, \"surveyed\": \"2023-08-03\", \"ref_regional\": \"106\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 64,
+   "item": "hut-n2365956252-w1081092514",
+   "body": "{\"name\": \"Rifugio delle Femmine\", \"distance_km\": 2.9, \"osm_id\": \"w1081092514\", \"url\": \"https://www.openstreetmap.org/way/1081092514\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 65,
+   "item": "activity-n2365956252-1",
+   "body": "{\"type\": \"guided_hike\", \"text\": {\"it\": \"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.\", \"en\": \"Guided summit hike from Pianoro Le Forme over the Passo dei Monaci: about 13 km, 7 hours.\", \"fr\": \"Randonnée guidée au sommet depuis le Pianoro Le Forme par le Passo dei Monaci : environ 13 km, 7 heures.\", \"es\": \"Excursión guiada a la cumbre desde el Pianoro Le Forme por el Passo dei Monaci: unos 13 km, 7 horas.\", \"de\": \"Geführte Gipfeltour ab Pianoro Le Forme über den Passo dei Monaci: etwa 13 km, 7 Stunden.\", \"sv\": \"Guidad topptur från Pianoro Le Forme över Passo dei Monaci: cirka 13 km, 7 timmar.\"}, \"season\": null, \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 66,
+   "item": "trail-n6609116005-9311822",
+   "body": "{\"ref\": \"SI\", \"name\": \"Sentiero Italia CAI: Pescasseroli - Alvito - Loc. Trichiano\", \"start\": \"Pescasseroli\", \"end\": \"Alvito - Loc. Trichiano\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 10.863, \"reach\": \"near\", \"distance_to_summit_m\": 478, \"url\": \"https://www.openstreetmap.org/relation/9311822\", \"osm_relation\": 9311822}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 67,
+   "item": "trail-n6609116005-9635714",
+   "body": "{\"ref\": \"C3\", \"name\": \"Fonte La Difesa - Capo D'Acqua\", \"start\": \"Fonte La Difesa\", \"end\": \"Capo D'Acqua\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 7.68, \"ascent_m\": 575.0, \"time_forward\": \"3:00\", \"reach\": \"near\", \"distance_to_summit_m\": 478, \"url\": \"https://www.openstreetmap.org/relation/9635714\", \"osm_relation\": 9635714, \"surveyed\": \"2016-12-14\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 68,
+   "item": "trail-n6609116005-9635730",
+   "body": "{\"ref\": \"C5\", \"name\": \"Rifugio Di Iorio - Valico di Monte Tranquillo\", \"start\": \"Rifugio Di Iorio\", \"end\": \"Valico di Monte Tranquillo\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"E\", \"length_km\": 5.83, \"ascent_m\": 295.0, \"time_forward\": \"2:30\", \"reach\": \"near\", \"distance_to_summit_m\": 589, \"url\": \"https://www.openstreetmap.org/relation/9635730\", \"osm_relation\": 9635730, \"surveyed\": \"2016-11-01\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 69,
+   "item": "hut-n6609116005-w340379211",
+   "body": "{\"name\": \"Rifugio di Val Lattara\", \"distance_km\": 1.0, \"osm_id\": \"w340379211\", \"url\": \"https://www.openstreetmap.org/way/340379211\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 70,
+   "item": "hut-n6609116005-w1394945409",
+   "body": "{\"name\": \"Rifugio Orsa Maggiore\", \"distance_km\": 2.9, \"osm_id\": \"w1394945409\", \"url\": \"https://www.openstreetmap.org/way/1394945409\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 71,
+   "item": "note-n6609116005",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 72,
+   "item": "note-n1325281787",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 73,
+   "item": "trail-n1342727064-10483235",
+   "body": "{\"ref\": \"13\", \"name\": \"Lago di Scanno - Monte Terratta\", \"start\": \"Lago di Scanno\", \"end\": \"Monte Terratta\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 6.47, \"ascent_m\": 1284.0, \"time_forward\": \"4:00\", \"reach\": \"summit\", \"distance_to_summit_m\": 0, \"url\": \"https://www.openstreetmap.org/relation/10483235\", \"osm_relation\": 10483235, \"surveyed\": \"2018-09-30\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 74,
+   "item": "trail-n1342727064-10483255",
+   "body": "{\"ref\": \"13A\", \"name\": \"Monte Terratta - Valico del Carapale\", \"start\": \"Monte Terratta\", \"end\": \"Valico del Carapale\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 2.42, \"ascent_m\": 37.0, \"time_forward\": \"1.00\", \"reach\": \"summit\", \"distance_to_summit_m\": 1, \"url\": \"https://www.openstreetmap.org/relation/10483255\", \"osm_relation\": 10483255, \"surveyed\": \"2012-09-09\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 75,
+   "item": "hut-n1342727064-w764637248",
+   "body": "{\"name\": \"Rifugio Terraegna\", \"distance_km\": 1.1, \"osm_id\": \"w764637248\", \"url\": \"https://www.openstreetmap.org/way/764637248\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 76,
+   "item": "activity-n1342727064-1",
+   "body": "{\"type\": \"snowshoe\", \"text\": {\"it\": \"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.\", \"en\": \"Guided snowshoe walk in the Terraegna valley, below the ridge: about 12 km, 6 hours.\", \"fr\": \"Sortie guidée en raquettes dans la vallée de Terraegna, au pied de la crête : environ 12 km, 6 heures.\", \"es\": \"Ruta guiada con raquetas de nieve en el valle de Terraegna, al pie de la cresta: unos 12 km, 6 horas.\", \"de\": \"Geführte Schneeschuhtour im Tal von Terraegna, am Fuß des Kamms: etwa 12 km, 6 Stunden.\", \"sv\": \"Guidad snöskotur i Terraegnadalen, nedanför kammen: cirka 12 km, 6 timmar.\"}, \"season\": \"winter\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 77,
+   "item": "trail-n1325310595-10484563",
+   "body": "{\"ref\": \"23\", \"name\": \"Serra di Ferroio - Monte Godi\", \"start\": \"Serra di Ferroio\", \"end\": \"Monte Godi\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 3.32, \"ascent_m\": 366.0, \"time_forward\": \"1:30\", \"reach\": \"summit\", \"distance_to_summit_m\": 2, \"url\": \"https://www.openstreetmap.org/relation/10484563\", \"osm_relation\": 10484563, \"surveyed\": \"2020-07-05\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 78,
+   "item": "trail-n1325310595-10484603",
+   "body": "{\"ref\": \"24\", \"name\": \"Passo Godi - Monte Godi\", \"start\": \"Passo Godi\", \"end\": \"Monte Godi\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 3.37, \"ascent_m\": 471.0, \"time_forward\": \"1:30\", \"reach\": \"near\", \"distance_to_summit_m\": 511, \"url\": \"https://www.openstreetmap.org/relation/10484603\", \"osm_relation\": 10484603, \"surveyed\": \"2020-07-05\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 79,
+   "item": "hut-n1325310595-w127628418",
+   "body": "{\"name\": \"Rifugio Passo Godi\", \"distance_km\": 2.0, \"osm_id\": \"w127628418\", \"url\": \"https://www.openstreetmap.org/way/127628418\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 80,
+   "item": "activity-n1325310595-1",
+   "body": "{\"type\": \"snowshoe\", \"text\": {\"it\": \"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.\", \"en\": \"Snowshoe route in the Ziomas valley, from the SR479 just past Passo Godi.\", \"fr\": \"Itinéraire en raquettes dans la vallée de Ziomas, depuis la SR479 juste après le Passo Godi.\", \"es\": \"Itinerario con raquetas de nieve en el valle de Ziomas, desde la SR479 poco después del Passo Godi.\", \"de\": \"Schneeschuhroute im Tal von Ziomas, ab der SR479 kurz hinter dem Passo Godi.\", \"sv\": \"Snöskotur i Ziomasdalen, från SR479 strax efter Passo Godi.\"}, \"season\": \"winter\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 81,
+   "item": "trail-n1327345091-9684467",
+   "body": "{\"ref\": \"O5\", \"name\": \"Valle Tre Confini - Rifugio Forca Resuni\", \"start\": \"Valle Tre Confini\", \"end\": \"Rifugio Forca Resuni\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 2.24, \"ascent_m\": 443.0, \"time_forward\": \"1:00\", \"reach\": \"near\", \"distance_to_summit_m\": 299, \"url\": \"https://www.openstreetmap.org/relation/9684467\", \"osm_relation\": 9684467, \"surveyed\": \"2014-07-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 82,
+   "item": "trail-n1327345091-9682069",
+   "body": "{\"ref\": \"I1\", \"name\": \"Civitella Alfedena - Rifugio Forca Resuni\", \"start\": \"Civitella Alfedena\", \"end\": \"Rifugio Forca Resuni\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 5.44, \"ascent_m\": 917.0, \"time_forward\": \"3:00\", \"reach\": \"near\", \"distance_to_summit_m\": 326, \"url\": \"https://www.openstreetmap.org/relation/9682069\", \"osm_relation\": 9682069, \"surveyed\": \"2014-07-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 83,
+   "item": "trail-n1327345091-9684217",
+   "body": "{\"ref\": \"K6\", \"name\": \"Sorgente Sambuco - Rifugio Forca Resuni\", \"start\": \"Sorgente Sambuco\", \"end\": \"Rifugio Forca Resuni\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 8.12, \"ascent_m\": 850.0, \"time_forward\": \"4:00\", \"reach\": \"near\", \"distance_to_summit_m\": 377, \"url\": \"https://www.openstreetmap.org/relation/9684217\", \"osm_relation\": 9684217, \"surveyed\": \"2015-07-19\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 84,
+   "item": "hut-n1327345091-w170301807",
+   "body": "{\"name\": \"Rifugio di Forca Resuni\", \"distance_km\": 0.4, \"osm_id\": \"w170301807\", \"url\": \"https://www.openstreetmap.org/way/170301807\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 85,
+   "item": "activity-n1327345091-1",
+   "body": "{\"type\": \"hike\", \"text\": {\"it\": \"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.\", \"en\": \"Val di Rose walk to the Forca Resuni hut (1,952 m): about 3 hours up, chamois country.\", \"fr\": \"Itinéraire du Val di Rose jusqu’au refuge de Forca Resuni (1952 m) : environ 3 heures de montée, un lieu à chamois.\", \"es\": \"Itinerario del Val di Rose hasta el refugio de Forca Resuni (1952 m): unas 3 horas de subida, tierra de rebecos.\", \"de\": \"Weg durch das Val di Rose bis zur Hütte Forca Resuni (1952 m): etwa 3 Stunden Aufstieg, Gämsengebiet.\", \"sv\": \"Leden genom Val di Rose till stugan Forca Resuni (1952 m): cirka 3 timmar uppför, gemsernas trakter.\"}, \"season\": null, \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 86,
+   "item": "note-n1327345091",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 87,
+   "item": "hut-n1324420110-w530052478",
+   "body": "{\"name\": \"Stazzo di Monte Marsicano (Rifugio non gestito)\", \"distance_km\": 2.8, \"osm_id\": \"w530052478\", \"url\": \"https://www.openstreetmap.org/way/530052478\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 88,
+   "item": "note-n1324420110",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 89,
+   "item": "trail-n6044116102-9796303",
+   "body": "{\"ref\": \"W3\", \"name\": \"Terraegna - Villalago\", \"start\": \"Terraegna\", \"end\": \"Villalago\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 10.17, \"ascent_m\": 423.0, \"time_forward\": \"4:00\", \"reach\": \"near\", \"distance_to_summit_m\": 397, \"url\": \"https://www.openstreetmap.org/relation/9796303\", \"osm_relation\": 9796303, \"surveyed\": \"2012-09-09\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 90,
+   "item": "hut-n6044116102-w764637248",
+   "body": "{\"name\": \"Rifugio Terraegna\", \"distance_km\": 2.2, \"osm_id\": \"w764637248\", \"url\": \"https://www.openstreetmap.org/way/764637248\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 91,
+   "item": "activity-n6044116102-1",
+   "body": "{\"type\": \"snowshoe\", \"text\": {\"it\": \"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.\", \"en\": \"Guided snowshoe walk in the Terraegna valley, below the ridge: about 12 km, 6 hours.\", \"fr\": \"Sortie guidée en raquettes dans la vallée de Terraegna, au pied de la crête : environ 12 km, 6 heures.\", \"es\": \"Ruta guiada con raquetas de nieve en el valle de Terraegna, al pie de la cresta: unos 12 km, 6 horas.\", \"de\": \"Geführte Schneeschuhtour im Tal von Terraegna, am Fuß des Kamms: etwa 12 km, 6 Stunden.\", \"sv\": \"Guidad snöskotur i Terraegnadalen, nedanför kammen: cirka 12 km, 6 timmar.\"}, \"season\": \"winter\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 92,
+   "item": "activity-n6044116102-2",
+   "body": "{\"type\": \"hut_stay\", \"text\": {\"it\": \"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.\", \"en\": \"Self-catered night at the Prato Rosso hut (1,536 m, 8 beds), about 3 hours from the summit.\", \"fr\": \"Nuit en autonomie au refuge de Prato Rosso (1536 m, 8 places), à environ 3 heures du sommet.\", \"es\": \"Noche por cuenta propia en el refugio de Prato Rosso (1536 m, 8 plazas), a unas 3 horas de la cima.\", \"de\": \"Übernachtung mit Selbstversorgung in der Hütte Prato Rosso (1536 m, 8 Plätze), etwa 3 Stunden vom Gipfel.\", \"sv\": \"Natt med självhushåll i stugan Prato Rosso (1536 m, 8 platser), cirka 3 timmar från toppen.\"}, \"season\": \"all year, booking required\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 93,
+   "item": "note-n6044116102",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 94,
+   "item": "trail-n2373126885-9684183",
+   "body": "{\"ref\": \"K3\", \"name\": \"Valico di Barrea - Prato Lungo\", \"start\": \"Valico di Barrea\", \"end\": \"Prato Lungo\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"EE\", \"length_km\": 15.48, \"ascent_m\": 1245.0, \"time_forward\": \"7:30\", \"reach\": \"near\", \"distance_to_summit_m\": 435, \"url\": \"https://www.openstreetmap.org/relation/9684183\", \"osm_relation\": 9684183, \"surveyed\": \"2023-07-30\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 95,
+   "item": "note-n2373126885",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 96,
+   "item": "trail-n1330100338-9630600",
+   "body": "{\"ref\": \"A4\", \"name\": \"Rifugio di Prato Rosso - Fonte dello Schiappito\", \"start\": \"Rifugio di Prato Rosso\", \"end\": \"Fonte dello Schiappito\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 7.17, \"ascent_m\": 584.0, \"time_forward\": \"3:00\", \"reach\": \"near\", \"distance_to_summit_m\": 156, \"url\": \"https://www.openstreetmap.org/relation/9630600\", \"osm_relation\": 9630600, \"surveyed\": \"2015-11-15\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 97,
+   "item": "note-n1330100338",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 98,
+   "item": "trail-n7454314581-9634556",
+   "body": "{\"ref\": \"B4\", \"name\": \"Vallone Carbonara - Monte delle Vitelle\", \"start\": \"Vallone Carbonara\", \"end\": \"Monte delle Vitelle\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 4.56, \"ascent_m\": 210.0, \"time_forward\": \"2\", \"reach\": \"summit\", \"distance_to_summit_m\": 8, \"url\": \"https://www.openstreetmap.org/relation/9634556\", \"osm_relation\": 9634556, \"surveyed\": \"2015-09-06\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 99,
+   "item": "hut-n7454314581-w1106456268",
+   "body": "{\"name\": \"Rifugio Aceretta\", \"distance_km\": 2.7, \"osm_id\": \"w1106456268\", \"url\": \"https://www.openstreetmap.org/way/1106456268\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 100,
+   "item": "activity-n7454314581-1",
+   "body": "{\"type\": \"ski\", \"text\": {\"it\": \"Sci di discesa agli impianti di Pescasseroli.\", \"en\": \"Downhill skiing at the Pescasseroli lifts.\", \"fr\": \"Ski de piste aux remontées mécaniques de Pescasseroli.\", \"es\": \"Esquí alpino en los remontes de Pescasseroli.\", \"de\": \"Alpinski an den Liften von Pescasseroli.\", \"sv\": \"Utförsåkning vid Pescasserolis liftar.\"}, \"season\": \"winter\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 101,
+   "item": "trail-n1930903441-9796879",
+   "body": "{\"ref\": \"M10\", \"name\": \"Passo dei Monaci - Capanna di Moulin\", \"start\": \"Passo dei Monaci\", \"end\": \"Capanna di Moulin\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"EE\", \"length_km\": 11.0, \"ascent_m\": 440.0, \"time_forward\": \"04:10\", \"reach\": \"summit\", \"distance_to_summit_m\": 1, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=4229\", \"osm_relation\": 9796879, \"surveyed\": \"2023-08-03\", \"ref_regional\": \"106\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 102,
+   "item": "trail-n2964342856-9635730",
+   "body": "{\"ref\": \"C5\", \"name\": \"Rifugio Di Iorio - Valico di Monte Tranquillo\", \"start\": \"Rifugio Di Iorio\", \"end\": \"Valico di Monte Tranquillo\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"E\", \"length_km\": 5.83, \"ascent_m\": 295.0, \"time_forward\": \"2:30\", \"reach\": \"summit\", \"distance_to_summit_m\": 49, \"url\": \"https://www.openstreetmap.org/relation/9635730\", \"osm_relation\": 9635730, \"surveyed\": \"2016-11-01\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 103,
+   "item": "hut-n2964342856-w333612100",
+   "body": "{\"name\": \"Rifugio Capo D' acqua\", \"distance_km\": 1.5, \"osm_id\": \"w333612100\", \"url\": \"https://www.openstreetmap.org/way/333612100\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 104,
+   "item": "hut-n2964342856-w340379211",
+   "body": "{\"name\": \"Rifugio di Val Lattara\", \"distance_km\": 2.4, \"osm_id\": \"w340379211\", \"url\": \"https://www.openstreetmap.org/way/340379211\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 105,
+   "item": "trail-n1919933314-9796991",
+   "body": "{\"ref\": \"F6\", \"name\": \"Alta Valle Sfranatara - Valle Fredda\", \"start\": \"Alta Valle Sfranatara\", \"end\": \"Valle Fredda\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 4.77, \"ascent_m\": 316.0, \"time_forward\": \"2:30\", \"reach\": \"near\", \"distance_to_summit_m\": 249, \"url\": \"https://www.openstreetmap.org/relation/9796991\", \"osm_relation\": 9796991, \"surveyed\": \"2026-08-15\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 106,
+   "item": "trail-n1919933314-16170574",
+   "body": "{\"ref\": \"P3\", \"name\": \"Forca D'Acero - Valico Inguagnera\", \"start\": \"Forca D'Acero\", \"end\": \"Valico Inguagnera\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 3.8, \"ascent_m\": 505.0, \"time_forward\": \"02:00\", \"reach\": \"near\", \"distance_to_summit_m\": 311, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=4248\", \"osm_relation\": 16170574, \"surveyed\": \"2023-08-07\", \"ref_regional\": \"123\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 107,
+   "item": "note-n1919933314",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 108,
+   "item": "trail-n3114739228-16158396",
+   "body": "{\"ref\": \"N9\", \"name\": \"Fonte Grimalda - Monte Forcellone\", \"start\": \"Fonte Grimalda\", \"end\": \"Monte Forcellone\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 8.0, \"ascent_m\": 955.0, \"time_forward\": \"03:30\", \"reach\": \"summit\", \"distance_to_summit_m\": 2, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=6117\", \"osm_relation\": 16158396, \"surveyed\": \"2023-08-04\", \"ref_regional\": \"109\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 109,
+   "item": "hut-n3114739228-w648525223",
+   "body": "{\"name\": \"Rifugio Selvapiana\", \"distance_km\": 2.0, \"osm_id\": \"w648525223\", \"url\": \"https://www.openstreetmap.org/way/648525223\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 110,
+   "item": "hut-n3114739228-w648525347",
+   "body": "{\"name\": \"Rifugio Aceroni\", \"distance_km\": 2.6, \"osm_id\": \"w648525347\", \"url\": \"https://www.openstreetmap.org/way/648525347\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 111,
+   "item": "trail-n3377735593-14529221",
+   "body": "{\"ref\": \"T3\", \"name\": \"Pie di monte - Monte Turchio\", \"start\": \"Pie di monte\", \"end\": \"Monte Turchio\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"length_km\": 3.2, \"ascent_m\": 487.0, \"time_forward\": \"01.30\", \"reach\": \"summit\", \"distance_to_summit_m\": 0, \"url\": \"https://www.openstreetmap.org/relation/14529221\", \"osm_relation\": 14529221}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 112,
+   "item": "trail-n3377735593-9786746",
+   "body": "{\"ref\": \"U2\", \"name\": \"Gioia Vecchio - Sorgente Le Prata\", \"start\": \"Gioia Vecchio\", \"end\": \"Sorgente Le Prata\", \"difficulty\": \"E\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"E\", \"length_km\": 5.48, \"ascent_m\": 498.0, \"time_forward\": \"03:00\", \"reach\": \"near\", \"distance_to_summit_m\": 541, \"url\": \"https://www.openstreetmap.org/relation/9786746\", \"osm_relation\": 9786746, \"surveyed\": \"2016-08-21\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 113,
+   "item": "hut-n3377735593-w438606193",
+   "body": "{\"name\": \"Rifugio della Cicerana\", \"distance_km\": 2.1, \"osm_id\": \"w438606193\", \"url\": \"https://www.openstreetmap.org/way/438606193\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 114,
+   "item": "trail-n1792964162-16153973",
+   "body": "{\"ref\": \"N2\", \"name\": \"Valle di Mezzo - Prato di Mezzo\", \"start\": \"Valle di Mezzo\", \"end\": \"Prato di Mezzo\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"EE\", \"length_km\": 11.0, \"ascent_m\": 845.0, \"time_forward\": \"05:40\", \"reach\": \"near\", \"distance_to_summit_m\": 414, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=4213\", \"osm_relation\": 16153973, \"surveyed\": \"2023-08-03\", \"ref_regional\": \"102\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 115,
+   "item": "trail-n1792964162-16158419",
+   "body": "{\"ref\": \"N10\", \"name\": \"Pietre Piane - Fonte Fredda\", \"start\": \"Pietre Piane\", \"end\": \"Fonte Fredda\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 0.658, \"ascent_m\": 30.0, \"time_forward\": \"00:30\", \"reach\": \"near\", \"distance_to_summit_m\": 477, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=6118\", \"osm_relation\": 16158419, \"surveyed\": \"2023-08-04\", \"ref_regional\": \"105\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 116,
+   "item": "trail-n1792964162-16158396",
+   "body": "{\"ref\": \"N9\", \"name\": \"Fonte Grimalda - Monte Forcellone\", \"start\": \"Fonte Grimalda\", \"end\": \"Monte Forcellone\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"length_km\": 8.0, \"ascent_m\": 955.0, \"time_forward\": \"03:30\", \"reach\": \"near\", \"distance_to_summit_m\": 551, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=6117\", \"osm_relation\": 16158396, \"surveyed\": \"2023-08-04\", \"ref_regional\": \"109\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 117,
+   "item": "note-n1792964162",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 118,
+   "item": "trail-n3350656923-9796879",
+   "body": "{\"ref\": \"M10\", \"name\": \"Passo dei Monaci - Capanna di Moulin\", \"start\": \"Passo dei Monaci\", \"end\": \"Capanna di Moulin\", \"difficulty\": \"EE\", \"difficulty_osm\": \"EE\", \"difficulty_park_list\": \"EE\", \"length_km\": 11.0, \"ascent_m\": 440.0, \"time_forward\": \"04:10\", \"reach\": \"summit\", \"distance_to_summit_m\": 2, \"url\": \"https://www.parcoabruzzo.it/sentiero.php?id_iti=4229\", \"osm_relation\": 9796879, \"surveyed\": \"2023-08-03\", \"ref_regional\": \"106\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 119,
+   "item": "trail-n3350656923-9684463",
+   "body": "{\"ref\": \"M7\", \"name\": \"La Ferruccia - Cerasuolo\", \"start\": \"La Ferruccia\", \"end\": \"Cerasuolo\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 7.43, \"ascent_m\": 120.0, \"time_forward\": \"2:30\", \"reach\": \"near\", \"distance_to_summit_m\": 285, \"url\": \"https://www.openstreetmap.org/relation/9684463\", \"osm_relation\": 9684463}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 120,
+   "item": "trail-n2942145669-9796817",
+   "body": "{\"ref\": \"F10\", \"name\": \"Ponte Forcone - Monte Marsicano\", \"start\": \"Ponte Forcone\", \"end\": \"Monte Marsicano\", \"difficulty\": \"EE\", \"difficulty_osm\": \"E\", \"difficulty_park_list\": \"EE\", \"length_km\": 5.43, \"ascent_m\": 1166.0, \"time_forward\": \"03:30\", \"reach\": \"near\", \"distance_to_summit_m\": 445, \"url\": \"https://www.openstreetmap.org/relation/9796817\", \"osm_relation\": 9796817, \"surveyed\": \"2022-07-03\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 121,
+   "item": "hut-n2942145669-w530052478",
+   "body": "{\"name\": \"Stazzo di Monte Marsicano (Rifugio non gestito)\", \"distance_km\": 2.5, \"osm_id\": \"w530052478\", \"url\": \"https://www.openstreetmap.org/way/530052478\", \"status\": \"unconfirmed\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 122,
+   "item": "activity-n2942145669-1",
+   "body": "{\"type\": \"guided_hike\", \"text\": {\"it\": \"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.\", \"en\": \"Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding.\", \"fr\": \"Randonnée guidée au sommet depuis Pescasseroli : environ 17 km, 8 à 9 heures, exigeante.\", \"es\": \"Excursión guiada a la cumbre desde Pescasseroli: unos 17 km, 8-9 horas, exigente.\", \"de\": \"Geführte Gipfeltour ab Pescasseroli: etwa 17 km, 8 bis 9 Stunden, anspruchsvoll.\", \"sv\": \"Guidad topptur från Pescasseroli: cirka 17 km, 8–9 timmar, krävande.\"}, \"season\": \"spring, autumn\", \"checked\": \"2026-12-27\"}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 123,
+   "item": "note-n2942145669",
+   "body": "{\"text\": {\"it\": \"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.\", \"en\": \"No marked trail to the summit in OpenStreetMap data.\", \"fr\": \"Aucun sentier balisé jusqu’au sommet dans les données OpenStreetMap.\", \"es\": \"No hay ningún sendero señalizado hasta la cima en los datos de OpenStreetMap.\", \"de\": \"Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.\", \"sv\": \"Ingen markerad led till toppen i OpenStreetMaps data.\"}}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 124,
+   "item": "limit-1",
+   "body": "{\"type\": \"possible_spring_closure\", \"text\": {\"it\": \"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.\", \"en\": \"The park may close trail F10 in spring to protect the bears: in 2025 it closed from late May to 15 June. Check with the park.\", \"fr\": \"Le parc peut fermer le sentier F10 au printemps pour protéger les ours : en 2025, il a été fermé de fin mai au 15 juin. À vérifier auprès du parc.\", \"es\": \"El parque puede cerrar el sendero F10 en primavera para proteger a los osos: en 2025 estuvo cerrado de finales de mayo al 15 de junio. Consultar con el parque.\", \"de\": \"Der Park kann den Weg F10 im Frühjahr zum Schutz der Bären sperren: 2025 war er von Ende Mai bis 15. Juni gesperrt. Beim Park nachfragen.\", \"sv\": \"Parken kan stänga led F10 på våren för att skydda björnarna: 2025 var den stängd från slutet av maj till 15 juni. Kontrollera med parken.\"}, \"last_known\": {\"from\": \"2025-05-27\", \"to\": \"2025-06-15\"}, \"park_url\": \"https://www.parcoabruzzo.it/rete-sentieristica.php\", \"checked\": \"2026-12-27\", \"confidence\": \"2025 confirmed by press; no 2026 closure found, which does not prove there was none\", \"review_by\": \"2027-05-01\", \"applies\": [{\"peak\": \"n26863897\", \"trail\": 9796817}, {\"peak\": \"n2942145669\", \"trail\": 9796817}]}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 125,
+   "item": "limit-2",
+   "body": "{\"type\": \"closed_all_year\", \"text\": {\"it\": \"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).\", \"en\": \"The north-east side is in the strict reserve, closed all year according to Montagna.TV (August 2025).\", \"fr\": \"Le versant nord-est est dans la réserve intégrale, fermé toute l’année selon Montagna.TV (août 2025).\", \"es\": \"La vertiente noreste está en la reserva integral, cerrada todo el año según Montagna.TV (agosto de 2025).\", \"de\": \"Die Nordostseite liegt in der Kernschutzzone und ist laut Montagna.TV (August 2025) ganzjährig gesperrt.\", \"sv\": \"Nordostsidan ligger i det strikta reservatet och är stängd året runt enligt Montagna.TV (augusti 2025).\"}, \"park_url\": \"https://www.parcoabruzzo.it/rete-sentieristica.php\", \"checked\": \"2026-12-27\", \"confidence\": \"one press source, 2025-08-22\", \"review_by\": \"2027-05-01\", \"applies\": [{\"peak\": \"n26863897\", \"trail\": null}, {\"peak\": \"n2942145669\", \"trail\": null}]}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 126,
+   "item": "limit-3",
+   "body": "{\"type\": \"seasonal_guided_only\", \"text\": {\"it\": \"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.\", \"en\": \"In summer, guided and booked visits only, to protect the chamois. In 2026: 25 July to 13 September, closed on Mondays. Check 2027 dates with the park.\", \"fr\": \"En été, uniquement avec un guide et sur réservation, pour protéger le chamois. En 2026 : du 25 juillet au 13 septembre, fermé le lundi. Dates 2027 à vérifier auprès du parc.\", \"es\": \"En verano, solo con guía y reserva, para proteger al rebeco. En 2026: del 25 de julio al 13 de septiembre, cerrado los lunes. Fechas de 2027 por consultar con el parque.\", \"de\": \"Im Sommer nur mit Führung und Anmeldung, zum Schutz der Gämse. 2026: 25. Juli bis 13. September, montags geschlossen. Termine 2027 beim Park erfragen.\", \"sv\": \"På sommaren endast med guide och bokning, för att skydda gemsen. 2026: 25 juli till 13 september, stängt på måndagar. Kontrollera datum för 2027 med parken.\"}, \"last_known\": {\"from\": \"2026-07-25\", \"to\": \"2026-09-13\"}, \"park_url\": \"https://www.parcoabruzzo.it/rete-sentieristica.php\", \"checked\": \"2026-12-27\", \"confidence\": \"press report, weekday dates match 2026; park page not readable\", \"review_by\": \"2027-05-01\", \"applies\": [{\"peak\": \"n1323033863\", \"trail\": 9678696}, {\"peak\": \"n2365956252\", \"trail\": 9684220}, {\"peak\": \"n1327345091\", \"trail\": 9682069}]}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 127,
+   "item": "limit-4",
+   "body": "{\"type\": \"seasonal_guided_only\", \"text\": {\"it\": \"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.\", \"en\": \"In August and September the stretch shared by trails C5 and B4, between the Val Callano pass and Valle Carbonara, is limited to protect the bear. In 2025 (2 August to 21 September) it was guided only, at most 10 people a day. Check with the park.\", \"fr\": \"En août et septembre, la partie commune aux sentiers C5 et B4, entre le col du Val Callano et la Valle Carbonara, est limitée pour protéger l’ours. En 2025 (2 août - 21 septembre), uniquement avec un guide, 10 personnes par jour au maximum. À vérifier auprès du parc.\", \"es\": \"En agosto y septiembre, el tramo común de los senderos C5 y B4, entre el paso del Val Callano y la Valle Carbonara, está limitado para proteger al oso. En 2025 (2 de agosto - 21 de septiembre), solo con guía y un máximo de 10 personas al día. Consultar con el parque.\", \"de\": \"Im August und September ist der gemeinsame Abschnitt der Wege C5 und B4, zwischen dem Sattel des Val Callano und der Valle Carbonara, zum Schutz des Bären eingeschränkt. 2025 (2. August bis 21. September) nur mit Führung, höchstens 10 Personen am Tag. Beim Park nachfragen.\", \"sv\": \"I augusti och september är den gemensamma sträckan på lederna C5 och B4, mellan passet Val Callano och Valle Carbonara, begränsad för att skydda björnen. 2025 (2 augusti till 21 september) endast med guide, högst 10 personer per dag. Kontrollera med parken.\"}, \"last_known\": {\"from\": \"2025-08-02\", \"to\": \"2025-09-21\"}, \"park_url\": \"https://www.parcoabruzzo.it/rete-sentieristica.php\", \"checked\": \"2026-12-27\", \"confidence\": \"2025 confirmed by press; a 2026 window to 20 September appears in a headline whose year could not be confirmed\", \"review_by\": \"2027-05-01\", \"applies\": [{\"peak\": \"n6609116005\", \"trail\": 9635730}, {\"peak\": \"n7454314581\", \"trail\": 9634556}, {\"peak\": \"n2964342856\", \"trail\": 9635730}]}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  },
+  {
+   "id": 128,
+   "item": "limit-5",
+   "body": "{\"type\": \"closed_all_year\", \"text\": {\"it\": \"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).\", \"en\": \"The summit is in the strict reserve, closed all year according to Montagna.TV (August 2025).\", \"fr\": \"La cime est dans la réserve intégrale, fermée toute l’année selon Montagna.TV (août 2025).\", \"es\": \"La cima está en la reserva integral, cerrada todo el año según Montagna.TV (agosto de 2025).\", \"de\": \"Der Gipfel liegt in der Kernschutzzone und ist laut Montagna.TV (August 2025) ganzjährig gesperrt.\", \"sv\": \"Toppen ligger i det strikta reservatet och är stängd året runt enligt Montagna.TV (augusti 2025).\"}, \"park_url\": \"https://www.parcoabruzzo.it/rete-sentieristica.php\", \"checked\": \"2026-12-27\", \"confidence\": \"one press source, 2025-08-22\", \"review_by\": \"2027-05-01\", \"applies\": [{\"peak\": \"n1324420110\", \"trail\": null}]}",
+   "author": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": null
+  }
+ ],
+ "version_source": [
+  {
+   "version": 1,
+   "url": "https://it.wikipedia.org/wiki/Monte_Marsicano",
+   "pos": 0
+  },
+  {
+   "version": 1,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 1
+  },
+  {
+   "version": 1,
+   "url": "https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf",
+   "pos": 2
+  },
+  {
+   "version": 2,
+   "url": "https://it.wikipedia.org/wiki/Monte_Marsicano",
+   "pos": 0
+  },
+  {
+   "version": 3,
+   "url": "https://www.gulliver.it/?p=180595",
+   "pos": 0
+  },
+  {
+   "version": 3,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 1
+  },
+  {
+   "version": 4,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 0
+  },
+  {
+   "version": 5,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 5,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 1
+  },
+  {
+   "version": 6,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 0
+  },
+  {
+   "version": 6,
+   "url": "https://summitpost.org/monte-argatone/985935",
+   "pos": 1
+  },
+  {
+   "version": 7,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 0
+  },
+  {
+   "version": 8,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 0
+  },
+  {
+   "version": 9,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 9,
+   "url": "https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf",
+   "pos": 1
+  },
+  {
+   "version": 10,
+   "url": "https://www.montagna.tv/266903/al-santuario-di-monte-tranquillo-nel-parco-nazionale-dabruzzo-lazio-e-molise/",
+   "pos": 0
+  },
+  {
+   "version": 10,
+   "url": "https://cai.it/wp-content/uploads/2021/11/004.pdf",
+   "pos": 1
+  },
+  {
+   "version": 11,
+   "url": "https://www.montagna.tv/263979/sul-monte-amaro-di-opi-tra-colori-dautunno-e-camosci/",
+   "pos": 0
+  },
+  {
+   "version": 11,
+   "url": "https://it.wikipedia.org/wiki/Monti_della_Meta",
+   "pos": 1
+  },
+  {
+   "version": 12,
+   "url": "https://it.wikipedia.org/wiki/Monte_Petroso",
+   "pos": 0
+  },
+  {
+   "version": 12,
+   "url": "https://summitpost.org/monte-petroso/151911",
+   "pos": 1
+  },
+  {
+   "version": 12,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 2
+  },
+  {
+   "version": 13,
+   "url": "https://cai.it/wp-content/uploads/2021/11/005.pdf",
+   "pos": 0
+  },
+  {
+   "version": 13,
+   "url": "https://it.wikipedia.org/wiki/Monti_della_Meta",
+   "pos": 1
+  },
+  {
+   "version": 14,
+   "url": "https://cai.it/wp-content/uploads/2021/11/005.pdf",
+   "pos": 0
+  },
+  {
+   "version": 15,
+   "url": "https://www.montagna.tv/251341/la-meta-una-vetta-per-tre-regioni-e-per-esperti/amp/",
+   "pos": 0
+  },
+  {
+   "version": 15,
+   "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+   "pos": 1
+  },
+  {
+   "version": 16,
+   "url": "https://it.wikipedia.org/wiki/Monti_Marsicani",
+   "pos": 0
+  },
+  {
+   "version": 16,
+   "url": "https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara",
+   "pos": 1
+  },
+  {
+   "version": 17,
+   "url": "https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara",
+   "pos": 0
+  },
+  {
+   "version": 17,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 1
+  },
+  {
+   "version": 18,
+   "url": "https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara",
+   "pos": 0
+  },
+  {
+   "version": 19,
+   "url": "https://www.italia.it/it/abruzzo/villetta-barrea",
+   "pos": 0
+  },
+  {
+   "version": 19,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%206%20-%20Le%20tipologie%20forestali.pdf",
+   "pos": 1
+  },
+  {
+   "version": 20,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 20,
+   "url": "https://www.gulliver.it/itinerari/godi-monte-da-passo-godi/",
+   "pos": 1
+  },
+  {
+   "version": 21,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 22,
+   "url": "https://it.wikipedia.org/wiki/Monte_Greco",
+   "pos": 0
+  },
+  {
+   "version": 22,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 1
+  },
+  {
+   "version": 23,
+   "url": "https://it.wikipedia.org/wiki/Monte_Greco",
+   "pos": 0
+  },
+  {
+   "version": 23,
+   "url": "https://it.wikipedia.org/wiki/Monti_Marsicani",
+   "pos": 1
+  },
+  {
+   "version": 24,
+   "url": "https://it.wikipedia.org/wiki/Monte_Genzana",
+   "pos": 0
+  },
+  {
+   "version": 24,
+   "url": "https://fondoambiente.it/luoghi/frattura-di-scanno",
+   "pos": 1
+  },
+  {
+   "version": 25,
+   "url": "https://it.wikipedia.org/wiki/Monte_Rotella",
+   "pos": 0
+  },
+  {
+   "version": 26,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%206%20-%20Le%20tipologie%20forestali.pdf",
+   "pos": 0
+  },
+  {
+   "version": 26,
+   "url": "https://fondoambiente.it/luoghi/val-cervara",
+   "pos": 1
+  },
+  {
+   "version": 26,
+   "url": "https://www.faggetevetuste.it/en/faggeta/abruzzo-lazio-and-molise-national-park/",
+   "pos": 2
+  },
+  {
+   "version": 27,
+   "url": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/",
+   "pos": 0
+  },
+  {
+   "version": 27,
+   "url": "https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/154278/1_relazione_generale_paf_villavallelonga_2019.pdf",
+   "pos": 1
+  },
+  {
+   "version": 27,
+   "url": "https://en.wikipedia.org/wiki/Monte_Cornacchia_(Abruzzi_Apennines)",
+   "pos": 2
+  },
+  {
+   "version": 28,
+   "url": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/",
+   "pos": 0
+  },
+  {
+   "version": 29,
+   "url": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/",
+   "pos": 0
+  },
+  {
+   "version": 30,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 31,
+   "url": "https://www.komoot.com/guide/573626/peaks-around-pescasseroli",
+   "pos": 0
+  },
+  {
+   "version": 32,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 33,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 34,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 35,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 0
+  },
+  {
+   "version": 35,
+   "url": "https://www.gulliver.it/?p=175487",
+   "pos": 1
+  },
+  {
+   "version": 36,
+   "url": "https://www.gulliver.it/?p=175487",
+   "pos": 0
+  },
+  {
+   "version": 37,
+   "url": "https://www.ilturista.info/guide/monte-pratello-montepratello-sciare-localita-sciistica-rivisondoli/",
+   "pos": 0
+  },
+  {
+   "version": 37,
+   "url": "https://it.wikipedia.org/wiki/Monte_Greco",
+   "pos": 1
+  },
+  {
+   "version": 38,
+   "url": "https://it.wikipedia.org/wiki/Monte_Greco",
+   "pos": 0
+  },
+  {
+   "version": 38,
+   "url": "https://siviaggia.it/idee-di-viaggio/cosa-fare-cosa-vedere-monte-pratello-gita-abruzzo/195623/",
+   "pos": 1
+  },
+  {
+   "version": 39,
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "pos": 0
+  },
+  {
+   "version": 39,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 1
+  },
+  {
+   "version": 40,
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "pos": 0
+  },
+  {
+   "version": 40,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 1
+  },
+  {
+   "version": 41,
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "pos": 0
+  },
+  {
+   "version": 41,
+   "url": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+   "pos": 1
+  },
+  {
+   "version": 42,
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "pos": 0
+  },
+  {
+   "version": 43,
+   "url": "https://italy.liberationroute.com/pois/1206/battle-of-monte-marrone",
+   "pos": 0
+  },
+  {
+   "version": 43,
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "pos": 1
+  },
+  {
+   "version": 44,
+   "url": "https://it.wikivoyage.org/wiki/Parco_nazionale_d%27Abruzzo,_Lazio_e_Molise",
+   "pos": 0
+  },
+  {
+   "version": 45,
+   "url": "http://montinvisibili.it/monte-la-rocca",
+   "pos": 0
+  },
+  {
+   "version": 46,
+   "url": "https://it.wikipedia.org/wiki/Mainarde",
+   "pos": 0
+  },
+  {
+   "version": 46,
+   "url": "https://www.caifrosinone.it/D7/news/monte-forcellone-mainarde",
+   "pos": 1
+  },
+  {
+   "version": 47,
+   "url": "https://www.terremarsicane.it/atlante-marsica/itinerari-escursione-al-monte-turchio/",
+   "pos": 0
+  },
+  {
+   "version": 48,
+   "url": "https://www.openstreetmap.org/relation/9678481",
+   "pos": 0
+  },
+  {
+   "version": 49,
+   "url": "https://www.openstreetmap.org/relation/9630707",
+   "pos": 0
+  },
+  {
+   "version": 50,
+   "url": "https://www.openstreetmap.org/relation/9796817",
+   "pos": 0
+  },
+  {
+   "version": 51,
+   "url": "https://www.openstreetmap.org/way/530052478",
+   "pos": 0
+  },
+  {
+   "version": 52,
+   "url": "https://www.wildlifeadventures.it/it/esperienze/il-monte-marsicano-tra-orsi-cervi-e-camosci",
+   "pos": 0
+  },
+  {
+   "version": 53,
+   "url": "https://www.wildlifeadventures.it/it/rifugio-di-prato-rosso",
+   "pos": 0
+  },
+  {
+   "version": 54,
+   "url": "https://www.openstreetmap.org/way/170301807",
+   "pos": 0
+  },
+  {
+   "version": 55,
+   "url": "https://www.parcoabruzzo.it/iti_dettaglio.php?id_iti=1824",
+   "pos": 0
+  },
+  {
+   "version": 56,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 57,
+   "url": "https://www.openstreetmap.org/way/170301807",
+   "pos": 0
+  },
+  {
+   "version": 58,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 59,
+   "url": "https://www.openstreetmap.org/relation/9678696",
+   "pos": 0
+  },
+  {
+   "version": 60,
+   "url": "https://www.wildlifeadventures.it/it/esperienze/monte-amaro-di-opi-evoluzioni-ad-alta-quota",
+   "pos": 0
+  },
+  {
+   "version": 61,
+   "url": "https://www.openstreetmap.org/relation/9684220",
+   "pos": 0
+  },
+  {
+   "version": 62,
+   "url": "https://www.openstreetmap.org/relation/9684456",
+   "pos": 0
+  },
+  {
+   "version": 63,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229",
+   "pos": 0
+  },
+  {
+   "version": 64,
+   "url": "https://www.openstreetmap.org/way/1081092514",
+   "pos": 0
+  },
+  {
+   "version": 65,
+   "url": "https://www.wildlifeadventures.it/it/esperienze/monte-meta-una-terrazza-su-tre-regioni",
+   "pos": 0
+  },
+  {
+   "version": 66,
+   "url": "https://www.openstreetmap.org/relation/9311822",
+   "pos": 0
+  },
+  {
+   "version": 67,
+   "url": "https://www.openstreetmap.org/relation/9635714",
+   "pos": 0
+  },
+  {
+   "version": 68,
+   "url": "https://www.openstreetmap.org/relation/9635730",
+   "pos": 0
+  },
+  {
+   "version": 69,
+   "url": "https://www.openstreetmap.org/way/340379211",
+   "pos": 0
+  },
+  {
+   "version": 70,
+   "url": "https://www.openstreetmap.org/way/1394945409",
+   "pos": 0
+  },
+  {
+   "version": 71,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 72,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 73,
+   "url": "https://www.openstreetmap.org/relation/10483235",
+   "pos": 0
+  },
+  {
+   "version": 74,
+   "url": "https://www.openstreetmap.org/relation/10483255",
+   "pos": 0
+  },
+  {
+   "version": 75,
+   "url": "https://www.openstreetmap.org/way/764637248",
+   "pos": 0
+  },
+  {
+   "version": 76,
+   "url": "https://www.wildlifeadventures.it/it/esperienze/con-le-ciaspole-nella-valle-di-terraegna",
+   "pos": 0
+  },
+  {
+   "version": 77,
+   "url": "https://www.openstreetmap.org/relation/10484563",
+   "pos": 0
+  },
+  {
+   "version": 78,
+   "url": "https://www.openstreetmap.org/relation/10484603",
+   "pos": 0
+  },
+  {
+   "version": 79,
+   "url": "https://www.openstreetmap.org/way/127628418",
+   "pos": 0
+  },
+  {
+   "version": 80,
+   "url": "https://www.wildlifeadventures.it/it/magazine/escursioni-ciaspole-pescasseroli-inverno",
+   "pos": 0
+  },
+  {
+   "version": 81,
+   "url": "https://www.openstreetmap.org/relation/9684467",
+   "pos": 0
+  },
+  {
+   "version": 82,
+   "url": "https://www.openstreetmap.org/relation/9682069",
+   "pos": 0
+  },
+  {
+   "version": 83,
+   "url": "https://www.openstreetmap.org/relation/9684217",
+   "pos": 0
+  },
+  {
+   "version": 84,
+   "url": "https://www.openstreetmap.org/way/170301807",
+   "pos": 0
+  },
+  {
+   "version": 85,
+   "url": "https://www.parcoabruzzo.it/iti_dettaglio.php?id_iti=1824",
+   "pos": 0
+  },
+  {
+   "version": 86,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 87,
+   "url": "https://www.openstreetmap.org/way/530052478",
+   "pos": 0
+  },
+  {
+   "version": 88,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 89,
+   "url": "https://www.openstreetmap.org/relation/9796303",
+   "pos": 0
+  },
+  {
+   "version": 90,
+   "url": "https://www.openstreetmap.org/way/764637248",
+   "pos": 0
+  },
+  {
+   "version": 91,
+   "url": "https://www.wildlifeadventures.it/it/esperienze/con-le-ciaspole-nella-valle-di-terraegna",
+   "pos": 0
+  },
+  {
+   "version": 92,
+   "url": "https://www.wildlifeadventures.it/it/rifugio-di-prato-rosso",
+   "pos": 0
+  },
+  {
+   "version": 93,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 94,
+   "url": "https://www.openstreetmap.org/relation/9684183",
+   "pos": 0
+  },
+  {
+   "version": 95,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 96,
+   "url": "https://www.openstreetmap.org/relation/9630600",
+   "pos": 0
+  },
+  {
+   "version": 97,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 98,
+   "url": "https://www.openstreetmap.org/relation/9634556",
+   "pos": 0
+  },
+  {
+   "version": 99,
+   "url": "https://www.openstreetmap.org/way/1106456268",
+   "pos": 0
+  },
+  {
+   "version": 100,
+   "url": "https://www.sciareapescasseroli.it/",
+   "pos": 0
+  },
+  {
+   "version": 101,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229",
+   "pos": 0
+  },
+  {
+   "version": 102,
+   "url": "https://www.openstreetmap.org/relation/9635730",
+   "pos": 0
+  },
+  {
+   "version": 103,
+   "url": "https://www.openstreetmap.org/way/333612100",
+   "pos": 0
+  },
+  {
+   "version": 104,
+   "url": "https://www.openstreetmap.org/way/340379211",
+   "pos": 0
+  },
+  {
+   "version": 105,
+   "url": "https://www.openstreetmap.org/relation/9796991",
+   "pos": 0
+  },
+  {
+   "version": 106,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4248",
+   "pos": 0
+  },
+  {
+   "version": 107,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 108,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6117",
+   "pos": 0
+  },
+  {
+   "version": 109,
+   "url": "https://www.openstreetmap.org/way/648525223",
+   "pos": 0
+  },
+  {
+   "version": 110,
+   "url": "https://www.openstreetmap.org/way/648525347",
+   "pos": 0
+  },
+  {
+   "version": 111,
+   "url": "https://www.openstreetmap.org/relation/14529221",
+   "pos": 0
+  },
+  {
+   "version": 112,
+   "url": "https://www.openstreetmap.org/relation/9786746",
+   "pos": 0
+  },
+  {
+   "version": 113,
+   "url": "https://www.openstreetmap.org/way/438606193",
+   "pos": 0
+  },
+  {
+   "version": 114,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4213",
+   "pos": 0
+  },
+  {
+   "version": 115,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6118",
+   "pos": 0
+  },
+  {
+   "version": 116,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6117",
+   "pos": 0
+  },
+  {
+   "version": 117,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 118,
+   "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229",
+   "pos": 0
+  },
+  {
+   "version": 119,
+   "url": "https://www.openstreetmap.org/relation/9684463",
+   "pos": 0
+  },
+  {
+   "version": 120,
+   "url": "https://www.openstreetmap.org/relation/9796817",
+   "pos": 0
+  },
+  {
+   "version": 121,
+   "url": "https://www.openstreetmap.org/way/530052478",
+   "pos": 0
+  },
+  {
+   "version": 122,
+   "url": "https://www.wildlifeadventures.it/it/esperienze/il-monte-marsicano-tra-orsi-cervi-e-camosci",
+   "pos": 0
+  },
+  {
+   "version": 123,
+   "url": "https://www.openstreetmap.org/copyright",
+   "pos": 0
+  },
+  {
+   "version": 124,
+   "url": "https://www.isnews.it/2025/05/27/pnalm-troppi-curiosi-sentiero-chiuso-per-la-tutela-dellorso/",
+   "pos": 0
+  },
+  {
+   "version": 125,
+   "url": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
+   "pos": 0
+  },
+  {
+   "version": 126,
+   "url": "https://www.altromolise.it/parco-dabruzzo-accessi-regolati-su-tre-sentieri-dal-25-luglio",
+   "pos": 0
+  },
+  {
+   "version": 127,
+   "url": "https://www.ildolomiti.it/ambiente/2025/via-libera-solo-alle-escursioni-a-pagamento-con-le-guide-del-parco-numero-chiuso-su-alcuni-sentieri-per-tutelare-gli-orsi-massimo-10-persone-al-giorno",
+   "pos": 0
+  },
+  {
+   "version": 128,
+   "url": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
+   "pos": 0
+  }
+ ],
+ "review": [
+  {
+   "id": 1,
+   "version": 1,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 2,
+   "version": 2,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 3,
+   "version": 3,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 4,
+   "version": 4,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 5,
+   "version": 5,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 6,
+   "version": 6,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 7,
+   "version": 7,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 8,
+   "version": 8,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 9,
+   "version": 9,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 10,
+   "version": 10,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 11,
+   "version": 11,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 12,
+   "version": 12,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 13,
+   "version": 13,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 14,
+   "version": 14,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 15,
+   "version": 15,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 16,
+   "version": 16,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 17,
+   "version": 17,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 18,
+   "version": 18,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 19,
+   "version": 19,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 20,
+   "version": 20,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 21,
+   "version": 21,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 22,
+   "version": 22,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 23,
+   "version": 23,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 24,
+   "version": 24,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 25,
+   "version": 25,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 26,
+   "version": 26,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 27,
+   "version": 27,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 28,
+   "version": 28,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 29,
+   "version": 29,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 30,
+   "version": 30,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 31,
+   "version": 31,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 32,
+   "version": 32,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 33,
+   "version": 33,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 34,
+   "version": 34,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 35,
+   "version": 35,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 36,
+   "version": 36,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 37,
+   "version": 37,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 38,
+   "version": 38,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 39,
+   "version": 39,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 40,
+   "version": 40,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 41,
+   "version": 41,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 42,
+   "version": 42,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 43,
+   "version": 43,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 44,
+   "version": 44,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 45,
+   "version": 45,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 46,
+   "version": 46,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 47,
+   "version": 47,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 48,
+   "version": 48,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 49,
+   "version": 49,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 50,
+   "version": 50,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 51,
+   "version": 51,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 52,
+   "version": 52,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 53,
+   "version": 53,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 54,
+   "version": 54,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 55,
+   "version": 55,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 56,
+   "version": 56,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 57,
+   "version": 57,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 58,
+   "version": 58,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 59,
+   "version": 59,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 60,
+   "version": 60,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 61,
+   "version": 61,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 62,
+   "version": 62,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 63,
+   "version": 63,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 64,
+   "version": 64,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 65,
+   "version": 65,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 66,
+   "version": 66,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 67,
+   "version": 67,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 68,
+   "version": 68,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 69,
+   "version": 69,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 70,
+   "version": 70,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 71,
+   "version": 71,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 72,
+   "version": 72,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 73,
+   "version": 73,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 74,
+   "version": 74,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 75,
+   "version": 75,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 76,
+   "version": 76,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 77,
+   "version": 77,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 78,
+   "version": 78,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 79,
+   "version": 79,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 80,
+   "version": 80,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 81,
+   "version": 81,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 82,
+   "version": 82,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 83,
+   "version": 83,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 84,
+   "version": 84,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 85,
+   "version": 85,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 86,
+   "version": 86,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 87,
+   "version": 87,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 88,
+   "version": 88,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 89,
+   "version": 89,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 90,
+   "version": 90,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 91,
+   "version": 91,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 92,
+   "version": 92,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 93,
+   "version": 93,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 94,
+   "version": 94,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 95,
+   "version": 95,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 96,
+   "version": 96,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 97,
+   "version": 97,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 98,
+   "version": 98,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 99,
+   "version": 99,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 100,
+   "version": 100,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 101,
+   "version": 101,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 102,
+   "version": 102,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 103,
+   "version": 103,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 104,
+   "version": 104,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 105,
+   "version": 105,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 106,
+   "version": 106,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 107,
+   "version": 107,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 108,
+   "version": 108,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 109,
+   "version": 109,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 110,
+   "version": 110,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 111,
+   "version": 111,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 112,
+   "version": 112,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 113,
+   "version": 113,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 114,
+   "version": 114,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 115,
+   "version": 115,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 116,
+   "version": 116,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 117,
+   "version": 117,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 118,
+   "version": 118,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 119,
+   "version": 119,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 120,
+   "version": 120,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 121,
+   "version": 121,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 122,
+   "version": 122,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 123,
+   "version": 123,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 124,
+   "version": 124,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 125,
+   "version": 125,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 126,
+   "version": 126,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 127,
+   "version": 127,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  },
+  {
+   "id": 128,
+   "version": 128,
+   "decision": "carried over",
+   "lang": null,
+   "reviewer": "import",
+   "at": "2026-12-29T00:00:00Z",
+   "note": "Online before the database existed. Not reviewed."
+  }
+ ]
+}

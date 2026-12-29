@@ -4,3 +4,4 @@ tests/shots/
 __pycache__/
 tests/scenes/
 site/version.txt
+editor/peaks.txt

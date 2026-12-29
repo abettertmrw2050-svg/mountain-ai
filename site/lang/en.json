@@ -86,9 +86,24 @@
 "aMapOut": "Zoom the map out",
 "near": "Near {t}",
 "main": "The main summit, {h}, is hidden behind it.",
-"camera": "Recognise mountains with the camera"
+"camera": "Recognise mountains with the camera",
+"recheck": "An access limit here needs to be checked again. Check with the park before you set out."
 },
 "text": {
+"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding.",
+"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.": "Self-catered night at the Prato Rosso hut (1,536 m, 8 beds), about 3 hours from the summit.",
+"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.": "Val di Rose walk to the Forca Resuni hut (1,952 m): about 3 hours up, chamois country.",
+"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.": "Guided hike from Val Fondillo: about 10 km, 7 hours, with exposed sections on the ridge.",
+"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.": "Guided summit hike from Pianoro Le Forme over the Passo dei Monaci: about 13 km, 7 hours.",
+"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.": "Guided snowshoe walk in the Terraegna valley, below the ridge: about 12 km, 6 hours.",
+"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.": "Snowshoe route in the Ziomas valley, from the SR479 just past Passo Godi.",
+"Sci di discesa agli impianti di Pescasseroli.": "Downhill skiing at the Pescasseroli lifts.",
+"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.": "The park may close trail F10 in spring to protect the bears: in 2025 it closed from late May to 15 June. Check with the park.",
+"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).": "The north-east side is in the strict reserve, closed all year according to Montagna.TV (August 2025).",
+"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.": "In summer, guided and booked visits only, to protect the chamois. In 2026: 25 July to 13 September, closed on Mondays. Check 2027 dates with the park.",
+"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.": "In August and September the stretch shared by trails C5 and B4, between the Val Callano pass and Valle Carbonara, is limited to protect the bear. In 2025 (2 August to 21 September) it was guided only, at most 10 people a day. Check with the park.",
+"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).": "The summit is in the strict reserve, closed all year according to Montagna.TV (August 2025).",
+"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.": "No marked trail to the summit in OpenStreetMap data.",
 "Domina la conca di Pescasseroli e Opi. Negli anni Settanta WWF e CAI fermarono un progetto di impianti di risalita, e nel 1976 il Parco si allargò fino a comprenderlo.": "It towers over the Pescasseroli and Opi basin. In the 1970s WWF and the Italian Alpine Club stopped a ski lift project, and in 1976 the park was extended to include it.",
 "È il punto più alto del Marsicano, qualche metro sopra la cima da 2245 m che porta il nome del monte.": "The highest point of the Marsicano, a few metres above the 2,245 m top that carries the mountain’s name.",
 "Chiude in alto la Val di Corte, che parte tra i prati, si stringe in una forra e si apre in un anfiteatro senza alberi. I boschi della valle ospitano orsi e cervi.": "It closes the head of the Val di Corte, which starts among meadows, narrows into a gorge and opens into a treeless amphitheatre. The valley’s woods are home to bears and deer.",
@@ -135,20 +150,6 @@
 "È la montagna degli impianti da sci di Pescasseroli, a ovest del paese.": "The mountain of the Pescasseroli ski lifts, west of the village.",
 "Sta sulla lunga cresta a ovest di Pescasseroli che continua fino al Monte Tranquillo. Sotto la cima ci sono faggete.": "It stands on the long ridge west of Pescasseroli that runs on to Monte Tranquillo. Below the top are beech woods.",
 "Una delle cime delle Mainarde, con una cresta rocciosa in vetta. Si trova sul versante laziale, sopra Picinisco e San Biagio Saracinisco.": "One of the tops of the Mainarde, with a rocky summit ridge. It is on the Lazio side, above Picinisco and San Biagio Saracinisco.",
-"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.": "A balcony over the Fucino basin, with the Velino and the Gran Sasso in the background.",
-"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding.",
-"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.": "Self-catered night at the Prato Rosso hut (1,536 m, 8 beds), about 3 hours from the summit.",
-"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).": "The north-east side is in the strict reserve, closed all year according to Montagna.TV (August 2025).",
-"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.": "The park may close trail F10 in spring to protect the bears: in 2025 it closed from late May to 15 June. Check with the park.",
-"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.": "Val di Rose walk to the Forca Resuni hut (1,952 m): about 3 hours up, chamois country.",
-"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.": "No marked trail to the summit in OpenStreetMap data.",
-"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.": "Guided hike from Val Fondillo: about 10 km, 7 hours, with exposed sections on the ridge.",
-"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.": "In summer, guided and booked visits only, to protect the chamois. In 2026: 25 July to 13 September, closed on Mondays. Check 2027 dates with the park.",
-"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.": "Guided summit hike from Pianoro Le Forme over the Passo dei Monaci: about 13 km, 7 hours.",
-"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.": "In August and September the stretch shared by trails C5 and B4, between the Val Callano pass and Valle Carbonara, is limited to protect the bear. In 2025 (2 August to 21 September) it was guided only, at most 10 people a day. Check with the park.",
-"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.": "Guided snowshoe walk in the Terraegna valley, below the ridge: about 12 km, 6 hours.",
-"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.": "Snowshoe route in the Ziomas valley, from the SR479 just past Passo Godi.",
-"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).": "The summit is in the strict reserve, closed all year according to Montagna.TV (August 2025).",
-"Sci di discesa agli impianti di Pescasseroli.": "Downhill skiing at the Pescasseroli lifts."
+"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.": "A balcony over the Fucino basin, with the Velino and the Gran Sasso in the background."
 }
 }

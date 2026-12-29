@@ -86,9 +86,24 @@
 "aMapOut": "Karte verkleinern",
 "near": "Bei {t}",
 "main": "Der Hauptgipfel, {h}, liegt verdeckt dahinter.",
-"camera": "Berge mit der Kamera erkennen"
+"camera": "Berge mit der Kamera erkennen",
+"recheck": "Eine Zugangsbeschränkung muss hier neu geprüft werden. Bitte vor dem Aufbruch beim Park nachfragen."
 },
 "text": {
+"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Geführte Gipfeltour ab Pescasseroli: etwa 17 km, 8 bis 9 Stunden, anspruchsvoll.",
+"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.": "Übernachtung mit Selbstversorgung in der Hütte Prato Rosso (1536 m, 8 Plätze), etwa 3 Stunden vom Gipfel.",
+"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.": "Weg durch das Val di Rose bis zur Hütte Forca Resuni (1952 m): etwa 3 Stunden Aufstieg, Gämsengebiet.",
+"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.": "Geführte Wanderung ab dem Val Fondillo: etwa 10 km, 7 Stunden, mit ausgesetzten Stellen am Kamm.",
+"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.": "Geführte Gipfeltour ab Pianoro Le Forme über den Passo dei Monaci: etwa 13 km, 7 Stunden.",
+"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.": "Geführte Schneeschuhtour im Tal von Terraegna, am Fuß des Kamms: etwa 12 km, 6 Stunden.",
+"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.": "Schneeschuhroute im Tal von Ziomas, ab der SR479 kurz hinter dem Passo Godi.",
+"Sci di discesa agli impianti di Pescasseroli.": "Alpinski an den Liften von Pescasseroli.",
+"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.": "Der Park kann den Weg F10 im Frühjahr zum Schutz der Bären sperren: 2025 war er von Ende Mai bis 15. Juni gesperrt. Beim Park nachfragen.",
+"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).": "Die Nordostseite liegt in der Kernschutzzone und ist laut Montagna.TV (August 2025) ganzjährig gesperrt.",
+"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.": "Im Sommer nur mit Führung und Anmeldung, zum Schutz der Gämse. 2026: 25. Juli bis 13. September, montags geschlossen. Termine 2027 beim Park erfragen.",
+"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.": "Im August und September ist der gemeinsame Abschnitt der Wege C5 und B4, zwischen dem Sattel des Val Callano und der Valle Carbonara, zum Schutz des Bären eingeschränkt. 2025 (2. August bis 21. September) nur mit Führung, höchstens 10 Personen am Tag. Beim Park nachfragen.",
+"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).": "Der Gipfel liegt in der Kernschutzzone und ist laut Montagna.TV (August 2025) ganzjährig gesperrt.",
+"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.": "Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.",
 "Domina la conca di Pescasseroli e Opi. Negli anni Settanta WWF e CAI fermarono un progetto di impianti di risalita, e nel 1976 il Parco si allargò fino a comprenderlo.": "Er beherrscht das Becken von Pescasseroli und Opi. In den 1970er-Jahren stoppten der WWF und der italienische Alpenverein ein Liftprojekt, und 1976 wurde der Park bis hierher erweitert.",
 "È il punto più alto del Marsicano, qualche metro sopra la cima da 2245 m che porta il nome del monte.": "Der höchste Punkt des Marsicano, wenige Meter über dem 2245 m hohen Gipfel, der den Namen des Berges trägt.",
 "Chiude in alto la Val di Corte, che parte tra i prati, si stringe in una forra e si apre in un anfiteatro senza alberi. I boschi della valle ospitano orsi e cervi.": "Er schließt oben das Val di Corte ab, das zwischen Wiesen beginnt, sich zu einer Schlucht verengt und in einen baumlosen Kessel öffnet. In den Wäldern des Tals leben Bären und Hirsche.",
@@ -135,20 +150,6 @@
 "È la montagna degli impianti da sci di Pescasseroli, a ovest del paese.": "Der Berg der Skilifte von Pescasseroli, westlich des Ortes.",
 "Sta sulla lunga cresta a ovest di Pescasseroli che continua fino al Monte Tranquillo. Sotto la cima ci sono faggete.": "Er steht auf dem langen Kamm westlich von Pescasseroli, der bis zum Monte Tranquillo weiterführt. Unter dem Gipfel liegen Buchenwälder.",
 "Una delle cime delle Mainarde, con una cresta rocciosa in vetta. Si trova sul versante laziale, sopra Picinisco e San Biagio Saracinisco.": "Einer der Gipfel der Mainarde, mit einem felsigen Gipfelkamm. Er liegt auf der Seite Latiums, über Picinisco und San Biagio Saracinisco.",
-"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.": "Ein Balkon über dem Becken des Fucino, mit dem Velino und dem Gran Sasso im Hintergrund.",
-"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Geführte Gipfeltour ab Pescasseroli: etwa 17 km, 8 bis 9 Stunden, anspruchsvoll.",
-"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.": "Übernachtung mit Selbstversorgung in der Hütte Prato Rosso (1536 m, 8 Plätze), etwa 3 Stunden vom Gipfel.",
-"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).": "Die Nordostseite liegt in der Kernschutzzone und ist laut Montagna.TV (August 2025) ganzjährig gesperrt.",
-"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.": "Der Park kann den Weg F10 im Frühjahr zum Schutz der Bären sperren: 2025 war er von Ende Mai bis 15. Juni gesperrt. Beim Park nachfragen.",
-"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.": "Weg durch das Val di Rose bis zur Hütte Forca Resuni (1952 m): etwa 3 Stunden Aufstieg, Gämsengebiet.",
-"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.": "Kein markierter Weg bis zum Gipfel in den OpenStreetMap-Daten.",
-"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.": "Geführte Wanderung ab dem Val Fondillo: etwa 10 km, 7 Stunden, mit ausgesetzten Stellen am Kamm.",
-"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.": "Im Sommer nur mit Führung und Anmeldung, zum Schutz der Gämse. 2026: 25. Juli bis 13. September, montags geschlossen. Termine 2027 beim Park erfragen.",
-"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.": "Geführte Gipfeltour ab Pianoro Le Forme über den Passo dei Monaci: etwa 13 km, 7 Stunden.",
-"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.": "Im August und September ist der gemeinsame Abschnitt der Wege C5 und B4, zwischen dem Sattel des Val Callano und der Valle Carbonara, zum Schutz des Bären eingeschränkt. 2025 (2. August bis 21. September) nur mit Führung, höchstens 10 Personen am Tag. Beim Park nachfragen.",
-"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.": "Geführte Schneeschuhtour im Tal von Terraegna, am Fuß des Kamms: etwa 12 km, 6 Stunden.",
-"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.": "Schneeschuhroute im Tal von Ziomas, ab der SR479 kurz hinter dem Passo Godi.",
-"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).": "Der Gipfel liegt in der Kernschutzzone und ist laut Montagna.TV (August 2025) ganzjährig gesperrt.",
-"Sci di discesa agli impianti di Pescasseroli.": "Alpinski an den Liften von Pescasseroli."
+"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.": "Ein Balkon über dem Becken des Fucino, mit dem Velino und dem Gran Sasso im Hintergrund."
 }
 }

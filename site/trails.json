@@ -7,8 +7,8 @@
 "start": "Le Casette",
 "end": "Monte Marsicano",
 "difficulty": "EE",
-"length_km": 6.0,
-"ascent_m": 1125.0,
+"length_km": 6,
+"ascent_m": 1125,
 "time_forward": "04:00",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9678481"
@@ -20,7 +20,7 @@
 "end": "Fonte dello Schiappito",
 "difficulty": "EE",
 "length_km": 6.09,
-"ascent_m": 779.0,
+"ascent_m": 779,
 "time_forward": "4:00",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9630707"
@@ -32,7 +32,7 @@
 "end": "Monte Marsicano",
 "difficulty": "EE",
 "length_km": 5.43,
-"ascent_m": 1166.0,
+"ascent_m": 1166,
 "time_forward": "03:30",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9796817",
@@ -43,7 +43,8 @@
 "en": "The park may close trail F10 in spring to protect the bears: in 2025 it closed from late May to 15 June. Check with the park."
 },
 "source": "https://www.isnews.it/2025/05/27/pnalm-troppi-curiosi-sentiero-chiuso-per-la-tutela-dellorso/",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 }
@@ -80,44 +81,10 @@
 "en": "The north-east side is in the strict reserve, closed all year according to Montagna.TV (August 2025)."
 },
 "source": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
-},
-"n26863932": {
-"huts": [
-{
-"name": "Rifugio di Forca Resuni",
-"distance_km": 1.2,
-"url": "https://www.openstreetmap.org/way/170301807"
-}
-],
-"activities": [
-{
-"text": {
-"it": "Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.",
-"en": "Val di Rose walk to the Forca Resuni hut (1,952 m): about 3 hours up, chamois country."
-},
-"url": "https://www.parcoabruzzo.it/iti_dettaglio.php?id_iti=1824"
-}
-],
-"no_summit_trail": {
-"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
-"en": "No marked trail to the summit in OpenStreetMap data."
-}
-},
-"n2392713449": {
-"huts": [
-{
-"name": "Rifugio di Forca Resuni",
-"distance_km": 2.3,
-"url": "https://www.openstreetmap.org/way/170301807"
-}
-],
-"no_summit_trail": {
-"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
-"en": "No marked trail to the summit in OpenStreetMap data."
-}
 },
 "n1323033863": {
 "trails": [
@@ -128,7 +95,7 @@
 "end": "Monte Amaro",
 "difficulty": "EE",
 "length_km": 3.42,
-"ascent_m": 794.0,
+"ascent_m": 794,
 "time_forward": "2:30",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9678696",
@@ -139,7 +106,8 @@
 "en": "In summer, guided and booked visits only, to protect the chamois. In 2026: 25 July to 13 September, closed on Mondays. Check 2027 dates with the park."
 },
 "source": "https://www.altromolise.it/parco-dabruzzo-accessi-regolati-su-tre-sentieri-dal-25-luglio",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 }
@@ -164,7 +132,7 @@
 "end": "Monte La Meta",
 "difficulty": "E",
 "length_km": 6.18,
-"ascent_m": 881.0,
+"ascent_m": 881,
 "time_forward": "2:30",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9684220",
@@ -175,7 +143,8 @@
 "en": "In summer, guided and booked visits only, to protect the chamois. In 2026: 25 July to 13 September, closed on Mondays. Check 2027 dates with the park."
 },
 "source": "https://www.altromolise.it/parco-dabruzzo-accessi-regolati-su-tre-sentieri-dal-25-luglio",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 },
@@ -186,7 +155,7 @@
 "end": "Passo dei Monaci",
 "difficulty": "EE",
 "length_km": 3.8,
-"ascent_m": 599.0,
+"ascent_m": 599,
 "time_forward": "1:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9684456"
@@ -197,8 +166,8 @@
 "start": "Passo dei Monaci",
 "end": "Capanna di Moulin",
 "difficulty": "EE",
-"length_km": 11.0,
-"ascent_m": 440.0,
+"length_km": 11,
+"ascent_m": 440,
 "time_forward": "04:10",
 "reach": "near",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229"
@@ -240,7 +209,7 @@
 "end": "Capo D'Acqua",
 "difficulty": "E",
 "length_km": 7.68,
-"ascent_m": 575.0,
+"ascent_m": 575,
 "time_forward": "3:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9635714"
@@ -252,7 +221,7 @@
 "end": "Valico di Monte Tranquillo",
 "difficulty": "EE",
 "length_km": 5.83,
-"ascent_m": 295.0,
+"ascent_m": 295,
 "time_forward": "2:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9635730",
@@ -263,7 +232,8 @@
 "en": "In August and September the stretch shared by trails C5 and B4, between the Val Callano pass and Valle Carbonara, is limited to protect the bear. In 2025 (2 August to 21 September) it was guided only, at most 10 people a day. Check with the park."
 },
 "source": "https://www.ildolomiti.it/ambiente/2025/via-libera-solo-alle-escursioni-a-pagamento-con-le-guide-del-parco-numero-chiuso-su-alcuni-sentieri-per-tutelare-gli-orsi-massimo-10-persone-al-giorno",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 }
@@ -271,7 +241,7 @@
 "huts": [
 {
 "name": "Rifugio di Val Lattara",
-"distance_km": 1.0,
+"distance_km": 1,
 "url": "https://www.openstreetmap.org/way/340379211"
 },
 {
@@ -280,12 +250,6 @@
 "url": "https://www.openstreetmap.org/way/1394945409"
 }
 ],
-"no_summit_trail": {
-"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
-"en": "No marked trail to the summit in OpenStreetMap data."
-}
-},
-"n1325281787": {
 "no_summit_trail": {
 "it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
 "en": "No marked trail to the summit in OpenStreetMap data."
@@ -300,7 +264,7 @@
 "end": "Monte Terratta",
 "difficulty": "EE",
 "length_km": 6.47,
-"ascent_m": 1284.0,
+"ascent_m": 1284,
 "time_forward": "4:00",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/10483235"
@@ -312,7 +276,7 @@
 "end": "Valico del Carapale",
 "difficulty": "EE",
 "length_km": 2.42,
-"ascent_m": 37.0,
+"ascent_m": 37,
 "time_forward": "1.00",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/10483255"
@@ -345,7 +309,7 @@
 "end": "Monte Godi",
 "difficulty": "EE",
 "length_km": 3.32,
-"ascent_m": 366.0,
+"ascent_m": 366,
 "time_forward": "1:30",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/10484563"
@@ -357,7 +321,7 @@
 "end": "Monte Godi",
 "difficulty": "EE",
 "length_km": 3.37,
-"ascent_m": 471.0,
+"ascent_m": 471,
 "time_forward": "1:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/10484603"
@@ -366,7 +330,7 @@
 "huts": [
 {
 "name": "Rifugio Passo Godi",
-"distance_km": 2.0,
+"distance_km": 2,
 "url": "https://www.openstreetmap.org/way/127628418"
 }
 ],
@@ -390,7 +354,7 @@
 "end": "Rifugio Forca Resuni",
 "difficulty": "E",
 "length_km": 2.24,
-"ascent_m": 443.0,
+"ascent_m": 443,
 "time_forward": "1:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9684467"
@@ -402,7 +366,7 @@
 "end": "Rifugio Forca Resuni",
 "difficulty": "E",
 "length_km": 5.44,
-"ascent_m": 917.0,
+"ascent_m": 917,
 "time_forward": "3:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9682069",
@@ -413,7 +377,8 @@
 "en": "In summer, guided and booked visits only, to protect the chamois. In 2026: 25 July to 13 September, closed on Mondays. Check 2027 dates with the park."
 },
 "source": "https://www.altromolise.it/parco-dabruzzo-accessi-regolati-su-tre-sentieri-dal-25-luglio",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 },
@@ -424,7 +389,7 @@
 "end": "Rifugio Forca Resuni",
 "difficulty": "E",
 "length_km": 8.12,
-"ascent_m": 850.0,
+"ascent_m": 850,
 "time_forward": "4:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9684217"
@@ -451,29 +416,6 @@
 "en": "No marked trail to the summit in OpenStreetMap data."
 }
 },
-"n1324420110": {
-"huts": [
-{
-"name": "Stazzo di Monte Marsicano (Rifugio non gestito)",
-"distance_km": 2.8,
-"url": "https://www.openstreetmap.org/way/530052478"
-}
-],
-"access": [
-{
-"text": {
-"it": "La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).",
-"en": "The summit is in the strict reserve, closed all year according to Montagna.TV (August 2025)."
-},
-"source": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
-}
-],
-"no_summit_trail": {
-"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
-"en": "No marked trail to the summit in OpenStreetMap data."
-}
-},
 "n6044116102": {
 "trails": [
 {
@@ -483,7 +425,7 @@
 "end": "Villalago",
 "difficulty": "EE",
 "length_km": 10.17,
-"ascent_m": 423.0,
+"ascent_m": 423,
 "time_forward": "4:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9796303"
@@ -528,7 +470,7 @@
 "end": "Prato Lungo",
 "difficulty": "EE",
 "length_km": 15.48,
-"ascent_m": 1245.0,
+"ascent_m": 1245,
 "time_forward": "7:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9684183"
@@ -548,7 +490,7 @@
 "end": "Fonte dello Schiappito",
 "difficulty": "E",
 "length_km": 7.17,
-"ascent_m": 584.0,
+"ascent_m": 584,
 "time_forward": "3:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9630600"
@@ -568,7 +510,7 @@
 "end": "Monte delle Vitelle",
 "difficulty": "E",
 "length_km": 4.56,
-"ascent_m": 210.0,
+"ascent_m": 210,
 "time_forward": "2",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9634556",
@@ -579,7 +521,8 @@
 "en": "In August and September the stretch shared by trails C5 and B4, between the Val Callano pass and Valle Carbonara, is limited to protect the bear. In 2025 (2 August to 21 September) it was guided only, at most 10 people a day. Check with the park."
 },
 "source": "https://www.ildolomiti.it/ambiente/2025/via-libera-solo-alle-escursioni-a-pagamento-con-le-guide-del-parco-numero-chiuso-su-alcuni-sentieri-per-tutelare-gli-orsi-massimo-10-persone-al-giorno",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 }
@@ -610,8 +553,8 @@
 "start": "Passo dei Monaci",
 "end": "Capanna di Moulin",
 "difficulty": "EE",
-"length_km": 11.0,
-"ascent_m": 440.0,
+"length_km": 11,
+"ascent_m": 440,
 "time_forward": "04:10",
 "reach": "summit",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229"
@@ -627,7 +570,7 @@
 "end": "Valico di Monte Tranquillo",
 "difficulty": "EE",
 "length_km": 5.83,
-"ascent_m": 295.0,
+"ascent_m": 295,
 "time_forward": "2:30",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/9635730",
@@ -638,7 +581,8 @@
 "en": "In August and September the stretch shared by trails C5 and B4, between the Val Callano pass and Valle Carbonara, is limited to protect the bear. In 2025 (2 August to 21 September) it was guided only, at most 10 people a day. Check with the park."
 },
 "source": "https://www.ildolomiti.it/ambiente/2025/via-libera-solo-alle-escursioni-a-pagamento-con-le-guide-del-parco-numero-chiuso-su-alcuni-sentieri-per-tutelare-gli-orsi-massimo-10-persone-al-giorno",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 }
@@ -665,7 +609,7 @@
 "end": "Valle Fredda",
 "difficulty": "E",
 "length_km": 4.77,
-"ascent_m": 316.0,
+"ascent_m": 316,
 "time_forward": "2:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9796991"
@@ -677,7 +621,7 @@
 "end": "Valico Inguagnera",
 "difficulty": "E",
 "length_km": 3.8,
-"ascent_m": 505.0,
+"ascent_m": 505,
 "time_forward": "02:00",
 "reach": "near",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4248"
@@ -696,8 +640,8 @@
 "start": "Fonte Grimalda",
 "end": "Monte Forcellone",
 "difficulty": "EE",
-"length_km": 8.0,
-"ascent_m": 955.0,
+"length_km": 8,
+"ascent_m": 955,
 "time_forward": "03:30",
 "reach": "summit",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6117"
@@ -706,7 +650,7 @@
 "huts": [
 {
 "name": "Rifugio Selvapiana",
-"distance_km": 2.0,
+"distance_km": 2,
 "url": "https://www.openstreetmap.org/way/648525223"
 },
 {
@@ -725,7 +669,7 @@
 "end": "Monte Turchio",
 "difficulty": "E",
 "length_km": 3.2,
-"ascent_m": 487.0,
+"ascent_m": 487,
 "time_forward": "01.30",
 "reach": "summit",
 "url": "https://www.openstreetmap.org/relation/14529221"
@@ -737,7 +681,7 @@
 "end": "Sorgente Le Prata",
 "difficulty": "E",
 "length_km": 5.48,
-"ascent_m": 498.0,
+"ascent_m": 498,
 "time_forward": "03:00",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9786746"
@@ -759,8 +703,8 @@
 "start": "Valle di Mezzo",
 "end": "Prato di Mezzo",
 "difficulty": "EE",
-"length_km": 11.0,
-"ascent_m": 845.0,
+"length_km": 11,
+"ascent_m": 845,
 "time_forward": "05:40",
 "reach": "near",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4213"
@@ -772,7 +716,7 @@
 "end": "Fonte Fredda",
 "difficulty": "EE",
 "length_km": 0.658,
-"ascent_m": 30.0,
+"ascent_m": 30,
 "time_forward": "00:30",
 "reach": "near",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6118"
@@ -783,8 +727,8 @@
 "start": "Fonte Grimalda",
 "end": "Monte Forcellone",
 "difficulty": "EE",
-"length_km": 8.0,
-"ascent_m": 955.0,
+"length_km": 8,
+"ascent_m": 955,
 "time_forward": "03:30",
 "reach": "near",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=6117"
@@ -803,8 +747,8 @@
 "start": "Passo dei Monaci",
 "end": "Capanna di Moulin",
 "difficulty": "EE",
-"length_km": 11.0,
-"ascent_m": 440.0,
+"length_km": 11,
+"ascent_m": 440,
 "time_forward": "04:10",
 "reach": "summit",
 "url": "https://www.parcoabruzzo.it/sentiero.php?id_iti=4229"
@@ -816,7 +760,7 @@
 "end": "Cerasuolo",
 "difficulty": "EE",
 "length_km": 7.43,
-"ascent_m": 120.0,
+"ascent_m": 120,
 "time_forward": "2:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9684463"
@@ -832,7 +776,7 @@
 "end": "Monte Marsicano",
 "difficulty": "EE",
 "length_km": 5.43,
-"ascent_m": 1166.0,
+"ascent_m": 1166,
 "time_forward": "03:30",
 "reach": "near",
 "url": "https://www.openstreetmap.org/relation/9796817",
@@ -843,7 +787,8 @@
 "en": "The park may close trail F10 in spring to protect the bears: in 2025 it closed from late May to 15 June. Check with the park."
 },
 "source": "https://www.isnews.it/2025/05/27/pnalm-troppi-curiosi-sentiero-chiuso-per-la-tutela-dellorso/",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ]
 }
@@ -872,9 +817,75 @@
 "en": "The north-east side is in the strict reserve, closed all year according to Montagna.TV (August 2025)."
 },
 "source": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
-"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php"
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
 }
 ],
+"no_summit_trail": {
+"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
+"en": "No marked trail to the summit in OpenStreetMap data."
+}
+},
+"n26863932": {
+"huts": [
+{
+"name": "Rifugio di Forca Resuni",
+"distance_km": 1.2,
+"url": "https://www.openstreetmap.org/way/170301807"
+}
+],
+"activities": [
+{
+"text": {
+"it": "Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.",
+"en": "Val di Rose walk to the Forca Resuni hut (1,952 m): about 3 hours up, chamois country."
+},
+"url": "https://www.parcoabruzzo.it/iti_dettaglio.php?id_iti=1824"
+}
+],
+"no_summit_trail": {
+"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
+"en": "No marked trail to the summit in OpenStreetMap data."
+}
+},
+"n2392713449": {
+"huts": [
+{
+"name": "Rifugio di Forca Resuni",
+"distance_km": 2.3,
+"url": "https://www.openstreetmap.org/way/170301807"
+}
+],
+"no_summit_trail": {
+"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
+"en": "No marked trail to the summit in OpenStreetMap data."
+}
+},
+"n1324420110": {
+"huts": [
+{
+"name": "Stazzo di Monte Marsicano (Rifugio non gestito)",
+"distance_km": 2.8,
+"url": "https://www.openstreetmap.org/way/530052478"
+}
+],
+"access": [
+{
+"text": {
+"it": "La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).",
+"en": "The summit is in the strict reserve, closed all year according to Montagna.TV (August 2025)."
+},
+"source": "https://www.montagna.tv/261118/il-signore-del-parco-in-vetta-al-monte-marsicano/",
+"park_url": "https://www.parcoabruzzo.it/rete-sentieristica.php",
+"review_by": "2027-05-01"
+}
+],
+"no_summit_trail": {
+"it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
+"en": "No marked trail to the summit in OpenStreetMap data."
+}
+},
+"n1325281787": {
 "no_summit_trail": {
 "it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
 "en": "No marked trail to the summit in OpenStreetMap data."

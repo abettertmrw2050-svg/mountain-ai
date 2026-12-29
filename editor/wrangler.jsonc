@@ -1,0 +1,10 @@
+{
+  "name": "mountain-ai-editor",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.txt"], "fallthrough": false }],
+  // The id is filled in by the release, which finds or creates the database.
+  "d1_databases": [{ "binding": "DB", "database_name": "mountain-ai", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }]
+}

@@ -1,17 +1,8 @@
 # Builds site/lang/*.json: "ui" is the page's own wording, "text" maps each Italian sentence to its translation.
-# To add a language: data/tr/xx.txt with one line per sentence, a UI entry below, and one entry in LANGS in app.js.
+# The sentences come from the database, by way of data/content.json. One without a translation is shown in Italian, and the app says so.
 import json, os, re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-IT = [d['it'] for d in json.load(open('data/descriptions.json')).values()]
-seen = {}
-def walk(x):
-    if isinstance(x, dict):
-        if 'it' in x and 'en' in x: seen.setdefault(x['it'], x['en'])
-        else: [walk(v) for v in x.values()]
-    elif isinstance(x, list): [walk(v) for v in x]
-walk(json.load(open('site/trails.json')))
-ORDER = [1, 2, 3, 0, 4, 5, 7, 6, 8, 9, 10, 11, 12, 13]          # order of the trail sentences in tr/*.txt
-T = [list(seen)[i] for i in ORDER]
+TEXTS = [i['body']['text'] for i in json.load(open('data/content.json'))['items'] if 'text' in i['body']]
 K = 'letters points facts count approx find town peak coords none hint outside tap blind start part ridges fail dead real tall shut article source summit close closeNote huts hutNote limits src up park grade acts check only stand inview how data app mine locating noloc deny exact lang behind allyear booking spring winter aFind aPano aTall aOut aIn aMap aMapIn aMapOut near main'.split()
 G = ['T', 'E', 'EE', 'EEA']
 UI = {
@@ -23,19 +14,18 @@ UI = {
 'sv': [['N','NO','O','SO','S','SV','V','NV'], ['mot norr','mot nordost','mot öster','mot sydost','mot söder','mot sydväst','mot väster','mot nordväst'], '{h}, {d} bort, {p}', '{n} av {m} syns härifrån, i riktning {p}. Störst först.', 'ca ', 'Ort, topp eller 42.61, 12.55', 'ort', 'topp', 'koordinater', 'Inget hittades i de fem regionerna.', 'Tryck på kartan för att flytta dig. Dra för att panorera.', 'Den punkten ligger utanför området: Toscana, Umbrien, Marche, Lazio och Abruzzo.', 'Tryck på en topp för att öppna den. Gula etiketter har mer att läsa. Zooma in för att se mindre höjder.', 'Ingen namngiven topp syns härifrån: något i närheten skymmer sikten. Prova en högre punkt.', 'Läser in terrängen…', 'Läser in terrängen, del {a} av {b}', 'Beräknar bergskammarna…', 'Terrängen lästes inte in. Kontrollera anslutningen och välj platsen igen.', 'Data lästes inte in. Ladda om sidan.', 'Verkliga höjder', 'Höjder ×', 'Stäng', 'Läs artikeln på Wikipedia', 'Källor: ', 'Leder till toppen', 'Leder i närheten', 'De passerar inom 600 m från toppen och går kanske inte ända upp.', 'Stugor', 'Avstånd fågelvägen. Vi har inte bekräftat att de är öppna.', 'Avstängningar och begränsningar', 'Källa', 'm uppför', 'Leder på parkens webbplats', ['T, lätt','E, vandrare','EE, erfarna vandrare','EEA, med utrustning'], 'Att göra', 'Kontrollera avstängningar och regler med parken innan du ger dig av.', 'På italienska', 'Var du står', 'Toppar i den här vyn', 'Beräknad från en terrängmodell med ungefär en punkt var 30:e meter, vid klar luft. Modellen innehåller träd och byggnader. Höjder märkta ”ca” kommer från terrängen, eftersom kartan saknar höjd eller säger emot den.', 'Toppar, leder, stugor och orter', 'Bergspanorama', 'Använd min plats', 'Söker din plats…', 'Din plats kunde inte hittas. Försök igen utomhus eller tryck på kartan.', 'Platsen är blockerad. Tillåt den för den här webbplatsen i webbläsarens inställningar, eller tryck på kartan.', 'Telefonens plats, med en noggrannhet på cirka {n} m.', 'Språk', 'Själva toppen skyms av en närmare sluttning på samma berg.', 'året runt', 'bokning krävs', 'vår, höst', 'vinter', 'Sök en ort, en topp eller koordinater', 'Panorama. Vänster- och högerpil vrider vyn, plus och minus zoomar. De synliga topparna finns också i listan nedanför.', 'Ändra hur mycket höjderna förstärks', 'Zooma ut', 'Zooma in', 'Reliefkarta över mellersta Italien. Med sökrutan kan du välja en plats utan kartan.', 'Zooma in kartan', 'Zooma ut kartan', 'Nära {t}', 'Huvudtoppen, {h}, är dold bakom den.'],
 }
 CAMERA = {'it': 'Riconosci i monti con la fotocamera', 'en': 'Recognise mountains with the camera', 'fr': 'Reconnaître les montagnes avec la caméra', 'es': 'Reconocer montañas con la cámara', 'de': 'Berge mit der Kamera erkennen', 'sv': 'Känn igen berg med kameran'}
+RECHECK = {'it': 'Un limite di accesso qui va ricontrollato. Prima di partire, verificare con il Parco.', 'en': 'An access limit here needs to be checked again. Check with the park before you set out.', 'fr': 'Une restriction d’accès doit être vérifiée à nouveau ici. Renseignez-vous auprès du parc avant de partir.', 'es': 'Hay que volver a comprobar una restricción de acceso aquí. Consulte con el parque antes de salir.', 'de': 'Eine Zugangsbeschränkung muss hier neu geprüft werden. Bitte vor dem Aufbruch beim Park nachfragen.', 'sv': 'En begränsning av tillträdet här behöver kontrolleras igen. Fråga parken innan du ger dig av.'}
 num = lambda s: sorted(re.findall(r'\d+', re.sub(r'(?<=\d),(?=\d{3})', '', s)))
 for c, row in UI.items():
     assert len(row) == len(K), (c, len(row), len(K))
-    ui = dict(zip(K, row)); ui['grade'] = dict(zip(G, ui['grade'])); ui['camera'] = CAMERA[c]
+    ui = dict(zip(K, row)); ui['grade'] = dict(zip(G, ui['grade'])); ui['camera'] = CAMERA[c]; ui['recheck'] = RECHECK[c]
     for k, v in ui.items():
         a = UI['it'][K.index(k)] if k in K else ''
         if isinstance(a, str): assert set(re.findall(r'\{\w\}', a)) == set(re.findall(r'\{\w\}', v)), (c, k)
     text = {}
     if c != 'it':
-        lines = open(f'data/tr/{c}.txt').read().strip().split('\n')
-        if c == 'en': lines += [seen[t] for t in T]
-        src = IT + T; assert len(lines) == len(src), (c, len(lines), len(src))
-        for a, b in zip(src, lines):
-            if num(a) != num(b): print('numbers differ', c, '|', a, '|', b)
-            text[a] = b
+        for t in TEXTS:
+            if not t.get(c): continue
+            if num(t['it']) != num(t[c]): print('numbers differ', c, '|', t['it'], '|', t[c])
+            text[t['it']] = t[c]
     json.dump({'ui': ui, 'text': text}, open(f'site/lang/{c}.json', 'w'), ensure_ascii=False, indent=0)

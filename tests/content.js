@@ -3,16 +3,15 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const json = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')); let bad = 0;
 const rule = (name, wrong) => { if (wrong.length) { bad++; console.log('FAIL', name, '\n    ' + wrong.slice(0, 10).join('\n    ')); } else console.log('ok  ', name); };
 const LANGS = ['it', 'en', 'fr', 'es', 'de', 'sv'], https = u => /^https:\/\/[^ ]+$/.test(u || '');
-const about = json('data/descriptions.json'), trails = json('data/trails.json'), langs = Object.fromEntries(LANGS.map(l => [l, json(`site/lang/${l}.json`)])), ids = new Set(json('site/peaks.json').map(p => p[8]));
+const items = json('data/content.json').items, langs = Object.fromEntries(LANGS.map(l => [l, json(`site/lang/${l}.json`)])), ids = new Set(json('site/peaks.json').map(p => p[8]));
+const of = kind => items.filter(i => i.kind === kind), day = d => /^\d{4}-\d\d-\d\d$/.test(d || ''), name = i => i.id;
 
-rule('every description has a text and a linked source', Object.entries(about).filter(([, d]) => !d.it || !d.source || !d.source.split(' ; ').every(u => /^https?:\/\/[^ ]+$/.test(u))).map(x => x[0]));
-rule('descriptions and trails belong to a known peak', [...Object.keys(about), ...Object.keys(trails)].filter(k => !ids.has(k)));
-const limits = Object.entries(trails).flatMap(([k, t]) => [...(t.access || []), ...t.trails.flatMap(r => r.restrictions || [])].map(x => [k, x]));
-rule('every access limit has a source, a park link and the date it was checked', limits.filter(([, x]) => !x.text.it || !https(x.source) || !https(x.park_url) || !/^\d{4}-\d\d-\d\d$/.test(x.checked || '')).map(([k, x]) => k + ' ' + JSON.stringify(x).slice(0, 160)));
-rule('no text says that a trail is open', limits.filter(([, x]) => /è apert|is open\b/i.test(x.text.it + ' ' + x.text.en)).map(([k, x]) => k + ' ' + x.text.it));
-
-const said = new Set(Object.values(about).map(d => d.it)); (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (x.it && x.en) said.add(x.it); Object.values(x).forEach(walk); } })(trails);
-rule('every sentence is translated into every language', LANGS.slice(1).flatMap(l => [...said].filter(t => !langs[l].text[t]).map(t => l + ': ' + t)));
+rule('every published item has a source with a recorded licence', items.filter(i => !i.sources.length || !i.sources.every(s => /^https?:\/\/[^ ]+$/.test(s.url) && s.licence && s.licence !== 'Not checked')).map(name));
+rule('every item belongs to a known peak', items.filter(i => i.kind === 'limit' ? !i.body.applies.length || !i.body.applies.every(a => ids.has(a.peak)) : !ids.has(i.peak)).map(name));
+const limits = of('limit');
+rule('every access limit has a linked source, a park link, the date it was checked and a later date to check it again', limits.filter(({ body: x, sources }) => !x.text.it || !https(sources[0].url) || !https(x.park_url) || !day(x.checked) || !day(x.review_by) || x.review_by <= x.checked).map(name));
+rule('no text says that a trail is open', items.filter(i => i.body.text && /\b(è|sono) apert|\bis open\b|\bare open\b/i.test(Object.values(i.body.text).join(' '))).map(name));
+rule('every text exists in Italian', items.filter(i => i.body.text && !i.body.text.it).map(name));
 rule('every language has the same page wording', LANGS.flatMap(l => Object.keys(langs.it.ui).filter(k => langs.it.ui[k] !== '' && !langs[l].ui[k]).map(k => l + ': ' + k)));
 const before = ['trails.json', 'descriptions.json', ...LANGS.map(l => `lang/${l}.json`)].map(f => [f, fs.readFileSync(path.join(S, f), 'utf8')]);
 execFileSync('python3', [path.join(R, 'tools/content.py')]); execFileSync('python3', [path.join(R, 'tools/lang.py')]);
@@ -29,5 +28,9 @@ rule('files stay within the free limits (20,000 files, 25 MiB each)', files.leng
 const index = json('site/index.json'); rule('every terrain tile in the index exists', [...index.near.map(k => 'n' + k), ...index.mid.map(k => 'm' + k), 'far'].filter(k => !fs.existsSync(path.join(S, 't', k + '.png'))));
 // The font licence must keep its copyright line, which has the author's public address.
 rule('no email address or key in the repository', execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: R, encoding: 'utf8' }).trim().split('\n').filter(f => /\.(js|py|json|jsonc|md|html|txt|csv|yml)$/.test(f) && f !== 'package-lock.json' && f !== 'site/f/OFL.txt' && fs.existsSync(path.join(R, f))).filter(f => /[\w.+-]+@(?!users\.noreply|\d)[\w-]+\.(com|it|org|net)\b|-{5}BEGIN|gh[pousr]_\w{20}/.test(fs.readFileSync(path.join(R, f), 'utf8'))));
-const single = Object.values(about).filter(d => !d.source.includes(' ; ')).length; console.log(`note  ${single} of ${Object.keys(about).length} descriptions rest on one source; ${limits.length} access limits, none confirmed by the park`);
+const today = new Date().toISOString().slice(0, 10), texts = items.filter(i => i.body.text), single = of('text').filter(i => i.sources.length < 2).length;
+console.log(`note  ${single} of ${of('text').length} descriptions rest on one source`);
+console.log(`note  ${items.filter(i => !i.reviewed).length} of ${items.length} published items were carried over and never reviewed`);
+console.log(`note  ${limits.filter(i => i.body.review_by < today).length} of ${limits.length} access limits are past their date and hidden in the app`);
+for (const l of LANGS.slice(1)) console.log(`note  ${l}: ${texts.filter(i => !i.body.text[l]).length} texts missing, ${texts.filter(i => i.languages_checked.includes(l)).length} of ${texts.length} checked by a speaker`);
 process.exit(bad ? 1 : 0);

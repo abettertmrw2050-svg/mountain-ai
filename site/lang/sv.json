@@ -86,9 +86,24 @@
 "aMapOut": "Zooma ut kartan",
 "near": "Nära {t}",
 "main": "Huvudtoppen, {h}, är dold bakom den.",
-"camera": "Känn igen berg med kameran"
+"camera": "Känn igen berg med kameran",
+"recheck": "En begränsning av tillträdet här behöver kontrolleras igen. Fråga parken innan du ger dig av."
 },
 "text": {
+"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guidad topptur från Pescasseroli: cirka 17 km, 8–9 timmar, krävande.",
+"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.": "Natt med självhushåll i stugan Prato Rosso (1536 m, 8 platser), cirka 3 timmar från toppen.",
+"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.": "Leden genom Val di Rose till stugan Forca Resuni (1952 m): cirka 3 timmar uppför, gemsernas trakter.",
+"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.": "Guidad vandring från Val Fondillo: cirka 10 km, 7 timmar, med utsatta partier på kammen.",
+"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.": "Guidad topptur från Pianoro Le Forme över Passo dei Monaci: cirka 13 km, 7 timmar.",
+"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.": "Guidad snöskotur i Terraegnadalen, nedanför kammen: cirka 12 km, 6 timmar.",
+"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.": "Snöskotur i Ziomasdalen, från SR479 strax efter Passo Godi.",
+"Sci di discesa agli impianti di Pescasseroli.": "Utförsåkning vid Pescasserolis liftar.",
+"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.": "Parken kan stänga led F10 på våren för att skydda björnarna: 2025 var den stängd från slutet av maj till 15 juni. Kontrollera med parken.",
+"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).": "Nordostsidan ligger i det strikta reservatet och är stängd året runt enligt Montagna.TV (augusti 2025).",
+"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.": "På sommaren endast med guide och bokning, för att skydda gemsen. 2026: 25 juli till 13 september, stängt på måndagar. Kontrollera datum för 2027 med parken.",
+"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.": "I augusti och september är den gemensamma sträckan på lederna C5 och B4, mellan passet Val Callano och Valle Carbonara, begränsad för att skydda björnen. 2025 (2 augusti till 21 september) endast med guide, högst 10 personer per dag. Kontrollera med parken.",
+"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).": "Toppen ligger i det strikta reservatet och är stängd året runt enligt Montagna.TV (augusti 2025).",
+"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.": "Ingen markerad led till toppen i OpenStreetMaps data.",
 "Domina la conca di Pescasseroli e Opi. Negli anni Settanta WWF e CAI fermarono un progetto di impianti di risalita, e nel 1976 il Parco si allargò fino a comprenderlo.": "Berget reser sig över dalgången vid Pescasseroli och Opi. På 1970-talet stoppade WWF och den italienska alpklubben ett liftprojekt, och 1976 utvidgades parken så att berget kom med.",
 "È il punto più alto del Marsicano, qualche metro sopra la cima da 2245 m che porta il nome del monte.": "Marsicanos högsta punkt, några meter över den 2245 m höga topp som bär bergets namn.",
 "Chiude in alto la Val di Corte, che parte tra i prati, si stringe in una forra e si apre in un anfiteatro senza alberi. I boschi della valle ospitano orsi e cervi.": "Berget stänger den övre änden av Val di Corte, som börjar bland ängar, smalnar till en ravin och öppnar sig i en trädlös gryta. I dalens skogar lever björnar och hjortar.",
@@ -135,20 +150,6 @@
 "È la montagna degli impianti da sci di Pescasseroli, a ovest del paese.": "Berget med Pescasserolis skidliftar, väster om byn.",
 "Sta sulla lunga cresta a ovest di Pescasseroli che continua fino al Monte Tranquillo. Sotto la cima ci sono faggete.": "Toppen ligger på den långa kammen väster om Pescasseroli som fortsätter till Monte Tranquillo. Nedanför toppen finns bokskogar.",
 "Una delle cime delle Mainarde, con una cresta rocciosa in vetta. Si trova sul versante laziale, sopra Picinisco e San Biagio Saracinisco.": "En av Mainardes toppar, med en klippig toppkam. Den ligger på Laziosidan, ovanför Picinisco och San Biagio Saracinisco.",
-"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.": "En balkong över Fucinoslätten, med Velino och Gran Sasso i bakgrunden.",
-"Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guidad topptur från Pescasseroli: cirka 17 km, 8–9 timmar, krävande.",
-"Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.": "Natt med självhushåll i stugan Prato Rosso (1536 m, 8 platser), cirka 3 timmar från toppen.",
-"Il versante nord-est è nella riserva integrale, chiuso tutto l'anno secondo Montagna.TV (agosto 2025).": "Nordostsidan ligger i det strikta reservatet och är stängd året runt enligt Montagna.TV (augusti 2025).",
-"Il Parco può chiudere il sentiero F10 in primavera per proteggere gli orsi: nel 2025 fu chiuso da fine maggio al 15 giugno. Verificare con il Parco.": "Parken kan stänga led F10 på våren för att skydda björnarna: 2025 var den stängd från slutet av maj till 15 juni. Kontrollera med parken.",
-"Itinerario della Val di Rose fino al Rifugio di Forca Resuni (1952 m): circa 3 ore a salire, luogo da camosci.": "Leden genom Val di Rose till stugan Forca Resuni (1952 m): cirka 3 timmar uppför, gemsernas trakter.",
-"Nessun sentiero segnato fino in cima nei dati OpenStreetMap.": "Ingen markerad led till toppen i OpenStreetMaps data.",
-"Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.": "Guidad vandring från Val Fondillo: cirka 10 km, 7 timmar, med utsatta partier på kammen.",
-"D'estate si percorre solo con guida e prenotazione, per proteggere il camoscio. Nel 2026: dal 25 luglio al 13 settembre, chiuso il lunedì. Date 2027 da verificare con il Parco.": "På sommaren endast med guide och bokning, för att skydda gemsen. 2026: 25 juli till 13 september, stängt på måndagar. Kontrollera datum för 2027 med parken.",
-"Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.": "Guidad topptur från Pianoro Le Forme över Passo dei Monaci: cirka 13 km, 7 timmar.",
-"Tra agosto e settembre il tratto comune ai sentieri C5 e B4, tra il valico di Val Callano e Valle Carbonara, è limitato per proteggere l'orso. Nel 2025 (2 agosto - 21 settembre) solo con guida, massimo 10 persone al giorno. Verificare con il Parco.": "I augusti och september är den gemensamma sträckan på lederna C5 och B4, mellan passet Val Callano och Valle Carbonara, begränsad för att skydda björnen. 2025 (2 augusti till 21 september) endast med guide, högst 10 personer per dag. Kontrollera med parken.",
-"Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.": "Guidad snöskotur i Terraegnadalen, nedanför kammen: cirka 12 km, 6 timmar.",
-"Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.": "Snöskotur i Ziomasdalen, från SR479 strax efter Passo Godi.",
-"La cima è nella riserva integrale, chiusa tutto l'anno secondo Montagna.TV (agosto 2025).": "Toppen ligger i det strikta reservatet och är stängd året runt enligt Montagna.TV (augusti 2025).",
-"Sci di discesa agli impianti di Pescasseroli.": "Utförsåkning vid Pescasserolis liftar."
+"È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.": "En balkong över Fucinoslätten, med Velino och Gran Sasso i bakgrunden."
 }
 }

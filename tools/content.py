@@ -1,11 +1,12 @@
-# Builds what the pop-up reads from the master copies in data/. Run this first, then tools/lang.py.
+# Builds what the pop-up reads from data/content.json, which is the approved content of the database. Run this first, then tools/lang.py.
+# Never edit data/content.json by hand: the next export from the database overwrites it.
 import json, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 KEEP = {
     '': ['trails', 'huts', 'activities', 'access', 'no_summit_trail'],
     'trails': ['ref', 'name', 'start', 'end', 'difficulty', 'length_km', 'ascent_m', 'time_forward', 'reach', 'url', 'restrictions'],
     'huts': ['name', 'distance_km', 'url'], 'activities': ['text', 'url', 'season'],
-    'access': ['text', 'source', 'park_url'], 'restrictions': ['text', 'source', 'park_url'], 'text': ['it', 'en'], 'no_summit_trail': ['it', 'en'],
+    'access': ['text', 'source', 'park_url', 'review_by'], 'restrictions': ['text', 'source', 'park_url', 'review_by'], 'text': ['it', 'en'], 'no_summit_trail': ['it', 'en'],
 }
 def slim(x, kind=''):
     if isinstance(x, list): return [slim(v, kind) for v in x]
@@ -13,6 +14,29 @@ def slim(x, kind=''):
     return {k: slim(x[k], k) for k in KEEP[kind] if x.get(k) not in (None, '', [], {})}
 def write(name, d):
     with open(f'site/{name}', 'w') as f: json.dump(d, f, ensure_ascii=False, indent=0)
+def build(c):
+    of = lambda kind: [i for i in c['items'] if i['kind'] == kind]
+    about = {}
+    for i in of('text'):
+        d = about[i['peak']] = {'it': i['body']['text']['it']}
+        if i['body'].get('article'): d['article'] = i['body']['article']
+        d['source'] = ' ; '.join(s['url'] for s in i['sources'])
+    trails = {}
+    at = lambda p: trails.setdefault(p, {'trails': [], 'huts': [], 'activities': [], 'access': []})
+    for i in of('trail'): at(i['peak'])['trails'].append({**i['body'], 'restrictions': []})
+    for i in of('hut'): at(i['peak'])['huts'].append(i['body'])
+    for i in of('activity'): at(i['peak'])['activities'].append({**i['body'], 'url': i['sources'][0]['url']})
+    for i in of('note'): at(i['peak'])['no_summit_trail'] = i['body']['text']
+    for i in of('limit'):
+        x = {**i['body'], 'source': i['sources'][0]['url']}
+        for a in x['applies']:
+            t = at(a['peak'])
+            if a['trail'] is None: t['access'].append(x); continue
+            hit = [r for r in t['trails'] if r['osm_relation'] == a['trail']]
+            if hit: hit[0]['restrictions'].append(x)        # a trail that is not published has nowhere to show it
+    return about, {k: slim(v) for k, v in trails.items()}
 if __name__ == '__main__':
-    write('trails.json', {k: slim(v) for k, v in json.load(open('data/trails.json')).items()})
-    write('descriptions.json', json.load(open('data/descriptions.json')))
+    about, trails = build(json.load(open('data/content.json')))
+    write('descriptions.json', about); write('trails.json', trails)
+    # The peaks the editor page can choose from, one per line.
+    with open('editor/peaks.txt', 'w') as f: f.write('\n' + ''.join(f'{p[8]}\t{p[0]}\t{p[3]}\n' for p in json.load(open('site/peaks.json'))))
