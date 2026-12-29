@@ -1,5 +1,5 @@
 {
-const $ = id => document.getElementById(id), M = window.Match, K = window.Track, RAD = K.RAD, wrap = K.wrap;
+const $ = id => document.getElementById(id), M = window.Match, K = window.Track, D = window.Trace, RAD = K.RAD, wrap = K.wrap;
 const v = $('v'), over = $('over'), g = over.getContext('2d');
 const LANGS = { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español', de: 'Deutsch', sv: 'Svenska' }, NS = 'mountain-live-lang';
 const FOV = [46, 110];           // longer side of a phone's video picture, degrees. Some phones hand a web page their extra-wide lens, about 100
@@ -127,7 +127,7 @@ const named = pose => ground.peaks.filter(p => track.knows(p.bearing) && inFrame
 const cover = () => Math.max(innerWidth / (v.videoWidth || 1), innerHeight / (v.videoHeight || 1));
 const focal = f => f / M.WIDTH * long() * cover();
 let labels = [], pickedAt = 0;
-function ridge(pts, col, wide) { g.lineWidth = wide; g.strokeStyle = col; g.beginPath(); let on = false; for (const p of pts) { if (!p) { on = false; continue; } on ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); on = true; } g.stroke(); }
+const ridge = (pts, col, wide) => D.ridge(g, pts, col, wide);
 function paint() {
   if (!running) return; requestAnimationFrame(paint);
   const w = innerWidth, h = innerHeight, r = Math.min(2, devicePixelRatio || 1), t = performance.now();
@@ -136,7 +136,7 @@ function paint() {
   const raw = cold ? cold.raw : poseAt(t - LAG); if (!raw || !v.videoWidth || (!cold && t - newest().t > 1500)) { place([]); return; }
   if (track.state === 'found' && ground) return found(raw, w, h, t);
   place([]);
-  if (cold) drawing(w, h);
+  if (cold) D.draw(g, cold, w, h, mode === 'noFit', (x, y, s) => [$('ice'), ...toPicture(x - s, y - s, 1), 2 * s / cover()]);
   else if (line && mode === 'look') searching(raw, w, h, t);
 }
 // Bearing and angle seen at a point of a picture taken with pose P: Match.project the other way round.
@@ -276,26 +276,6 @@ function freeze() {
 const toPicture = (x, y, k) => [((x - innerWidth / 2) / cover() + v.videoWidth / 2) * k, ((y - innerHeight / 2) / cover() + v.videoHeight / 2) * k];
 const toScreen = (x, y) => [(x - v.videoWidth / 2) * cover() + innerWidth / 2, (y - v.videoHeight / 2) * cover() + innerHeight / 2];
 const onPicture = (p, w, h) => track.drawn.map(([b, a]) => M.project({ ...p, f: p.f * Math.max(w, h) / M.WIDTH }, w, h, b, a)).filter(q => q && q[1] > 0 && q[1] < h);
-/* Several strokes make one line. Where they overlap the later one counts, so a wrong stretch can simply be traced again.
-   Gaps are bridged; scraps of an older stroke that a correction leaves over are dropped. */
-function joined(strokes) {
-  const y = [], of = [];
-  strokes.forEach((s, n) => { for (let i = 0; i + 1 < s.length; i++) { const [a, b] = s[i][0] <= s[i + 1][0] ? [s[i], s[i + 1]] : [s[i + 1], s[i]]; for (let x = Math.max(0, Math.ceil(a[0])); x <= Math.min(innerWidth, b[0]); x++) { y[x] = a[1] + (b[1] - a[1]) * (b[0] > a[0] ? (x - a[0]) / (b[0] - a[0]) : 0); of[x] = n; } } });
-  const out = []; for (let x = 0; x < y.length; ) { let e = x; while (e < y.length && of[e] === of[x]) e++; if (of[x] != null && (e - x >= SCRAP || of[x] === strokes.length - 1)) for (let i = x; i < e; i += i + 3 < e || i === e - 1 ? 3 : e - 1 - i) out.push([i, y[i]]); x = e; }
-  return out;
-}
-const SCRAP = 24, LENS = { size: 58, zoom: 2.4 };      // px on the screen
-// The frozen picture with the person's line, the line the app read, and a magnifier while the finger hides the ridge.
-function drawing(w, h) {
-  const both = (p, col, wide) => { ridge(p, '#2F352C', wide + 4); ridge(p, col, wide); }, no = mode === 'noFit';
-  both(cold.stroke, no ? '#F5E85A99' : '#F5E85A', no ? 3 : 5); if (no && cold.read) both(cold.read, '#fff', 2.5);
-  if (!cold.now) return; both(cold.now, '#F5E85A', 5);
-  const [x, y] = cold.now[cold.now.length - 1], R = LENS.size, z = LENS.zoom, up = y > 2 * R + 60, X = up ? Math.max(R + 6, Math.min(w - R - 6, x)) : x < w / 2 ? w - R - 6 : R + 6, Y = up ? y - R - 50 : R + 6, k = cover(), s = R / z;
-  g.save(); g.beginPath(); g.arc(X, Y, R, 0, 7); g.fillStyle = '#0B1712'; g.fill(); g.clip();
-  const [a, b] = toPicture(x - s, y - s, 1); g.drawImage($('ice'), a, b, 2 * s / k, 2 * s / k, X - R, Y - R, 2 * R, 2 * R);
-  ridge(cold.now.slice(-80).map(q => [X + (q[0] - x) * z, Y + (q[1] - y) * z]), '#F5E85A', 2.5); g.restore();
-  g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath(); g.arc(X, Y, R, 0, 7); g.stroke(); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X - 9, Y); g.lineTo(X + 9, Y); g.moveTo(X, Y - 9); g.lineTo(X, Y + 9); g.stroke();
-}
 let finger = null;
 $('live').addEventListener('pointerdown', e => {
   if ((e.target !== v && e.target !== $('ice')) || finger != null || !['stuck', 'draw', 'noFit'].includes(mode)) return;
@@ -303,15 +283,15 @@ $('live').addEventListener('pointerdown', e => {
 });
 $('live').addEventListener('pointermove', e => { if (e.pointerId !== finger || !cold) return; for (const q of e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]) { const l = cold.now[cold.now.length - 1]; if (Math.hypot(q.clientX - l[0], q.clientY - l[1]) > 2) cold.now.push([q.clientX, q.clientY]); } });
 $('live').addEventListener('pointerup', e => {
-  if (e.pointerId !== finger) return; finger = null; if (!cold) return; const s = cold.now, xs = s.map(q => q[0]); cold.now = null;
-  if (Math.max(...xs) - Math.min(...xs) < 12) return;      // a tap only holds the picture
-  cold.strokes.push(s); cold.stroke = joined(cold.strokes); compare();
+  if (e.pointerId !== finger) return; finger = null; if (!cold) return; const s = cold.now; cold.now = null;
+  if (D.span(s) < D.TAP) return;      // a tap only holds the picture
+  cold.strokes.push(s); cold.stroke = D.joined(cold.strokes, innerWidth); compare();
 });
 $('live').addEventListener('pointercancel', e => { if (e.pointerId !== finger) return; finger = null; if (cold) cold.now = null; note('drawing interrupted'); });
 function compare() {
-  const xs = cold.stroke.map(q => q[0]), wide = Math.min(innerWidth, v.videoWidth * cover()), seen = v.videoWidth * cover();
+  const wide = Math.min(innerWidth, v.videoWidth * cover()), seen = v.videoWidth * cover();
   // Half of what is on the screen, and never less than the matcher needs of the whole picture. Until then the next stroke is added.
-  if (Math.max(...xs) - Math.min(...xs) < Math.max(.5 * wide, (M.HAND.span + .01) * seen)) { mode = 'draw'; partial = true; note('line goes on'); return; }
+  if (D.span(cold.stroke) < Math.max(.5 * wide, (M.HAND.span + .01) * seen)) { mode = 'draw'; partial = true; note('line goes on'); return; }
   const k = Math.min(1, SIZE / long()), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k); shot.width = w; shot.height = h; sg.drawImage($('ice'), 0, 0, w, h);
   const px = sg.getImageData(0, 0, w, h).data.buffer, points = cold.stroke.map(q => toPicture(q[0], q[1], k)); mode = 'fit'; busy = ++frameId;
   asked = { id: busy, raw: cold.raw, sensor: cold.sensor, t: performance.now(), place: placeId, points, w, h };
@@ -324,7 +304,7 @@ function compared(d, n) {
   if (second) d.verdict = 'green';
   note(second ? 'DRAWN, second to a match' : d.verdict === 'green' ? 'DRAWN' : 'drawing not matched', `${d.ms} ms, ${n}, facing ${d.pose ? d.pose.yaw.toFixed(1) : '-'}, view ${d.pose ? (2 * Math.atan(M.WIDTH / 2 / d.pose.f) / RAD).toFixed(0) : '-'}${d.guided ? ', with compass' : ''}, checks ${d.checks ? Object.entries(d.checks).filter(x => x[1]).map(x => x[0]).join('+') || 'none' : '-'}${d.why ? ', ' + d.why : ''}`);
   if (d.verdict !== 'green') {
-    const q = d.read, z = q && v.videoWidth / q.W; cold.why = d.why; cold.read = q && q.from != null ? Array.from({ length: Math.floor((q.to - q.from) / 2) + 1 }, (_, i) => toScreen((q.from + 2 * i) * z, q.line[q.from + 2 * i] * z)) : null; mode = 'noFit'; return;
+    cold.why = d.why; cold.read = D.heard(d.read, (x, y) => toScreen(x * v.videoWidth, y * v.videoWidth)); mode = 'noFit'; return;
   }
   const P = { ...d.pose, f: d.pose.f * Math.max(asked.w, asked.h) / M.WIDTH }, t = performance.now();
   track.sketch(cold.raw, d.pose, d.pose.f, d.points, asked.points.map(q => sight(P, asked.w, asked.h, q[0], q[1])), t); foundAt = t; shown = { ...track.link, f: track.f }; line = null; mode = 'drawn'; if (navigator.vibrate) navigator.vibrate(40);
