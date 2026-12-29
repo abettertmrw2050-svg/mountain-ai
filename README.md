@@ -47,13 +47,14 @@ GitHub stops the nightly job after 60 days without a change in the repository. S
 - **Panorama:** at least 87 of 94 labels from published photo panoramas are found, in the right order.
 - **Recognition:** at least 11 of 16 sample photos are recognised, and no wrong place or direction is ever confirmed.
 - **Drawing:** when the app can't read the ridge, a person draws it with a finger. At least 38 of 64 imitated drawings on the sample photos lead to a match, and none to a wrong place or direction.
+- **Lens:** some phones give a web page their extra-wide lens. Pictures painted from the terrain, seen with lenses of 60 to 105 degrees, are recognised, and none at a wrong place or direction.
 - **Pages:** every page opens without errors, and the camera page works on a simulated phone.
 
 Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag. Releases go to Cloudflare and need the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs the template "Edit Cloudflare Workers" plus the permission D1 Edit.
 
 ## Not proven yet
 
-Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has been tried with imitated drawings only.
+Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only.
 
 ## Licences
 

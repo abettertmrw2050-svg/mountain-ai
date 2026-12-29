@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id), M = window.Match, K = window.Track, RAD = K.RAD, wrap = K.wrap;
 const v = $('v'), over = $('over'), g = over.getContext('2d');
 const LANGS = { it: 'Italiano', en: 'English', fr: 'Français', es: 'Español', de: 'Deutsch', sv: 'Svenska' }, NS = 'mountain-live-lang';
-const FOV = [46, 80];            // longer side of a phone's video picture, degrees, until a match has measured it
+const FOV = [46, 110];           // longer side of a phone's video picture, degrees. Some phones hand a web page their extra-wide lens, about 100
 const NORTH = 4;                 // compass north to true north in central Italy, degrees; only a hint, so one value will do
 const SIZE = 640;                // longer side of the picture handed to the matcher, px
 const LAG = 60;                  // the picture on screen is older than the sensor reading, ms; an estimate
@@ -19,6 +19,7 @@ let gps = null, spot = null, ground = null, placeId = 0, placing = false, part =
 /* What the screen is doing. look: searching or following. stuck: no match in time, asks for a drawing (the search goes on behind it).
    draw, fit, noFit, drawn: the picture is frozen while the person draws, the line is compared, it did not match, or it did. */
 let mode = 'look', cold = null, waited = 0, tooShort = false;
+let lens = '';                   // the name the phone gives its camera, for the test log
 let busy = 0, frameId = 0, line = null, tries = 0, lostAt = 0, foundAt = 0, shown = null, sel = null;
 const track = new K.Tracker(), log = [];
 const note = (what, more = '') => { log.push(((performance.now() - began) / 1000).toFixed(1) + ' s  ' + what + (more ? '  ' + more : '')); if (log.length > 160) log.splice(20, 1); };
@@ -232,7 +233,7 @@ function thaw() { mode = 'look'; waited = 0; cold = null; tooShort = false; $('i
 function freeze() {
   const raw = poseAt(performance.now() - LAG); if (!raw || !v.videoWidth) return false;
   const c = $('ice'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); c.hidden = false;
-  const k = compass(); cold = { raw, stroke: [], sensor: k == null ? null : { yaw: k, pitch: raw.pitch, roll: raw.roll } }; mode = 'draw'; tooShort = false; shut(); return true;
+  const k = compass(); cold = { raw, stroke: [], sensor: k == null ? null : { yaw: k, pitch: raw.pitch, roll: raw.roll } }; mode = 'draw'; tooShort = false; shut(); note('picture held for drawing'); return true;
 }
 // Screen to picture, both ways round the crop that fills the screen.
 const toPicture = (x, y, k) => [((x - innerWidth / 2) / cover() + v.videoWidth / 2) * k, ((y - innerHeight / 2) / cover() + v.videoHeight / 2) * k];
@@ -244,11 +245,11 @@ $('live').addEventListener('pointerdown', e => {
 });
 $('live').addEventListener('pointermove', e => { if (e.pointerId !== finger || !cold) return; for (const q of e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]) { const l = cold.stroke[cold.stroke.length - 1]; if (Math.hypot(q.clientX - l[0], q.clientY - l[1]) > 2) cold.stroke.push([q.clientX, q.clientY]); } });
 $('live').addEventListener('pointerup', e => { if (e.pointerId !== finger) return; finger = null; if (cold) compare(); });
-$('live').addEventListener('pointercancel', e => { if (e.pointerId !== finger) return; finger = null; if (cold) cold.stroke = []; });
+$('live').addEventListener('pointercancel', e => { if (e.pointerId !== finger) return; finger = null; if (cold) cold.stroke = []; note('drawing interrupted'); });
 function compare() {
   const xs = cold.stroke.map(q => q[0]), wide = Math.min(innerWidth, v.videoWidth * cover()), seen = v.videoWidth * cover();
   // Half of what is on the screen, and never less than the matcher needs of the whole picture.
-  if (Math.max(...xs) - Math.min(...xs) < Math.max(.5 * wide, (M.HAND.span + .01) * seen)) { tooShort = true; cold.stroke = []; return; }
+  if (Math.max(...xs) - Math.min(...xs) < Math.max(.5 * wide, (M.HAND.span + .01) * seen)) { tooShort = true; cold.stroke = []; note('drawing too short'); return; }
   const k = Math.min(1, SIZE / long()), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k); shot.width = w; shot.height = h; sg.drawImage($('ice'), 0, 0, w, h);
   const px = sg.getImageData(0, 0, w, h).data.buffer, points = cold.stroke.map(q => toPicture(q[0], q[1], k)); mode = 'fit'; busy = ++frameId;
   asked = { id: busy, raw: cold.raw, sensor: cold.sensor, t: performance.now(), place: placeId, points, w, h };
@@ -259,7 +260,7 @@ function compared(d, n) {
   // A drawing that fits well but falls short of the limits still counts when an earlier picture passed them all with the same answer.
   const c = d.numbers, r = cold.raw, second = d.verdict !== 'green' && d.pose && c.fits >= M.GUIDED.fits && c.cost <= M.GUIDED.cost && track.agrees({ yaw: wrap(d.pose.yaw - r.yaw), pitch: d.pose.pitch - r.pitch }, d.pose.f, performance.now(), K.RULES.handWait);
   if (second) d.verdict = 'green';
-  note(second ? 'DRAWN, second to a match' : d.verdict === 'green' ? 'DRAWN' : 'drawing not matched', `${d.ms} ms, ${n}, facing ${d.pose ? d.pose.yaw.toFixed(1) : '-'}${d.guided ? ', with compass' : ''}, checks ${d.checks ? Object.entries(d.checks).filter(x => x[1]).map(x => x[0]).join('+') || 'none' : '-'}`);
+  note(second ? 'DRAWN, second to a match' : d.verdict === 'green' ? 'DRAWN' : 'drawing not matched', `${d.ms} ms, ${n}, facing ${d.pose ? d.pose.yaw.toFixed(1) : '-'}, view ${d.pose ? (2 * Math.atan(M.WIDTH / 2 / d.pose.f) / RAD).toFixed(0) : '-'}${d.guided ? ', with compass' : ''}, checks ${d.checks ? Object.entries(d.checks).filter(x => x[1]).map(x => x[0]).join('+') || 'none' : '-'}`);
   if (d.verdict !== 'green') { mode = 'noFit'; return; }
   const P = { ...d.pose, f: d.pose.f * Math.max(asked.w, asked.h) / M.WIDTH }, t = performance.now();
   track.sketch(cold.raw, d.pose, d.pose.f, d.points, asked.points.map(q => sight(P, asked.w, asked.h, q[0], q[1])), t); foundAt = t; shown = { ...track.link, f: track.f }; line = null; mode = 'drawn'; if (navigator.vibrate) navigator.vibrate(40);
@@ -281,7 +282,7 @@ function open(p) {
 const shut = () => { $('peak').hidden = $('test').hidden = true; sel = null; };
 document.querySelectorAll('.shut').forEach(b => { b.onclick = shut; }); document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 over.parentNode.addEventListener('click', e => { if (e.target === v) shut(); });
-const report = () => ['Mountain-AI live view v2', new Date().toISOString(), `Camera ${v.videoWidth}x${v.videoHeight}, screen ${innerWidth}x${innerHeight}, angle ${turn()}`, `Motion ${relSeen ? 'gyro-based' : 'compass-based'}, compass ${ios ? 'iPhone' : abs ? 'absolute orientation' : 'none'}`, ...log, navigator.userAgent].join('\n');
+const report = () => ['Mountain-AI live view v2', new Date().toISOString(), `Camera ${v.videoWidth}x${v.videoHeight}, screen ${innerWidth}x${innerHeight}, angle ${turn()}`, `Lens ${lens || 'unknown'}, search ${FOV.join('-')}`, `Motion ${relSeen ? 'gyro-based' : 'compass-based'}, compass ${ios ? 'iPhone' : abs ? 'absolute orientation' : 'none'}`, ...log, navigator.userAgent].join('\n');
 $('info').onclick = () => { $('peak').hidden = true; $('log').value = report(); $('copy').textContent = W.copy; $('test').hidden = false; $('test').focus({ preventScroll: true }); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('log').value); $('copy').textContent = W.copied; } catch (e) { $('log').focus(); $('log').select(); } };
 
@@ -289,6 +290,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('l
 async function camera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no camera access');
   stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); v.srcObject = stream; await v.play().catch(() => {});
+  const cam = stream.getVideoTracks()[0], set = cam && cam.getSettings ? cam.getSettings() : {}; lens = (cam ? cam.label : '') + (set.zoom ? ', zoom ' + set.zoom : '');
 }
 const awake = async () => { try { await navigator.wakeLock.request('screen'); } catch (e) { /* the screen may dim; nothing else is lost */ } };
 let watching = false;

@@ -229,7 +229,7 @@ function match(S, X, options = {}) {
   const slope = o.roll ? [Math.tan((o.roll[0] - o.roll[1]) * RAD), Math.tan((o.roll[0] + o.roll[1]) * RAD)] : [-.12, .12];
   const list = [], r = new Float32Array(N), sorted = new Float32Array(N);
   for (let f = fr[0]; f <= fr[1] * 1.001; f *= 1.05) {
-    const off = xs.map(x => Math.atan(x / f) / RAD), sec = xs.map(x => Math.sqrt(1 + x * x / f / f)), dy = Math.max(.12, Math.min(.5, 2.2 / f / RAD));
+    const off = xs.map(x => Math.atan(x / f) / RAD), sec = xs.map(x => Math.sqrt(1 + x * x / f / f)), dy = Math.max(.12, Math.min(.9, 2.2 / f / RAD));
     const y0 = o.yaw ? o.yaw[0] - o.yaw[1] : 0, y1 = o.yaw ? o.yaw[0] + o.yaw[1] : 360;
     for (let yaw = y0; yaw < y1; yaw += dy) {
       for (let i = 0; i < N; i++) { const t = Math.round(((yaw + off[i]) / 360 * X.rays) % X.rays + X.rays) % X.rays; r[i] = ys[i] + f * sec[i] * Math.tan(X.a[t] * RAD); }
@@ -260,11 +260,14 @@ function match(S, X, options = {}) {
 }
 /* The green checks. Limits were set on one half of the photos and on wrong places, then left alone. */
 const LIMITS = { far: .5, relief: 2, rms: 1.3, strength: 3.5, weak: 3, cost: .06, over: .03, margin: .01, times: 1.5, drift: 1 };
+/* The wider the lens, the more degrees each pixel covers, so the same gap in pixels proves less. Beyond WIDE the limits get stricter in proportion. */
+const WIDE = WIDTH / 2 / Math.tan(40 * RAD);      // focal length of an 80 degree lens, px; the limits were set on lenses up to there
+const wider = J => Math.max(1, WIDE / J.pose.f);
 function checks(J) {
-  const L = LIMITS;
+  const L = LIMITS, k = wider(J);
   return {
     ridge: J.far >= L.far && J.relief >= L.relief,                                       // enough far ridge, and not a straight line
-    close: J.rms <= L.rms && J.over <= L.over && (J.strength >= L.strength || J.strength >= L.weak && J.cost <= L.cost),   // the two lines nearly overlap, for the relief they have
+    close: J.rms <= L.rms / k && J.over <= L.over && (k === 1 || J.cost <= GUIDED.cost / k) && (J.strength >= L.strength * k || J.strength >= L.weak * k && J.cost <= L.cost / k),   // the two lines nearly overlap, for the relief they have
     clear: J.rival >= J.cost + L.margin && J.strength >= J.rivalStrength * L.times       // no other direction makes nearly as good a case
   };
 }
@@ -281,12 +284,15 @@ function steady(px, w, h, X, options, J) {
 }
 /* Limits for a search narrowed by the phone's compass and tilt. Set on the first half of the photos, then left alone.
    The strength asked for rises with the cost, and the gap between the lines, so a rough fit needs a very distinctive ridge. */
-const GUIDED = { compass: 40, pitch: 4, roll: 5, fits: .9, cost: .1, relief: 1.3, rms: 1.3, strength: 2.7, rise: 20, from: .07, rough: 2.5, fine: .5, over: .03, margin: .01, times: 1.4, veto: .03, tiltOff: 6 };
-function guidedChecks(J, blind) {
-  const L = GUIDED;
+const GUIDED = { compass: 40, pitch: 4, roll: 5, fits: .9, cost: .1, relief: 1.3, rms: 1.3, strength: 2.7, rise: 20, from: .07, rough: 2.5, fine: .5, over: .03, margin: .01, times: 1.4, veto: .03, tiltOff: 6, tilt: 2 };
+// A phone knows up from down to about 2 degrees. An answer that needs more than that, in height or in tilt, has to fit better.
+const tilted = (J, s) => s && s.pitch != null ? Math.max(Math.abs(J.pose.pitch - s.pitch), Math.abs(J.pose.roll - (s.roll || 0))) : 0;
+const doubt = (J, s) => 1 + Math.max(0, tilted(J, s) - GUIDED.tilt) / 2;
+function guidedChecks(J, blind, sensor) {
+  const L = GUIDED, k = wider(J);
   return {
     ridge: J.fits >= L.fits && J.allRelief >= L.relief,
-    close: J.allRms <= L.rms && J.cost <= L.cost && J.over <= L.over && J.allStrength >= L.strength + L.rise * Math.max(0, J.cost - L.from) + L.rough * Math.max(0, J.allRms - L.fine),
+    close: J.allRms <= L.rms / k && J.cost <= L.cost / k / doubt(J, sensor) && J.over <= L.over && J.allStrength >= k * (L.strength + L.rise * Math.max(0, J.cost - L.from) + L.rough * Math.max(0, J.allRms - L.fine)),
     // No other direction near the compass makes as good a case, and the full circle does not clearly prefer another one.
     clear: J.rival >= J.cost + L.margin && J.allStrength >= J.rivalAll * L.times && !(apart(blind.pose.yaw, J.pose.yaw) > 5 && blind.cost < J.cost - L.veto)
   };
@@ -301,12 +307,12 @@ function blindGreen(px, w, h, X, options) {
 function green(px, w, h, X, options) {
   const { sensor, ...free } = options, B = blindGreen(px, w, h, X, free);
   if (!sensor || B.green) {
-    if (sensor && sensor.pitch != null && Math.abs(B.pose.pitch - sensor.pitch) > GUIDED.tiltOff) { B.green = false; B.checks.clear = false; }
+    if (tilted(B, sensor) > GUIDED.tiltOff) { B.green = false; B.checks.clear = false; }
     return B;
   }
   const o = { ...free, yaw: [sensor.yaw, GUIDED.compass], pitch: sensor.pitch == null ? null : [sensor.pitch, GUIDED.pitch], roll: sensor.roll == null ? null : [sensor.roll, GUIDED.roll] }, J = recognise(px, w, h, X, o);
   if (!J) return B;
-  const c = guidedChecks(J, B); J.checks = c; J.guided = true;
+  const c = guidedChecks(J, B, sensor); J.checks = c; J.guided = true;
   c.steady = c.ridge && c.close && c.clear ? steady(px, w, h, X, o, J) : null; J.green = c.steady === true;
   return J;
 }
@@ -388,12 +394,12 @@ function sketched(px, w, h, X, options, points) {
   const lines = [[3, 1], [3, .55], [0, 1]].map(([mode, k]) => skylineOf(img, mode, null, { ...hand, reach: hand.reach * k }));
   const fit = o => { let top = null; for (const S of lines) { const R = match(S, X, o); if (!R || top && R.best.cost >= top.cost) continue; top = judge(S, X, R); top.S = S; } return top; }, B = fit(free); if (!B) return null;
   // A drawing is one picture and one line, so the answer has to beat every other direction by more than usual.
-  const settle = (J, c) => { c.close = c.close && J.cost <= GUIDED.cost && J.fits >= GUIDED.fits; c.clear = c.clear && J.rival >= J.cost + HAND.margin && J.allStrength >= J.rivalAll * HAND.times; J.checks = c; J.green = c.ridge && c.close && c.clear; return J; };
+  const settle = (J, c) => { c.close = c.close && J.cost <= GUIDED.cost / doubt(J, sensor) && J.fits >= GUIDED.fits; c.clear = c.clear && J.rival >= J.cost + HAND.margin && J.allStrength >= J.rivalAll * HAND.times; J.checks = c; J.green = c.ridge && c.close && c.clear; return J; };
   settle(B, checks(B)); B.guided = false;
-  if (sensor && sensor.pitch != null && Math.abs(B.pose.pitch - sensor.pitch) > GUIDED.tiltOff) B.green = B.checks.clear = false;
+  if (tilted(B, sensor) > GUIDED.tiltOff) B.green = B.checks.clear = false;
   if (B.green || !sensor) return B;
   const J = fit({ ...free, yaw: [sensor.yaw, GUIDED.compass], pitch: sensor.pitch == null ? null : [sensor.pitch, GUIDED.pitch], roll: sensor.roll == null ? null : [sensor.roll, GUIDED.roll] }); if (!J) return B;
-  J.guided = true; return settle(J, guidedChecks(J, B));
+  J.guided = true; return settle(J, guidedChecks(J, B, sensor));
 }
 const api = { sketched, handLine, HAND, lift, green, checks, guidedChecks, GUIDED, steady, LIMITS, recognise, shrink, skylineOf, expected, match, judge, gaps, project, refine, buffer, OPTIONS, RAD, apart, WIDTH };
 if (typeof module !== 'undefined') module.exports = api; else window.Match = api;
