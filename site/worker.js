@@ -29,17 +29,25 @@ async function place({ lat, lon, id }) {
   }
   postMessage({ step: 'ready', id, a: X.a, d: X.d, peaks: list });
 }
+/* Why a picture gave no names, for the message on the screen.
+   flat: the line fits the terrain, but its shape proves too little. faint: much of the edge is hardly there. other: the line follows something else. */
+function reason(J) {
+  if (!J) return 'other'; if (J.fits >= M.GUIDED.fits && J.cost <= M.GUIDED.cost) return 'flat';
+  const S = J.S, a = S.from || 0, b = S.to || S.W; let n = 0; for (let x = a; x < b; x++) n += S.sure[x] > .5; return n < .5 * (b - a) ? 'faint' : 'other';
+}
+// Mean brightness of the brighter half of the picture, 0 to 255: at dusk the sky is still brighter than the land.
+function light(img) { const l = []; for (let i = 0; i < img.d.length; i += 3 * 37) l.push((img.d[i] + img.d[i + 1] + img.d[i + 2]) / 3); l.sort((a, b) => b - a); const n = l.length >> 1; let s = 0; for (let i = 0; i < n; i++) s += l[i]; return Math.round(s / n); }
 function frame(q) {
   if (!X || q.place !== job) return postMessage({ step: 'result', id: q.id, kind: 'none' });
   const px = new Uint8ClampedArray(q.px), t0 = performance.now();
   // A first reading to show at once: of two ways to read the picture, the one with the clearer edge.
-  if (!q.expect && !q.points) { const img = M.shrink(px, q.w, q.h), clear = S => S.sure.reduce((a, b) => a + b, 0), a = M.skylineOf(img), b = M.skylineOf(img, 2), S = clear(b) > clear(a) * 1.05 ? b : a; postMessage({ step: 'line', id: q.id, line: S.line, W: S.W, H: S.H }); }
+  if (!q.expect && !q.points) { const img = M.shrink(px, q.w, q.h), clear = S => S.sure.reduce((a, b) => a + b, 0), a = M.skylineOf(img), b = M.skylineOf(img, 2), S = clear(b) > clear(a) * 1.05 ? b : a; postMessage({ step: 'line', id: q.id, line: S.line, W: S.W, H: S.H, light: light(img) }); }
   let J, verdict, green = false;
   if (q.points) { J = M.sketched(px, q.w, q.h, X, { fov: q.fov, sensor: q.sensor || undefined }, q.points); green = !!J && J.green; verdict = green ? 'green' : 'none'; }
   else if (q.expect) { const r = C.check(px, q.w, q.h, X, q.expect, q.drawn); J = r.J; verdict = r.verdict; }
   else { J = M.green(px, q.w, q.h, X, { fov: q.fov, sensor: q.sensor || undefined }); green = !!J && J.green; verdict = green ? 'green' : 'none'; }
   const points = []; if (J && (green || q.points || verdict === 'fix' || verdict === 'flat')) for (let i = 0; i < J.G.n; i++) points.push([J.G.b[i], J.fit[i] > 0]);
-  postMessage({ step: 'result', id: q.id, kind: q.points ? 'sketch' : q.expect ? 'check' : 'search', verdict, points, line: !q.expect && !q.points && J ? J.S.line : null, pose: J && J.pose, guided: !!(J && J.guided),
+  postMessage({ step: 'result', id: q.id, kind: q.points ? 'sketch' : q.expect ? 'check' : 'search', verdict, points, line: !q.expect && !q.points && J ? J.S.line : null, pose: J && J.pose, guided: !!(J && J.guided), why: green || q.expect ? null : reason(J), read: q.points && J && !green ? { line: J.S.line, from: J.S.from, to: J.S.to, W: J.S.W } : null,
     numbers: J && { cost: +J.cost.toFixed(3), fits: +J.fits.toFixed(2), rms: +J.allRms.toFixed(2), relief: +J.allRelief.toFixed(1), strength: +J.allStrength.toFixed(1) }, checks: J && J.checks, ms: Math.round(performance.now() - t0) });
 }
 onmessage = ({ data: q }) => {

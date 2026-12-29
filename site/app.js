@@ -335,6 +335,9 @@ $('mine').onclick = () => locate(false);
     [, peaks, towns, about, trails] = await Promise.all([T.start(), json('peaks.json'), json('towns.json'), extra('descriptions.json'), extra('trails.json')]);
     $('places').append(...PLACES.map(([n, face]) => { const t = towns.find(t => t[0] === n), b = make('button', n); b.onclick = () => { mapView = { lat: t[1], lon: t[2], z: Math.max(mapView.z, 420) }; go({ name: n, lat: t[1], lon: t[2], face }); }; return b; }));
     $('mine').hidden = !canLocate;
+    // The camera page hands over its place and direction after the #, which stays in the browser.
+    const m = location.hash.match(/^#(\d+\.\d+),(\d+\.\d+),(\d+)$/);
+    if (m && inPilot(+m[1], +m[2])) { mapView = { lat: +m[1], lon: +m[2], z: Math.max(mapView.z, 900) }; go({ ...spotAt(+m[1], +m[2]), face: +m[3] % 360 }); return; }
     // Someone who already allowed the location starts from it. The browser's question is never put up without a tap.
     if (canLocate && navigator.permissions) { const s = await navigator.permissions.query({ name: 'geolocation' }).catch(() => null); if (s && s.state === 'granted' && await locate(true)) return; }
     let to = START; try { const s = JSON.parse(store.get(NS)); if (s && inPilot(s.lat, s.lon)) to = s; } catch (e) {}
