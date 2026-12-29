@@ -1,0 +1,3 @@
+// Finds a text that says a trail or hut is open, in the six languages. The app never says so: conditions change and nobody here checks them daily.
+// Used by the editor and by the release check. JavaScript's \b ignores accented letters, so the edges are written out.
+module.exports = text => /(?<!\p{L})(?:(?:è|é|e'|sono|resta|restano|rimane|rimangono) (?:\p{L}+ )?apert[oaie]|(?:is|are|stays|remains?) (?:\w+ )?open|(?:est|sont|reste|restent) (?:\p{L}+ )?ouvert(?:e|s|es)?|(?:está|están|sigue|siguen) (?:\p{L}+ )?abiert[oa]s?|(?:ist|sind|bleibt|bleiben) (?:\p{L}+ )?(?:geöffnet|offen)|(?:är|förblir) (?:\p{L}+ )?(?:öppen|öppet|öppna))(?!\p{L})/iu.test(text);

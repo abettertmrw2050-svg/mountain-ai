@@ -16,20 +16,39 @@ Position and pictures are processed on the phone and are not sent. The host can 
 `npm ci`, then `npm run serve` and open http://localhost:8080. A phone needs https for the camera, so test there on the released site.
 
 - `site/` is the app, exactly as released.
-- `data/` holds the master copies of the texts, translations and trails. Edit them there and run `npm run build`; never edit the built files in `site/`.
+- `data/content.json` and `data/backup.json` come from the database. Texts, trails, access limits and their sources are changed in the editor, not in these files.
+- `editor/` is the editor, a separate Cloudflare Worker with a D1 database. The rules for publishing are in `editor/migrations/`.
+- After a change to the page wording in `tools/lang.py`, run `npm run build`. Never edit the built files in `site/`.
 - `data/build/` holds the scripts that made the terrain and peak files from open sources. They are kept for reference: they need large downloads and local paths, and do not run from a fresh copy.
 - Terrain and font files are cached for a week. If a terrain file changes, give it a new name.
+
+## Content: who decides what is shown
+
+Visitors only ever load the released files, so the app keeps working if the database is down.
+
+1. An editor saves a new version. The app does not change.
+2. An approver approves it. The database refuses this without a source, a licence for each source and an Italian text. An access limit also needs a park link, the date it was checked and a date to check it again.
+3. Every night "Publish approved content" saves the database in `data/`, builds the app files, checks them and releases them. Run it by hand to publish at once, for example after withdrawing something.
+
+Versions and reviews are never changed or deleted. After the date to check a limit again, the app hides its text and tells visitors to check with the park. A missing translation shows the Italian text.
+
+The first person to sign in is the owner and adds the others: editors write, approvers also approve. Sign-in is Cloudflare Access; without it the editor refuses everyone. Everything except email addresses is saved in this public repository, notes and drafts included.
+
+**Restore:** Cloudflare keeps 7 days of the database (`npx wrangler d1 time-travel`). If the database is gone or empty, run the workflow "Editor": it creates the database if needed and fills it from `data/backup.json`. The first sign-in is then the owner again, and the owner adds the other people again.
+
+GitHub stops the nightly job after 60 days without a change in the repository. Switch it on again under Actions.
 
 ## Rules for a release
 
 `npm test` runs the same checks as GitHub. A change on `main` goes online only if all pass:
 
-- **Content:** each description has a linked source; each access limit has a source, a park link and a check date; no text says a trail is open; all six languages are complete; licence notices are present.
+- **Content:** each description has a linked source; each access limit has a source, a park link and two check dates; no text says a trail is open; the page wording is complete in six languages; licence notices are present.
+- **Database and editor:** each publishing rule refuses what it should, a restore gives back every table exactly, and the editor works from sign-in to backup on a local copy.
 - **Panorama:** at least 87 of 94 labels from published photo panoramas are found, in the right order.
 - **Recognition:** at least 11 of 16 sample photos are recognised, and no wrong place or direction is ever confirmed.
 - **Pages:** every page opens without errors, and the camera page works on a simulated phone.
 
-Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag. Releases go to Cloudflare and need the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag. Releases go to Cloudflare and need the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs the template "Edit Cloudflare Workers" plus the permission D1 Edit.
 
 ## Not proven yet
 

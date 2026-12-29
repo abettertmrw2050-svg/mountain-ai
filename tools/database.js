@@ -30,9 +30,10 @@ function content(b, live) {
   return { peaks: b.peak.filter(p => peaks.has(p.id)), items };
 }
 const write = (f, d) => fs.writeFileSync(path.join(R, 'data', f), JSON.stringify(d, null, 1) + '\n');
-function save(dump) { const names = Object.keys(TABLES), b = Object.fromEntries(names.map((t, i) => [t, dump[i].results])); write('backup.json', b); write('content.json', content(b, dump[names.length].results)); }
-module.exports = { restore, content, query, save, TABLES };
+const read = dump => { const names = Object.keys(TABLES); return { backup: Object.fromEntries(names.map((t, i) => [t, dump[i].results])), live: dump[names.length].results }; };
+function save(dump) { const { backup, live } = read(dump); write('backup.json', backup); write('content.json', content(backup, live)); }
+module.exports = { restore, content, query, read, save, TABLES };
 if (require.main === module) {
-  const [, , what, f] = process.argv, read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-  if (what === 'restore') process.stdout.write(restore(read(path.join(R, 'data/backup.json')))); else if (what === 'query') process.stdout.write(query()); else if (what === 'save') save(read(f)); else { console.error('restore, save or query'); process.exit(1); }
+  const [, , what, f] = process.argv, load = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (what === 'restore') process.stdout.write(restore(load(path.join(R, 'data/backup.json')))); else if (what === 'query') process.stdout.write(query()); else if (what === 'save') save(load(f)); else { console.error('restore, save or query'); process.exit(1); }
 }

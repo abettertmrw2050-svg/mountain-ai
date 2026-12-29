@@ -10,7 +10,9 @@ rule('every published item has a source with a recorded licence', items.filter(i
 rule('every item belongs to a known peak', items.filter(i => i.kind === 'limit' ? !i.body.applies.length || !i.body.applies.every(a => ids.has(a.peak)) : !ids.has(i.peak)).map(name));
 const limits = of('limit');
 rule('every access limit has a linked source, a park link, the date it was checked and a later date to check it again', limits.filter(({ body: x, sources }) => !x.text.it || !https(sources[0].url) || !https(x.park_url) || !day(x.checked) || !day(x.review_by) || x.review_by <= x.checked).map(name));
-rule('no text says that a trail is open', items.filter(i => i.body.text && /\b(è|sono) apert|\bis open\b|\bare open\b/i.test(Object.values(i.body.text).join(' '))).map(name));
+const saysOpen = require('../tools/open.js');
+rule('the open-trail rule catches it in six languages', ['Il sentiero è aperto.', 'I rifugi sono sempre aperti', 'The trail is open', 'Le sentier est ouvert', 'El sendero está abierto', 'Der Weg ist geöffnet', 'Leden är öppen'].filter(t => !saysOpen(t)).concat(['The valley opens into a bowl', 'È vietato lasciare aperti i cancelli'].filter(saysOpen)));
+rule('no text says that a trail is open', items.filter(i => i.body.text && Object.values(i.body.text).some(saysOpen)).map(name));
 rule('every text exists in Italian', items.filter(i => i.body.text && !i.body.text.it).map(name));
 rule('every language has the same page wording', LANGS.flatMap(l => Object.keys(langs.it.ui).filter(k => langs.it.ui[k] !== '' && !langs[l].ui[k]).map(k => l + ': ' + k)));
 const before = ['trails.json', 'descriptions.json', ...LANGS.map(l => `lang/${l}.json`)].map(f => [f, fs.readFileSync(path.join(S, f), 'utf8')]);
@@ -27,7 +29,7 @@ const files = fs.readdirSync(S, { recursive: true }).map(f => path.join(S, f)).f
 rule('files stay within the free limits (20,000 files, 25 MiB each)', files.length > 20000 ? [files.length + ' files'] : files.filter(f => fs.statSync(f).size > 25 * 1024 * 1024));
 const index = json('site/index.json'); rule('every terrain tile in the index exists', [...index.near.map(k => 'n' + k), ...index.mid.map(k => 'm' + k), 'far'].filter(k => !fs.existsSync(path.join(S, 't', k + '.png'))));
 // The font licence must keep its copyright line, which has the author's public address.
-rule('no email address or key in the repository', execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: R, encoding: 'utf8' }).trim().split('\n').filter(f => /\.(js|py|json|jsonc|md|html|txt|csv|yml)$/.test(f) && f !== 'package-lock.json' && f !== 'site/f/OFL.txt' && fs.existsSync(path.join(R, f))).filter(f => /[\w.+-]+@(?!users\.noreply|\d)[\w-]+\.(com|it|org|net)\b|-{5}BEGIN|gh[pousr]_\w{20}/.test(fs.readFileSync(path.join(R, f), 'utf8'))));
+rule('no email address or key in the repository', execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: R, encoding: 'utf8' }).trim().split('\n').filter(f => /\.(js|py|json|jsonc|md|html|txt|csv|yml)$/.test(f) && f !== 'package-lock.json' && f !== 'site/f/OFL.txt' && fs.existsSync(path.join(R, f))).filter(f => /[\w.+-]+@(?!users\.noreply|example\.org|\d)[\w-]+\.(com|it|org|net)\b|-{5}BEGIN|gh[pousr]_\w{20}/.test(fs.readFileSync(path.join(R, f), 'utf8'))));
 const today = new Date().toISOString().slice(0, 10), texts = items.filter(i => i.body.text), single = of('text').filter(i => i.sources.length < 2).length;
 console.log(`note  ${single} of ${of('text').length} descriptions rest on one source`);
 console.log(`note  ${items.filter(i => !i.reviewed).length} of ${items.length} published items were carried over and never reviewed`);

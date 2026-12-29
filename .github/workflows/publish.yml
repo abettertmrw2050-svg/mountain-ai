@@ -1,0 +1,39 @@
+# Every night, and by hand: saves the database in data/ and releases what was approved. Nothing changed, nothing happens.
+name: Publish approved content
+on:
+  schedule: [{ cron: "17 1 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: database, cancel-in-progress: false }
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: tools/d1.sh
+      - name: Save the database and build the app files
+        run: |
+          set -euo pipefail
+          (cd editor && npx wrangler d1 execute mountain-ai --remote --json --command "$(node ../tools/database.js query)") > /tmp/dump.json
+          node tools/database.js save /tmp/dump.json
+          npm run build
+      - run: node tests/database.js && node tests/content.js
+      - name: Commit, and release if the app changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          git add data site
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          app=$(git diff --cached --name-only -- site data/content.json)
+          git config user.name "Mountain-AI editor"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Content and backup from the database"
+          git push origin HEAD:main
+          if [ -n "$app" ]; then gh workflow run release.yml --ref main -f version=main; fi

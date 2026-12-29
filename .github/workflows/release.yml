@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      version: { description: Tag of the version to put online, required: true }
+      version: { description: "Tag of the version to put online, or main for the newest", required: true }
 permissions: { contents: read }
 concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: false }
 jobs:
@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: { test: [content, tracker, panorama, recognition, pages] }
+      matrix: { test: [content, database, editor, tracker, panorama, recognition, pages] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ inputs.version || github.sha }}", persist-credentials: false }
@@ -51,6 +51,6 @@ jobs:
           url=$(grep -oE 'https://[^ ]+\.workers\.dev' out.txt | head -1)
           for i in 1 2 3 4 5 6; do sleep 10; [ "$(curl -fsS "$url/version.txt")" = "$(cat site/version.txt)" ] && echo "Online: $url" && exit 0; done
           echo "::error::The new version did not appear at $url"; exit 1
-      - if: env.CLOUDFLARE_API_TOKEN != '' && github.event_name == 'push'
+      - if: env.CLOUDFLARE_API_TOKEN != '' && (github.event_name == 'push' || inputs.version == 'main')
         name: Tag the release
         run: git tag "release-${{ github.run_number }}" && git push origin "release-${{ github.run_number }}"

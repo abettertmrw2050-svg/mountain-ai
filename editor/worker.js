@@ -2,6 +2,7 @@
 // The rules for publishing are in the database (migrations/). This file checks who is asking and the shape of what they send.
 import page from './page.html';
 import peaks from './peaks.txt';
+import saysOpen from '../tools/open.js';
 
 const LANGS = ['it', 'en', 'fr', 'es', 'de', 'sv'];
 const LICENCES = ['Not checked', 'Facts only, own words', 'ODbL 1.0', 'Creative Commons', 'Written permission'];
@@ -35,7 +36,7 @@ function shape(kind, b, old) {
   }
   const out = { text: {} }; for (const l of LANGS) { const t = short(b.text && b.text[l], 900, `The text in ${l}`); if (t) out.text[l] = t; }
   need(out.text.it, 'The Italian text is missing');
-  need(!/\b(è|sono) apert|\bis open\b|\bare open\b/i.test(Object.values(out.text).join(' ')), 'A text must not say that a trail or hut is open');
+  need(!Object.values(out.text).some(saysOpen), 'A text must not say that a trail or hut is open');
   for (const k of TEXT[kind]) {
     const v = b[k];
     if (k === 'applies') { need(Array.isArray(v) && v.length && v.length < 100, 'Choose at least one peak or trail'); out.applies = v.map(a => { need(known(a.peak) && (a.trail === null || Number.isInteger(a.trail)), 'Unknown peak or trail'); return { peak: a.peak, trail: a.trail }; }); }
