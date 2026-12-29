@@ -197,7 +197,7 @@ function tell() {
   if (problem) return say(W[problem], problem === 'noPlace' ? W.allow : '');
   if (mode === 'draw') return say(W.drawing, tooShort ? W.short : W.drawingMore);
   if (mode === 'fit') return say(W.fitting, '', 'busy');
-  if (mode === 'noFit') return say(W.noFit, W.noFitMore);
+  if (mode === 'noFit') { const q = closed(); return q ? say(W.near, why(q)) : say(W.noFit, W.noFitMore); }
   if (!cold && (!n || t - n.t > 2500)) { if (t - began > 4000) return say(W.noMotion, W.allow); }
   if (!spot) return say(W.where, '', 'busy');
   if (!ground) return say(W.terrain, '', part);
@@ -206,7 +206,7 @@ function tell() {
     if (known < all * .35) return say(W.widen, '', 'busy');
     return say(W.found, k ? fill(k === 1 ? W.one : W.many, { n: k, p: facing(p.yaw) }) : W.zero);
   }
-  if (mode === 'stuck') return say(W.stuck, W.stuckMore);
+  if (mode === 'stuck') { const q = closed(); return q ? say(W.near, why(q)) : say(W.stuck, W.stuckMore); }
   const rough = spot.near > 60 ? fill(W.rough, { n: spot.near }) : '';
   if (raw && Math.abs(raw.pitch) > 25) return say(W.level, '');
   if (track.state === 'check') return say(W.check, still() ? '' : W.still, 'busy');
@@ -220,13 +220,27 @@ function beat() {
   settle(); look(); patience(); tell();
 }
 
+/* ---------- too closed in ---------- */
+/* Woods and houses on a hill close by hide its real outline, and the terrain data knows neither. Where such hills fill the view no answer can be proven,
+   so the person hears why, and which way the mountains are far enough. The search goes on all the same. */
+const CLOSE = { metres: 1000, share: .6, open: 2500, half: 22 };
+const share = (yaw, ok) => { const n = ground.a.length; let all = 0, k = 0; for (let b = yaw - CLOSE.half; b <= yaw + CLOSE.half; b++) { const i = Math.round(((b % 360 + 360) % 360) / 360 * n) % n; all++; k += ok(ground.a[i], ground.d[i]) ? 1 : 0; } return k / all; };
+function closed() {
+  const n = cold ? cold.raw : newest() && newest().p, c = cold ? cold.sensor && cold.sensor.yaw : compass(); if (!ground || !n || c == null) return null;
+  if (share(c, (a, d) => !(a === a) || d < CLOSE.metres) < CLOSE.share) return null;
+  // The open side with the most named tops on the skyline.
+  let best = null, most = -1; for (let b = 0; b < 360; b += 15) { if (share(b, (a, d) => a === a && d > CLOSE.open) < .8) continue; const k = ground.peaks.filter(p => p.ridge && Math.abs(wrap(p.bearing - b)) <= CLOSE.half).length; if (k > most) { most = k; best = b; } }
+  return { to: best };
+}
+const why = q => q.to == null ? W.nearMove : fill(W.nearTurn, { p: facing(q.to) });
+
 /* ---------- drawing the ridge by hand ---------- */
 // Counts the time without a match while the phone looks at the horizon. A first match that waits for its second picture gets a little longer.
 let lastBeat = 0;
 function patience() {
   const t = performance.now(), dt = Math.min(500, t - lastBeat), n = newest(); lastBeat = t;
   if (mode !== 'look' || track.state === 'found' || !ground || !v.videoWidth || !n || Math.abs(n.p.pitch) > 25) return;
-  waited += dt; if (waited >= (track.state === 'check' ? ASK + 3000 : ASK)) { mode = 'stuck'; note('stuck', 'asked for a drawing'); }
+  waited += dt; if (waited >= (track.state === 'check' ? ASK + 3000 : ASK)) { mode = 'stuck'; const q = closed(); note('stuck', q ? 'hills too close, open side ' + (q.to == null ? 'none' : q.to) : 'asked for a drawing'); }
 }
 function thaw() { mode = 'look'; waited = 0; cold = null; tooShort = false; $('ice').hidden = true; }
 // Holds the picture together with the phone's direction at that moment, so that a moving hand does not matter while drawing.
@@ -268,7 +282,7 @@ function compared(d, n) {
 }
 function acts() {
   const on = mode !== 'look' && mode !== 'fit'; $('acts').hidden = !on; $('info').hidden = mode === 'draw' || mode === 'fit'; if (!on) return;
-  $('draw').hidden = mode !== 'stuck'; $('again').hidden = mode === 'stuck'; $('pano').hidden = mode !== 'noFit'; const t = mode === 'drawn' ? W.back : mode === 'noFit' ? W.other : W.cancel; if ($('again').textContent !== t) $('again').textContent = t;
+  $('draw').hidden = mode !== 'stuck'; $('again').hidden = mode === 'stuck'; $('pano').hidden = mode !== 'noFit' && !(mode === 'stuck' && closed()); const t = mode === 'drawn' ? W.back : mode === 'noFit' ? W.other : W.cancel; if ($('again').textContent !== t) $('again').textContent = t;
 }
 $('draw').onclick = () => { if (mode === 'stuck') freeze(); };
 $('again').onclick = () => { finger = null; if (mode === 'drawn') { track.last = performance.now(); track.misses = 0; } thaw(); tell(); };
@@ -287,10 +301,22 @@ $('info').onclick = () => { $('peak').hidden = true; $('log').value = report(); 
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('log').value); $('copy').textContent = W.copied; } catch (e) { $('log').focus(); $('log').select(); } };
 
 /* ---------- start ---------- */
+const PICTURE = { width: { ideal: 1920 }, height: { ideal: 1080 } }, ask = video => navigator.mediaDevices.getUserMedia({ audio: false, video: { ...PICTURE, ...video } });
+/* Android names its cameras "camera 3, facing back". Number 0 is by custom the main one, but some phones hand a page their extra-wide one, where mountains look small.
+   Where the names say so, the main camera is opened instead. Only one can be open at a time, so the first is closed before. */
 async function camera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no camera access');
-  stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); v.srcObject = stream; await v.play().catch(() => {});
-  const cam = stream.getVideoTracks()[0], set = cam && cam.getSettings ? cam.getSettings() : {}; lens = (cam ? cam.label : '') + (set.zoom ? ', zoom ' + set.zoom : '');
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = await ask({ facingMode: { ideal: 'environment' } });
+  const name = () => { const c = stream.getVideoTracks()[0]; return c ? c.label : ''; }, back = d => (d.label.match(/^camera2? (\d+), facing back/) || [])[1], first = name();
+  let others = []; try { others = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && back(d) != null); } catch (e) { /* the first camera will do */ }
+  const main = others.find(d => back(d) === '0');
+  if (main && back({ label: first }) > 0) {
+    stream.getTracks().forEach(t => t.stop());
+    try { stream = await ask({ deviceId: { exact: main.deviceId } }); } catch (e) { note('main camera failed', e.name); stream = await ask({ facingMode: { ideal: 'environment' } }); }
+  }
+  v.srcObject = stream; await v.play().catch(() => {});
+  lens = name() + (first !== name() ? ` instead of ${first}` : '') + (others.length ? `, back cameras ${others.map(back).join(' ')}` : '');
 }
 const awake = async () => { try { await navigator.wakeLock.request('screen'); } catch (e) { /* the screen may dim; nothing else is lost */ } };
 let watching = false;

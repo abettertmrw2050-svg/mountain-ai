@@ -31,5 +31,8 @@ function send() {
   }
 }
 if (DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission = async () => 'granted';
-navigator.mediaDevices.getUserMedia = async () => { if (window.NOCAM) throw new DOMException('no', 'NotAllowedError'); await ready; tick(); setInterval(tick, 40); setInterval(send, 20); return c.captureStream(25); };
+// Like some Android phones, the page is first handed the extra-wide camera 3. Camera 0 is the main one.
+let going = false; sim.asked = [];
+navigator.mediaDevices.enumerateDevices = async () => [1, 0, 3, 2].map(n => ({ kind: 'videoinput', deviceId: 'cam' + n, label: `camera ${n}, facing ${n === 1 ? 'front' : 'back'}` }));
+navigator.mediaDevices.getUserMedia = async ({ video }) => { if (window.NOCAM) throw new DOMException('no', 'NotAllowedError'); const n = video.deviceId ? video.deviceId.exact.slice(3) : '3'; sim.asked.push(n); if (n === '0' && window.NOMAIN) throw new DOMException('busy', 'NotReadableError'); await ready; tick(); if (!going) { going = true; setInterval(tick, 40); setInterval(send, 20); } const m = c.captureStream(25); Object.defineProperty(m.getVideoTracks()[0], 'label', { value: `camera ${n}, facing back` }); return m; };
 })();
