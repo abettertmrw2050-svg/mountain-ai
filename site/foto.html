@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dai un nome alla tua foto</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#105A61">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Monte Sans';font-weight:400 700;font-display:swap;src:url(f/monte-sans.woff2) format('woff2')}
+:root{--petrol:#105A61;--green:#436E34;--deep:#225023;--moss:#658554;--yellow:#F5E85A;--stone:#EBEAE6;--sand:#E5E4D8;--trail-red:#C8102E;--ink:#2F352C;--soft:#5C6257;--bg:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Monte Sans','Segoe UI',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit;border-radius:0}button{min-height:48px;cursor:pointer;touch-action:manipulation}a{color:var(--green)}
+:focus-visible,#file:focus-visible+label{outline:3px solid var(--petrol);outline-offset:2px}
+header{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top)) max(16px,2vw) 6px;border-top:5px solid var(--petrol);background:var(--stone)}header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+select{height:44px;padding:0 10px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:600}
+main{max-width:1100px;margin:0 auto}.text{padding:18px 20px 4px}
+h1{margin:0 0 10px;font-size:32px;line-height:1.1;color:var(--green)}p{margin:0 0 14px;max-width:62ch}.s{font-size:15px;color:var(--soft)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.main{display:flex;align-items:center;justify-content:center;width:100%;max-width:480px;min-height:54px;padding:8px 16px;border:0;background:var(--green);color:#fff;font-weight:700;font-size:19px;text-align:center;cursor:pointer}
+.next{border:1px solid var(--green);background:none;color:var(--green);font-weight:600;padding:4px 14px}
+#stage{position:relative;margin:0 auto;background:#0B1712;overflow:hidden}#pic{display:block;width:100%;height:100%}#stage.draw #pic{touch-action:none;cursor:crosshair}
+#names button{position:absolute;left:0;top:0;min-height:0;padding:2px 8px 4px;border:0;border-radius:4px;background:var(--yellow);color:#1D1D1B;text-align:left;line-height:1.2;font-size:14px;white-space:nowrap}
+#names button::after{content:'';position:absolute;inset:-4px -3px}#names b{display:block;font-size:16px}
+#state{position:relative;padding:14px 20px;background:var(--sand)}#say{display:block;font-size:20px;line-height:1.2;color:var(--deep)}#more{display:block}
+#work{position:absolute;left:0;right:0;top:0;height:5px;overflow:hidden}#work i{display:block;height:100%;background:var(--petrol)}
+#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#acts:not(:has(>:not([hidden]))){display:none}#acts button{flex:0 1 auto}#acts .main{width:auto;min-height:48px;font-size:17px}
+#from{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:10px 20px 0}
+#place{padding:14px 20px 0}#find{position:relative;margin:0 0 12px}#q{width:100%;height:48px;padding:0 12px;border:1px solid var(--moss);background:#fff}#q::placeholder{color:var(--soft);opacity:1}
+#hits{position:absolute;z-index:3;left:0;right:0;top:48px;max-height:290px;overflow:auto;background:#fff;border:1px solid var(--moss)}#hits button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--sand);background:none;text-align:left}#hits span{color:var(--soft)}#hits p{margin:0;padding:12px}
+#mapbox{position:relative;height:min(46vh,420px);min-height:260px;margin:0 0 12px;overflow:hidden;background:#c9dde4}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#mapbox svg{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none}#zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}#zoom button{width:46px;min-height:46px;border:0;background:#fff;color:var(--green);font-weight:700;font-size:20px}
+#where{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}#where .main{flex:1 1 240px}#where .next{flex:1 1 240px;max-width:480px}
+#pickbox{padding:12px 20px 0}#data{margin:14px 20px 0;border:0;background:none;color:var(--green);text-decoration:underline;padding:0}
+footer{max-width:1100px;margin:0 auto;padding:16px 20px calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
+.sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:64vh;display:flex;flex-direction:column;background:var(--bg);border-top:5px solid var(--petrol);overflow:hidden;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 24px #0006}
+.sheet:focus{outline:0}.sheet>div{padding:12px 64px 12px 20px;border-bottom:2px solid var(--moss)}.sheet h2{margin:0;font-size:26px;line-height:1.15;color:var(--green)}.sheet>div p{margin:2px 0 0;font-size:18px}
+.shut{position:absolute;right:8px;top:6px;width:44px;border:0;background:none;color:var(--green);font-size:38px;line-height:1}
+article{overflow:auto;padding:16px 20px 18px}article:empty{display:none}article p{margin:0 0 12px}article h3{margin:14px 0 0;font-size:19px;line-height:1.2;color:var(--green)}article small{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
+article ul{list-style:none;margin:6px 0 0;padding:0;background:var(--sand)}article li{display:flex;gap:14px;align-items:center;padding:9px 12px;border-bottom:2px solid var(--moss)}article li b{display:block;line-height:1.25}
+.limit{margin:8px 0 0!important;padding:8px 10px;background:var(--yellow);color:#1D1D1B;font-size:16px}.limit a{color:var(--deep)}
+.flag{flex:none;min-width:52px;height:36px;padding:0 6px;border:solid var(--trail-red);border-width:8px 0;background:#fff;color:#111;font-size:15px;line-height:20px;font-weight:700;text-align:center}
+textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--moss);padding:8px}
+</style>
+</head>
+<body>
+<header><a href="./" data-t="camera"></a><select id="lang" data-a="lang"></select></header>
+<main>
+  <div class="text" id="hello"><h1 data-t="title"></h1><p data-t="intro"></p></div>
+  <div id="stage" hidden><canvas id="pic"></canvas><div id="names"></div></div>
+  <div id="state" role="status" hidden><div id="work"><i></i></div><b id="say"></b><span id="more"></span>
+    <div id="acts"><button class="main" id="draw" data-t="draw"></button><button class="next" id="move" data-t="move"></button><button class="next" id="cancel" data-t="cancel"></button></div></div>
+  <section id="place" hidden>
+    <div id="find"><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" data-a="find"><div id="hits" hidden></div></div>
+    <p data-t="aim"></p>
+    <div id="mapbox"><canvas id="map" tabindex="0" role="img" data-a="aMap"></canvas><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4V19M24 29V44M4 24H19M29 24H44" stroke="#fff" stroke-width="6"/><path d="M24 4V19M24 29V44M4 24H19M29 24H44" stroke="#C8102E" stroke-width="2.5"/><circle cx="24" cy="24" r="2" fill="#C8102E"/></svg><div id="zoom"><button id="bigger" data-a="bigger">+</button><button id="smaller" data-a="smaller">−</button></div></div>
+    <div id="where"><button class="main" id="here" data-t="here"></button><button class="next" id="still" data-t="still"></button></div>
+    <p class="s" data-t="paste"></p>
+  </section>
+  <div id="from" hidden><span id="source"></span><button class="next" id="change" data-t="move"></button></div>
+  <div id="pickbox"><input type="file" id="file"><label for="file" id="pick" class="main"></label><p class="s" id="android" style="margin-top:12px" data-t="android" hidden></p><p class="s" style="margin-top:12px" data-t="stays"></p></div>
+  <button id="data" data-t="data" hidden></button>
+</main>
+<footer>Peaks, towns, trails: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>. Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</footer>
+<section id="peak" class="sheet" role="dialog" aria-labelledby="pName" tabindex="-1" hidden><div><h2 id="pName"></h2><p id="pFacts"></p></div><button class="shut" data-a="close">×</button><article id="card"></article></section>
+<section id="test" class="sheet" role="dialog" aria-labelledby="tName" tabindex="-1" hidden><div><h2 id="tName" data-t="data"></h2></div><button class="shut" data-a="close">×</button><article><p data-t="dataNote"></p><textarea id="log" readonly aria-labelledby="tName"></textarea><button id="copy" class="main" data-t="copy"></button></article></section>
+<script src="engine.js"></script>
+<script src="match.js"></script>
+<script src="words.js"></script>
+<script src="foto-words.js"></script>
+<script src="card.js"></script>
+<script src="foto-place.js"></script>
+<script src="foto.js"></script>
+</body>
+</html>

@@ -21,7 +21,7 @@ rule('the app files match the master copies in data/ (run: npm run build)', befo
 
 const NOTICE = ['openstreetmap.org/copyright', 'produced using Copernicus WorldDEM-30', 'DLR e.V. 2010–2014', 'Airbus Defence and Space GmbH 2014–2018', 'do not incur any liability for any use of the Copernicus WorldDEM-30'];
 const text = f => fs.readFileSync(path.join(S, f), 'utf8');
-rule('pages that show map data carry the licence notices', [['index.html'], ['panorama.html'], ['photo.html', 'photo.js']].flatMap(p => { const t = p.map(text).join('\n'); return NOTICE.filter(n => !t.includes(n)).map(n => p[0] + ': ' + n); }));
+rule('pages that show map data carry the licence notices', [['index.html'], ['panorama.html'], ['photo.html', 'photo.js'], ['foto.html']].flatMap(p => { const t = p.map(text).join('\n'); return NOTICE.filter(n => !t.includes(n)).map(n => p[0] + ': ' + n); }));
 rule('sample photos name their author and licence', json('site/samples.json').filter(s => !s.by || !s.licence || !s.licenceName || !s.page).map(s => s.file));
 rule('no page has code inside the HTML, which the security policy would block', fs.readdirSync(S).filter(f => f.endsWith('.html')).filter(f => /<script>|\son[a-z]+=/.test(text(f))));
 

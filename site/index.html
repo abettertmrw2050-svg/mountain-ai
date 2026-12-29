@@ -35,6 +35,7 @@ select{height:44px;padding:0 10px;border:1px solid var(--green);border-radius:0;
 h1{position:absolute;left:20px;right:20px;bottom:14px;margin:0;font-size:36px;line-height:1.1;color:#fff;text-align:right;text-shadow:0 1px 5px #14240f}
 #start p{margin:0 0 14px}#start .s{font-size:15px;color:var(--soft)}
 #go{width:100%;min-height:54px;border:0;border-radius:0;background:var(--green);color:#fff;font-weight:700;font-size:19px}#go:disabled{opacity:.6}
+#photo{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:6px 14px;border:1px solid var(--green);color:var(--green);font-weight:600;text-align:center;text-decoration:none}
 #msg:not(:empty){padding:10px 12px;background:var(--sand)}
 #live{position:fixed;inset:0;overflow:hidden;background:#0B1712;user-select:none;-webkit-user-select:none}
 video,#over,#ice{position:absolute;inset:0;width:100%;height:100%}video,#ice{object-fit:cover;touch-action:none}#over{pointer-events:none}
@@ -72,6 +73,7 @@ textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px
     <p data-t="intro"></p>
     <p id="msg" role="alert"></p>
     <button id="go" data-t="go"></button>
+    <a id="photo" href="foto.html" data-t="photo"></a>
     <p class="s" style="margin-top:12px" data-t="ask"></p>
     <p class="s" data-t="by"></p>
     <p class="s"><a href="panorama.html" data-t="pano"></a></p>

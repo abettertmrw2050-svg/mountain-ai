@@ -6,6 +6,7 @@ A web app that recognises mountains through a phone's camera and shows their nam
 | --- | --- |
 | `/` | Camera view: names appear when the ridge is recognised. After 5 seconds without a match it asks the person to draw the ridge |
 | `/panorama` | Drawn panorama from any place, with a card for each peak |
+| `/foto` | Names the mountains in a photo already taken. The place comes from the photo, or is set by hand on a map |
 | `/photo` | Test page: recognition on a saved photo |
 | `/sensors` | Test page: accuracy of the phone's motion sensors |
 
@@ -49,12 +50,13 @@ GitHub stops the nightly job after 60 days without a change in the repository. S
 - **Drawing:** when the app can't read the ridge, a person draws it with a finger. At least 38 of 64 imitated drawings on the sample photos lead to a match, and none to a wrong place or direction.
 - **Lens:** some phones give a web page their extra-wide lens. Pictures painted from the terrain, seen with lenses of 60 to 105 degrees, are recognised, and none at a wrong place or direction.
 - **Pages:** every page opens without errors, and the camera page works on a simulated phone, picks the phone's main camera and says so when the hills are too close to tell.
+- **Photo already taken:** the place is read from the file or set by hand, a wrong place gives no names, and nothing is sent to another site.
 
 Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag. Releases go to Cloudflare and need the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs the template "Edit Cloudflare Workers" plus the permission D1 Edit.
 
 ## Not proven yet
 
-Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only.
+Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only. Android removes the position from photos picked in the gallery; whether the Files app keeps it has not been tried on a real phone.
 
 ## Licences
 
