@@ -37,12 +37,12 @@ h1{position:absolute;left:20px;right:20px;bottom:14px;margin:0;font-size:36px;li
 #go{width:100%;min-height:54px;border:0;border-radius:0;background:var(--green);color:#fff;font-weight:700;font-size:19px}#go:disabled{opacity:.6}
 #msg:not(:empty){padding:10px 12px;background:var(--sand)}
 #live{position:fixed;inset:0;overflow:hidden;background:#0B1712;user-select:none;-webkit-user-select:none}
-video,#over{position:absolute;inset:0;width:100%;height:100%}video{object-fit:cover}#over{pointer-events:none}
+video,#over,#ice{position:absolute;inset:0;width:100%;height:100%}video,#ice{object-fit:cover;touch-action:none}#over{pointer-events:none}
 #names button{position:absolute;left:0;top:0;min-height:0;padding:2px 8px 4px;border:0;border-radius:4px;background:var(--yellow);color:#1D1D1B;text-align:left;line-height:1.2;font-size:14px;white-space:nowrap;will-change:transform}
 #names button::after{content:'';position:absolute;inset:-4px -3px}
 #names b{display:block;font-size:16px}
-#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#fff}
-#bar>div{flex:1}#say{display:block;font-size:20px;line-height:1.2;color:var(--deep)}#more{display:block;line-height:1.3;font-size:16px}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:#fff}
+#bar>div{flex:1 1 0}#bar #work{flex:none}#bar #acts{display:flex;gap:10px;align-items:center;flex:1 0 100%}#acts button{flex:1 1 0!important;min-height:48px;font-size:17px!important}#bar #draw{background:var(--green);color:#fff;font-weight:700}#acts a{flex:1 1 0}#say{display:block;font-size:20px;line-height:1.2;color:var(--deep)}#more{display:block;line-height:1.3;font-size:16px}
 #bar button{flex:none;border:1px solid var(--green);background:none;color:var(--green);font-weight:600;padding:0 10px;font-size:15px}
 #work{position:absolute;left:0;right:0;top:0;height:5px;overflow:hidden;background:var(--sand)}#work i{display:block;height:100%;width:30%;background:var(--petrol);transform-origin:0 0}
 #work.busy i{animation:run 1.1s linear infinite}@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
@@ -57,7 +57,7 @@ article ul{list-style:none;margin:6px 0 0;padding:0;background:var(--sand)}artic
 .flag{flex:none;min-width:52px;height:36px;padding:0 6px;border:solid var(--trail-red);border-width:8px 0;background:#fff;color:#111;font-size:15px;line-height:20px;font-weight:700;text-align:center}
 textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--moss);padding:8px}
 #copy{width:100%;border:0;background:var(--green);color:#fff;font-weight:600;margin-top:8px}
-@media(orientation:landscape) and (max-height:520px){#start{flex-direction:row}#hero{width:42%}#hero svg{height:calc(100vh - 61px)}#start>div:last-child{overflow:auto;height:100vh}h1{font-size:28px}.sheet{max-height:86vh}#bar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
+@media(orientation:landscape) and (max-height:520px){#start{flex-direction:row}#hero{width:42%}#hero svg{height:calc(100vh - 61px)}#start>div:last-child{overflow:auto;height:100vh}h1{font-size:28px}.sheet{max-height:86vh}#bar #acts{flex:0 1 auto}#acts button,#acts a{flex:none!important;padding:0 16px!important}#acts a{max-width:150px}#bar{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#work.busy i{animation-duration:4s}}
 </style>
 </head>
@@ -79,9 +79,10 @@ textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px
 </main>
 <section id="live" hidden>
   <video id="v" playsinline muted autoplay></video>
+  <canvas id="ice" hidden></canvas>
   <canvas id="over"></canvas>
   <div id="names"></div>
-  <div id="bar"><div id="work"><i></i></div><div role="status"><b id="say"></b><span id="more"></span></div><button id="info" data-t="data"></button></div>
+  <div id="bar"><div id="work"><i></i></div><div role="status"><b id="say"></b><span id="more"></span></div><button id="info" data-t="data"></button><div id="acts" hidden><button id="draw" data-t="draw"></button><button id="again"></button><a id="pano" href="panorama.html" data-t="pano"></a></div></div>
 </section>
 <section id="peak" class="sheet" role="dialog" aria-labelledby="pName" tabindex="-1" hidden><div><h2 id="pName"></h2><p id="pFacts"></p></div><button class="shut" data-a="close">×</button><article id="card"></article></section>
 <section id="test" class="sheet" role="dialog" aria-labelledby="tName" tabindex="-1" hidden><div><h2 id="tName" data-t="data"></h2></div><button class="shut" data-a="close">×</button><article><p data-t="dataNote"></p><textarea id="log" readonly aria-labelledby="tName"></textarea><button id="copy" data-t="copy"></button>

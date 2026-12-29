@@ -20,7 +20,9 @@ function shrink(px, w, h, size = WIDTH) {
 
 /* The skyline is the path across the image that follows a strong edge with calm, sky-like pixels above it.
    Found with dynamic programming, so one bad column cannot break the line. */
-function skylineOf(img, mode = 0, above = null) {   // above: per column, the line must stay below this row
+// above: per column, the line must stay below this row.
+// hand = { line, from, to, reach }: a line drawn by a person. Between the columns from and to, the answer stays within reach of it.
+function skylineOf(img, mode = 0, above = null, hand = null) {
   const { W, H, d } = img, edge = new Float32Array(W * H), up = new Float32Array(W * H);
   // Edge: colour difference between the 3 pixels above and the 3 below, averaged over 3 columns.
   const sum = new Float32Array(W * (H + 1) * 3);
@@ -34,7 +36,7 @@ function skylineOf(img, mode = 0, above = null) {   // above: per column, the li
     const a = Math.max(0, y - 3), b = Math.min(H, y + 3); let s = 0, l = 0;
     for (let c = 0; c < 3; c++) { const q = mean(x, a, y, c) - mean(x, y, b, c); s += q * q; l += q; }
     // The ground is nearly always darker than the sky; a brighter one (snow) counts, but less.
-    const e = Math.sqrt(s) * (l > 0 ? 1 : 0.6); edge[y * W + x] = e; if ((x & 3) === 0) all.push(e);
+    const e = Math.sqrt(s) * (l > 0 ? 1 : 0.6); edge[y * W + x] = e; if ((x & 3) === 0 && (!hand || x >= hand.from && x <= hand.to && Math.abs(y - hand.line[x]) <= hand.reach)) all.push(e);
   }
   all.sort((p, q) => p - q);
   const strong = Math.max(12, Math.min(60, all[Math.floor(all.length * 0.97)] || 12));
@@ -63,7 +65,10 @@ function skylineOf(img, mode = 0, above = null) {   // above: per column, the li
     (x, y) => 1.6 * e1(x, y) - Math.min(3, up[Math.max(0, y - 3) * W + x] / 60),
     (x, y) => 1.3 * e1(x, y) + .5 * region(x, y) - Math.min(2, up[Math.max(0, y - 3) * W + x] / 400),
     (x, y) => .8 * e1(x, y) + 1.4 * region(x, y) - Math.min(2, up[Math.max(0, y - 3) * W + x] / 250)
-  ][mode], open = above ? (x, y) => y > above[x] ? val(x, y) : -50 : val;
+  ,
+    // Drawn by hand: the person has already chosen the edge, so only its clarity counts, and a little how close it is to the drawing.
+    (x, y) => 1.6 * e1(x, y) - .35 * ((y - hand.line[x]) / hand.reach) ** 2
+  ][mode], open = hand ? (x, y) => x < hand.from || x > hand.to ? 0 : Math.abs(y - hand.line[x]) > hand.reach ? -50 : val(x, y) : above ? (x, y) => y > above[x] ? val(x, y) : -50 : val;
   const STEP = 6, best = new Float32Array(W * H).fill(-1e9), from = new Int8Array(W * H);
   for (let y = 2; y < H - 2; y++) best[y * W] = open(0, y);
   for (let x = 1; x < W; x++) for (let y = 2; y < H - 2; y++) {
@@ -79,7 +84,7 @@ function skylineOf(img, mode = 0, above = null) {   // above: per column, the li
     sure[x] = Math.min(1, c / Math.max(10, strong * .5));
     y += from[y * W + x];
   }
-  return { W, H, line, sure, edge, strong };
+  return hand ? { W, H, line, sure, edge, strong, from: hand.from, to: hand.to } : { W, H, line, sure, edge, strong };
 }
 
 /* A hazy far range is often fainter than the nearer hill in front of it, so the line above can sit on the nearer hill.
@@ -141,7 +146,7 @@ function gaps(P, S, X, o, out) {
     const b = P.yaw - half + i * step, t = ((b / 360 * X.rays) % X.rays + X.rays) % X.rays, r = Math.floor(t), q = (r + 1) % X.rays, u = t - r;
     const an = X.a[r] * (1 - u) + X.a[q] * u, xy = an === an && project(P, S.W, S.H, b, an);
     if (!xy) continue;
-    const x = xy[0]; if (x < 0 || x >= S.W - 1) continue;
+    const x = xy[0]; if (x < (S.from || 0) || x >= (S.to || S.W - 1)) continue;
     const c = Math.floor(x), v = x - c, y = S.line[c] * (1 - v) + S.line[c + 1] * v;
     const slope = (S.line[Math.min(S.W - 1, c + 3)] - S.line[Math.max(0, c - 3)]) / 6;
     out.x[k] = x; out.y[k] = xy[1]; out.b[k] = b; out.a[k] = an; out.d[k] = X.d[r];
@@ -173,9 +178,10 @@ function solve(A, b) {                       // small symmetric system, Gaussian
 }
 
 const hold = (v, range, most) => range ? Math.max(range[0] - range[1], Math.min(range[0] + range[1], v)) : Math.max(-most, Math.min(most, v));
+const part = S => S.to ? (S.to - S.from) / S.W : 1;      // share of the picture's width that the line covers
 const KEYS = ['yaw', 'pitch', 'roll', 'f'];
 function refine(P, S, X, o, fRange, rounds = 12) {
-  const G = buffer(o.points + 1), Q = buffer(o.points + 1); let cur = { ...P }, c = cost(gaps(cur, S, X, o, G), o.points * .5), lam = 1e-2;
+  const least = o.points * .5 * part(S), G = buffer(o.points + 1), Q = buffer(o.points + 1); let cur = { ...P }, c = cost(gaps(cur, S, X, o, G), least), lam = 1e-2;
   for (let it = 0; it < rounds; it++) {
     const wide = it < 4 ? 3 : it < 7 ? 1.8 : 1;
     const h = [.05, .05, .1, cur.f * .003], n = 4, A = [0, 1, 2, 3].map(() => new Float64Array(4)), b = new Float64Array(4);
@@ -199,7 +205,7 @@ function refine(P, S, X, o, fRange, rounds = 12) {
     if (o.pitch) { A[1][1] += .5; b[1] -= .5 * (cur.pitch - o.pitch[0]); }
     const s = solve(A, b); if (!s) break;
     const nx = { yaw: cur.yaw + s[0], pitch: hold(cur.pitch + s[1], o.pitch, 90), roll: hold(cur.roll + s[2], o.roll, 8), f: Math.max(fRange[0], Math.min(fRange[1], cur.f + Math.max(-.1 * cur.f, Math.min(.1 * cur.f, s[3])))) };
-    const nc = cost(gaps(nx, S, X, o, Q), o.points * .5);
+    const nc = cost(gaps(nx, S, X, o, Q), least);
     if (it < 7 || nc < c + 1e-6) { const small = Math.abs(nc - c) < 1e-5 && it > 8; cur = nx; c = nc; if (small) break; } else lam *= 10;
   }
   cur.yaw = (cur.yaw % 360 + 360) % 360; cur.cost = c; return cur;
@@ -219,7 +225,7 @@ const OPTIONS = {
 function match(S, X, options = {}) {
   const o = { ...OPTIONS, ...options }, long = Math.max(S.W, S.H), fOf = v => long / 2 / Math.tan(v / 2 * RAD), fr = [fOf(o.fov[1]), fOf(o.fov[0])];
   const N = 64, cols = [], xs = [], ys = [], ws = [];
-  for (let i = 0; i < N; i++) { const x = Math.round((i + .5) * S.W / N); cols.push(x); xs.push(x - S.W / 2); ys.push(S.line[x]); ws.push(S.sure[x]); }
+  for (let i = 0; i < N; i++) { const x = Math.round((S.from || 0) + (i + .5) * S.W * part(S) / N); cols.push(x); xs.push(x - S.W / 2); ys.push(S.line[x]); ws.push(S.sure[x]); }
   const slope = o.roll ? [Math.tan((o.roll[0] - o.roll[1]) * RAD), Math.tan((o.roll[0] + o.roll[1]) * RAD)] : [-.12, .12];
   const list = [], r = new Float32Array(N), sorted = new Float32Array(N);
   for (let f = fr[0]; f <= fr[1] * 1.001; f *= 1.05) {
@@ -362,6 +368,33 @@ function judge(S, X, M) {
   J.rivalAll = Math.max(0, ...others.slice(0, 25).map(q => { const m = measure(S, X, M, q); return m.fits >= .5 && m.over <= LIMITS.over ? m.allStrength : 0; }));
   return J;
 }
-const api = { lift, green, checks, guidedChecks, GUIDED, steady, LIMITS, recognise, shrink, skylineOf, expected, match, judge, gaps, project, refine, buffer, OPTIONS, RAD, apart, WIDTH };
+/* A person drew the ridge roughly. The drawing only says which edge is meant; the exact line is read from the picture close to it.
+   points: [x, y] in the pixels of the given picture. Every limit of a normal match still applies, and the limits of the guided search apply to the full circle too.
+   Tried on the 16 sample photos with imitated drawings (tests/sketch.js). */
+const HAND = { reach: .08, span: .4, times: 1.6, margin: .02 };
+function handLine(points, w, h, img) {
+  const k = img.W / w, line = new Float32Array(img.W).fill(NaN), p = points.map(q => [q[0] * k, q[1] * k]);
+  // Where the finger went back over itself, the later stroke counts.
+  for (let i = 0; i + 1 < p.length; i++) { const [a, b] = p[i][0] <= p[i + 1][0] ? [p[i], p[i + 1]] : [p[i + 1], p[i]]; for (let x = Math.max(0, Math.ceil(a[0])); x <= Math.min(img.W - 1, b[0]); x++) line[x] = a[1] + (b[1] - a[1]) * (b[0] > a[0] ? (x - a[0]) / (b[0] - a[0]) : 0); }
+  let from = 0, to = img.W - 1; while (from < to && !(line[from] === line[from])) from++; while (to > from && !(line[to] === line[to])) to--;
+  for (let x = from + 1; x <= to; x++) if (!(line[x] === line[x])) line[x] = line[x - 1];
+  for (let x = from; x <= to; x++) line[x] = Math.max(3, Math.min(img.H - 4, line[x]));
+  return { line, from, to, reach: HAND.reach * Math.max(img.W, img.H) };
+}
+function sketched(px, w, h, X, options, points) {
+  const { sensor, ...free } = options, img = shrink(px, w, h), hand = handLine(points, w, h, img);
+  if (hand.to - hand.from < HAND.span * img.W) return null;
+  // The picture is read in a few ways along the drawing; the terrain decides which one makes sense.
+  const lines = [[3, 1], [3, .55], [0, 1]].map(([mode, k]) => skylineOf(img, mode, null, { ...hand, reach: hand.reach * k }));
+  const fit = o => { let top = null; for (const S of lines) { const R = match(S, X, o); if (!R || top && R.best.cost >= top.cost) continue; top = judge(S, X, R); top.S = S; } return top; }, B = fit(free); if (!B) return null;
+  // A drawing is one picture and one line, so the answer has to beat every other direction by more than usual.
+  const settle = (J, c) => { c.close = c.close && J.cost <= GUIDED.cost && J.fits >= GUIDED.fits; c.clear = c.clear && J.rival >= J.cost + HAND.margin && J.allStrength >= J.rivalAll * HAND.times; J.checks = c; J.green = c.ridge && c.close && c.clear; return J; };
+  settle(B, checks(B)); B.guided = false;
+  if (sensor && sensor.pitch != null && Math.abs(B.pose.pitch - sensor.pitch) > GUIDED.tiltOff) B.green = B.checks.clear = false;
+  if (B.green || !sensor) return B;
+  const J = fit({ ...free, yaw: [sensor.yaw, GUIDED.compass], pitch: sensor.pitch == null ? null : [sensor.pitch, GUIDED.pitch], roll: sensor.roll == null ? null : [sensor.roll, GUIDED.roll] }); if (!J) return B;
+  J.guided = true; return settle(J, guidedChecks(J, B));
+}
+const api = { sketched, handLine, HAND, lift, green, checks, guidedChecks, GUIDED, steady, LIMITS, recognise, shrink, skylineOf, expected, match, judge, gaps, project, refine, buffer, OPTIONS, RAD, apart, WIDTH };
 if (typeof module !== 'undefined') module.exports = api; else window.Match = api;
 }

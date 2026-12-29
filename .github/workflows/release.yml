@@ -15,16 +15,18 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: { test: [content, database, editor, tracker, panorama, recognition, pages] }
+      matrix: { test: [content, database, editor, tracker, panorama, recognition, sketch, pages] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ inputs.version || github.sha }}", persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - if: matrix.test == 'recognition'
+      - if: matrix.test == 'recognition' || matrix.test == 'sketch'
         run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-      - run: node tests/${{ matrix.test }}.js
+      # A version from before a check was added has no file for it, and must still be able to go back online.
+      - run: if [ -n "$OLD" ] && [ ! -f "tests/$TEST.js" ]; then echo "This version has no such check"; else node "tests/$TEST.js"; fi
+        env: { OLD: "${{ inputs.version }}", TEST: "${{ matrix.test }}" }
   release:
     needs: checks
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

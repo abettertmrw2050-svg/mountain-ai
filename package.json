@@ -4,7 +4,7 @@
   "scripts": {
     "build": "python3 tools/content.py && python3 tools/lang.py",
     "serve": "node tests/serve.js",
-    "test": "node tests/content.js && node tests/database.js && node tests/editor.js && node tests/tracker.js && node tests/panorama.js && node tests/recognition.js && node tests/pages.js"
+    "test": "node tests/content.js && node tests/database.js && node tests/editor.js && node tests/tracker.js && node tests/panorama.js && node tests/recognition.js && node tests/sketch.js && node tests/pages.js"
   },
   "devDependencies": { "playwright-core": "1.56.1", "wrangler": "4.177.0" }
 }

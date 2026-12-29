@@ -7,6 +7,7 @@ const NORTH = 4;                 // compass north to true north in central Italy
 const SIZE = 640;                // longer side of the picture handed to the matcher, px
 const LAG = 60;                  // the picture on screen is older than the sensor reading, ms; an estimate
 const STILL = 1;                 // the phone counts as still when it turned less than this in 300 ms, degrees
+const ASK = 5000;               // without a match for this long, the person is asked to draw the ridge, ms
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get: () => { try { return localStorage.getItem(NS); } catch (e) { return null; } }, set: x => { try { localStorage.setItem(NS, x); } catch (e) {} } };
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => o[k]), load = async n => { const r = await fetch(n); if (!r.ok) throw new Error(n + ' ' + r.status); return r.json(); };
@@ -15,6 +16,9 @@ let code = 'it', W = window.Words.it, L = null, text = {}, about = {}, trails = 
 let stream = null, running = false, began = 0;
 let hist = [], abs = null, ios = null, relSeen = false;      // sensor poses, newest last; compass readings
 let gps = null, spot = null, ground = null, placeId = 0, placing = false, part = 0, problem = '';
+/* What the screen is doing. look: searching or following. stuck: no match in time, asks for a drawing (the search goes on behind it).
+   draw, fit, noFit, drawn: the picture is frozen while the person draws, the line is compared, it did not match, or it did. */
+let mode = 'look', cold = null, waited = 0, tooShort = false;
 let busy = 0, frameId = 0, line = null, tries = 0, lostAt = 0, foundAt = 0, shown = null, sel = null;
 const track = new K.Tracker(), log = [];
 const note = (what, more = '') => { log.push(((performance.now() - began) / 1000).toFixed(1) + ' s  ' + what + (more ? '  ' + more : '')); if (log.length > 160) log.splice(20, 1); };
@@ -78,7 +82,7 @@ const long = () => Math.max(v.videoWidth, v.videoHeight);
 // Is the expected skyline inside the picture? Looking at the sky or at the ground says nothing about the names.
 function onView(p) { const w = v.videoWidth * M.WIDTH / long(), h = v.videoHeight * M.WIDTH / long(); let n = 0, all = 0; for (let k = -.8; k <= .81; k += .2) { const b = p.yaw + k * Math.atan(w / 2 / track.f) / RAD, a = ground.a[Math.round(((b % 360 + 360) % 360) / 360 * ground.a.length) % ground.a.length]; all++; const q = a === a && M.project({ ...p, f: track.f }, w, h, b, a); if (q && q[1] > h * .06 && q[1] < h * .94) n++; } return n >= all * .6; }
 function look() {
-  if (busy || !ground || !v.videoWidth || !still() || document.hidden) return;
+  if (busy || cold || !ground || !v.videoWidth || !still() || document.hidden) return;
   const t = performance.now(), raw = poseAt(t - LAG); if (!raw) return;
   let expect = null, sensor = null;
   if (track.state === 'found') { if (t - lookedAt < 900) return; const p = track.real(raw); if (!onView(p)) return; expect = { ...p, f: track.f }; }
@@ -86,10 +90,10 @@ function look() {
   const k = Math.min(1, SIZE / long()), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k); if (shot.width !== w || shot.height !== h) { shot.width = w; shot.height = h; }
   sg.drawImage(v, 0, 0, w, h); const px = sg.getImageData(0, 0, w, h).data.buffer;
   busy = ++frameId; lookedAt = t; asked = { id: busy, raw, sensor, t, place: placeId };
-  worker.postMessage({ type: 'frame', id: busy, place: placeId, px, w, h, fov: FOV, sensor, expect }, [px]);
+  worker.postMessage({ type: 'frame', id: busy, place: placeId, px, w, h, fov: FOV, sensor, expect, drawn: expect && track.drawn ? onPicture(expect, w, h) : null }, [px]);
 }
 let lookedAt = 0, asked = null;
-function lose(why) { if (track.state === 'found') { lostAt = performance.now(); note('lost', why); } track.reset(); shown = null; tries = 0; line = null; }
+function lose(why) { if (track.state === 'found') { lostAt = performance.now(); note('lost', why); } track.reset(); shown = null; tries = 0; line = null; thaw(); }
 function hear(d) {
   if (d.step === 'terrain') { if (d.id === placeId) part = d.part; return; }
   if (d.step === 'ready') { if (d.id !== placeId) return; placing = false; ground = { a: d.a, d: d.d, peaks: d.peaks }; note('terrain ready', d.peaks.length + ' peaks in sight'); return; }
@@ -98,16 +102,19 @@ function hear(d) {
   const { raw, sensor, t, place } = asked;
   if (d.step === 'line') { if (place === placeId) line = { ...d, raw, t }; return; }
   busy = 0; if (place !== placeId || !ground) return;
+  // A match that arrives while the person is already drawing waits for the drawing as its second opinion.
+  if (cold && d.kind !== 'sketch') { if (d.kind === 'search' && d.verdict === 'green' && !track.pending) { track.match(raw, d.pose, d.pose.f, d.points, t); note('GREEN', 'while drawing'); } return; }
   const n = d.numbers ? Object.entries(d.numbers).map(x => x.join(' ')).join(', ') : '';
+  if (d.kind === 'sketch') return compared(d, n);
   if (d.kind === 'search') {
     if (track.state === 'found') return; if (line && d.line) line = { ...line, line: d.line }; tries++;
     const off = d.pose && sensor ? ', compass off ' + wrap(sensor.yaw - d.pose.yaw).toFixed(0) + ', tilt off ' + (sensor.pitch - d.pose.pitch).toFixed(1) : '';
     note(d.verdict === 'green' ? 'GREEN' : 'not sure', `${d.ms} ms, ${n}, facing ${d.pose ? d.pose.yaw.toFixed(1) : '-'}, view ${d.pose ? (2 * Math.atan(M.WIDTH / 2 / d.pose.f) / RAD).toFixed(0) : '-'}${off}${d.guided ? ', with compass' : ''}, checks ${d.checks ? Object.entries(d.checks).filter(x => x[1]).map(x => x[0]).join('+') || 'none' : '-'}`);
-    if (d.verdict === 'green' && track.match(raw, d.pose, d.pose.f, d.points, t) === 'found') { foundAt = performance.now(); shown = { ...track.link, f: track.f }; line = null; tries = 0; const p = track.real(raw); note('FOUND', named(p).map(x => x.name).slice(0, 8).join(', ')); if (navigator.vibrate) navigator.vibrate(40); }
+    if (d.verdict === 'green' && track.match(raw, d.pose, d.pose.f, d.points, t) === 'found') { foundAt = performance.now(); shown = { ...track.link, f: track.f }; line = null; tries = 0; thaw(); const p = track.real(raw); note('FOUND', named(p).map(x => x.name).slice(0, 8).join(', ')); if (navigator.vibrate) navigator.vibrate(40); }
   } else if (d.kind === 'check' && track.state === 'found') {
     const before = track.link.yaw, s = track.confirm(d.verdict, raw, d.pose, d.pose && d.pose.f, d.points, t);
     note('check ' + d.verdict, `${d.ms} ms, ${n}${d.pose ? ', drift ' + wrap(d.pose.yaw - raw.yaw - before).toFixed(2) : ''}`);
-    if (s !== 'found') { lostAt = performance.now(); shown = null; tries = 0; note('lost', 'the ridge no longer fits'); }
+    if (s !== 'found') { lostAt = performance.now(); shown = null; tries = 0; thaw(); note('lost', 'the ridge no longer fits'); }
   }
 }
 const inFrame = p => { const half = Math.atan(v.videoWidth * cover() / 2 / focal(track.f)) / RAD, seen = Math.min(half, Math.atan(innerWidth / 2 / focal(track.f)) / RAD); return Math.abs(wrap(p)) < seen; };
@@ -123,18 +130,22 @@ function paint() {
   const w = innerWidth, h = innerHeight, r = Math.min(2, devicePixelRatio || 1), t = performance.now();
   if (over.width !== Math.round(w * r) || over.height !== Math.round(h * r)) { over.width = Math.round(w * r); over.height = Math.round(h * r); }
   g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = 'round';
-  const raw = poseAt(t - LAG); if (!raw || !v.videoWidth || t - newest().t > 1500) { place([]); return; }
+  const raw = cold ? cold.raw : poseAt(t - LAG); if (!raw || !v.videoWidth || (!cold && t - newest().t > 1500)) { place([]); return; }
   if (track.state === 'found' && ground) return found(raw, w, h, t);
   place([]);
-  if (line) searching(raw, w, h, t);
+  if (cold) { ridge(cold.stroke, '#2F352C', 9); ridge(cold.stroke, mode === 'noFit' ? '#EBEAE6' : '#F5E85A', 5); }
+  else if (line && mode === 'look') searching(raw, w, h, t);
+}
+// Bearing and angle seen at a point of a picture taken with pose P: Match.project the other way round.
+function sight(P, W, H, x, y) {
+  const u = x - W / 2, v = H / 2 - y, r = P.roll * RAD, a = u * Math.cos(r) - v * Math.sin(r), b = u * Math.sin(r) + v * Math.cos(r), p = P.pitch * RAD, z = P.f * Math.cos(p) - b * Math.sin(p);
+  return [P.yaw + Math.atan2(a, z) / RAD, Math.atan2(P.f * Math.sin(p) + b * Math.cos(p), Math.hypot(a, z)) / RAD];
 }
 // While searching: the line the app has read, sweeping across the picture. It stays on the hills when the phone turns.
 function searching(raw, w, h, t) {
   const f0 = 200 / Math.tan(32 * RAD), P = { ...line.raw, f: f0 }, Q = { ...raw, f: focal(f0) }, n = line.W, wave = calm || track.state === 'check' ? 1 : Math.min(1, ((t - line.t) % 1400) / 900), pts = [];
   for (let x = 0; x < n * wave; x += 2) {
-    const u = x - n / 2, y = line.H / 2 - line.line[x], rr = P.roll * RAD, a = u * Math.cos(rr) - y * Math.sin(rr), b = u * Math.sin(rr) + y * Math.cos(rr), p = P.pitch * RAD;
-    const Z = f0 * Math.cos(p) - b * Math.sin(p), Y = f0 * Math.sin(p) + b * Math.cos(p);
-    pts.push(M.project(Q, w, h, P.yaw + Math.atan2(a, Z) / RAD, Math.atan2(Y, Math.hypot(a, Z)) / RAD));
+    pts.push(M.project(Q, w, h, ...sight(P, n, line.H, x, line.line[x])));
   }
   ridge(pts, '#0008', 4.5); ridge(pts, '#fff', 2);
 }
@@ -180,9 +191,13 @@ function place(list, p, w, h, t) {
 /* ---------- what is going on ---------- */
 function tell() {
   const say = (a, b = '', p = -1) => { if ($('say').textContent !== a) $('say').textContent = a; if ($('more').textContent !== b) $('more').textContent = b; $('work').hidden = p === -1; $('work').className = p === 'busy' ? 'busy' : ''; $('work').firstChild.style.cssText = p === 'busy' || p < 0 ? '' : `width:${p * 100}%`; };
-  const t = performance.now(), n = newest(), raw = n && n.p;
+  const t = performance.now(), n = newest(), raw = cold ? cold.raw : n && n.p;
+  acts();
   if (problem) return say(W[problem], problem === 'noPlace' ? W.allow : '');
-  if (!n || t - n.t > 2500) { if (t - began > 4000) return say(W.noMotion, W.allow); }
+  if (mode === 'draw') return say(W.drawing, tooShort ? W.short : W.drawingMore);
+  if (mode === 'fit') return say(W.fitting, '', 'busy');
+  if (mode === 'noFit') return say(W.noFit, W.noFitMore);
+  if (!cold && (!n || t - n.t > 2500)) { if (t - began > 4000) return say(W.noMotion, W.allow); }
   if (!spot) return say(W.where, '', 'busy');
   if (!ground) return say(W.terrain, '', part);
   if (track.state === 'found') {
@@ -190,6 +205,7 @@ function tell() {
     if (known < all * .35) return say(W.widen, '', 'busy');
     return say(W.found, k ? fill(k === 1 ? W.one : W.many, { n: k, p: facing(p.yaw) }) : W.zero);
   }
+  if (mode === 'stuck') return say(W.stuck, W.stuckMore);
   const rough = spot.near > 60 ? fill(W.rough, { n: spot.near }) : '';
   if (raw && Math.abs(raw.pitch) > 25) return say(W.level, '');
   if (track.state === 'check') return say(W.check, still() ? '' : W.still, 'busy');
@@ -198,9 +214,63 @@ function tell() {
 }
 let ticker = 0;
 function beat() {
-  const before = track.state; track.tick(performance.now()); if (before === 'found' && track.state !== 'found') { lostAt = performance.now(); shown = null; note('lost', 'nothing confirmed the ridge for a while'); }
-  settle(); look(); tell();
+  if (cold) return tell();
+  const before = track.state; track.tick(performance.now()); if (before === 'found' && track.state !== 'found') { lostAt = performance.now(); shown = null; thaw(); note('lost', 'nothing confirmed the ridge for a while'); }
+  settle(); look(); patience(); tell();
 }
+
+/* ---------- drawing the ridge by hand ---------- */
+// Counts the time without a match while the phone looks at the horizon. A first match that waits for its second picture gets a little longer.
+let lastBeat = 0;
+function patience() {
+  const t = performance.now(), dt = Math.min(500, t - lastBeat), n = newest(); lastBeat = t;
+  if (mode !== 'look' || track.state === 'found' || !ground || !v.videoWidth || !n || Math.abs(n.p.pitch) > 25) return;
+  waited += dt; if (waited >= (track.state === 'check' ? ASK + 3000 : ASK)) { mode = 'stuck'; note('stuck', 'asked for a drawing'); }
+}
+function thaw() { mode = 'look'; waited = 0; cold = null; tooShort = false; $('ice').hidden = true; }
+// Holds the picture together with the phone's direction at that moment, so that a moving hand does not matter while drawing.
+function freeze() {
+  const raw = poseAt(performance.now() - LAG); if (!raw || !v.videoWidth) return false;
+  const c = $('ice'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); c.hidden = false;
+  const k = compass(); cold = { raw, stroke: [], sensor: k == null ? null : { yaw: k, pitch: raw.pitch, roll: raw.roll } }; mode = 'draw'; tooShort = false; shut(); return true;
+}
+// Screen to picture, both ways round the crop that fills the screen.
+const toPicture = (x, y, k) => [((x - innerWidth / 2) / cover() + v.videoWidth / 2) * k, ((y - innerHeight / 2) / cover() + v.videoHeight / 2) * k];
+const onPicture = (p, w, h) => track.drawn.map(([b, a]) => M.project({ ...p, f: p.f * Math.max(w, h) / M.WIDTH }, w, h, b, a)).filter(q => q && q[1] > 0 && q[1] < h);
+let finger = null;
+$('live').addEventListener('pointerdown', e => {
+  if ((e.target !== v && e.target !== $('ice')) || finger != null || !['stuck', 'draw', 'noFit'].includes(mode)) return;
+  if (!cold && !freeze()) return; e.preventDefault(); finger = e.pointerId; $('live').setPointerCapture(finger); mode = 'draw'; tooShort = false; cold.stroke = [[e.clientX, e.clientY]];
+});
+$('live').addEventListener('pointermove', e => { if (e.pointerId !== finger || !cold) return; for (const q of e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]) { const l = cold.stroke[cold.stroke.length - 1]; if (Math.hypot(q.clientX - l[0], q.clientY - l[1]) > 2) cold.stroke.push([q.clientX, q.clientY]); } });
+$('live').addEventListener('pointerup', e => { if (e.pointerId !== finger) return; finger = null; if (cold) compare(); });
+$('live').addEventListener('pointercancel', e => { if (e.pointerId !== finger) return; finger = null; if (cold) cold.stroke = []; });
+function compare() {
+  const xs = cold.stroke.map(q => q[0]), wide = Math.min(innerWidth, v.videoWidth * cover()), seen = v.videoWidth * cover();
+  // Half of what is on the screen, and never less than the matcher needs of the whole picture.
+  if (Math.max(...xs) - Math.min(...xs) < Math.max(.5 * wide, (M.HAND.span + .01) * seen)) { tooShort = true; cold.stroke = []; return; }
+  const k = Math.min(1, SIZE / long()), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k); shot.width = w; shot.height = h; sg.drawImage($('ice'), 0, 0, w, h);
+  const px = sg.getImageData(0, 0, w, h).data.buffer, points = cold.stroke.map(q => toPicture(q[0], q[1], k)); mode = 'fit'; busy = ++frameId;
+  asked = { id: busy, raw: cold.raw, sensor: cold.sensor, t: performance.now(), place: placeId, points, w, h };
+  worker.postMessage({ type: 'frame', id: busy, place: placeId, px, w, h, fov: FOV, sensor: cold.sensor, points }, [px]);
+}
+function compared(d, n) {
+  if (!cold || mode !== 'fit') return;
+  // A drawing that fits well but falls short of the limits still counts when an earlier picture passed them all with the same answer.
+  const c = d.numbers, r = cold.raw, second = d.verdict !== 'green' && d.pose && c.fits >= M.GUIDED.fits && c.cost <= M.GUIDED.cost && track.agrees({ yaw: wrap(d.pose.yaw - r.yaw), pitch: d.pose.pitch - r.pitch }, d.pose.f, performance.now(), K.RULES.handWait);
+  if (second) d.verdict = 'green';
+  note(second ? 'DRAWN, second to a match' : d.verdict === 'green' ? 'DRAWN' : 'drawing not matched', `${d.ms} ms, ${n}, facing ${d.pose ? d.pose.yaw.toFixed(1) : '-'}${d.guided ? ', with compass' : ''}, checks ${d.checks ? Object.entries(d.checks).filter(x => x[1]).map(x => x[0]).join('+') || 'none' : '-'}`);
+  if (d.verdict !== 'green') { mode = 'noFit'; return; }
+  const P = { ...d.pose, f: d.pose.f * Math.max(asked.w, asked.h) / M.WIDTH }, t = performance.now();
+  track.sketch(cold.raw, d.pose, d.pose.f, d.points, asked.points.map(q => sight(P, asked.w, asked.h, q[0], q[1])), t); foundAt = t; shown = { ...track.link, f: track.f }; line = null; mode = 'drawn'; if (navigator.vibrate) navigator.vibrate(40);
+  note('FOUND', named(track.real(cold.raw)).map(x => x.name).slice(0, 8).join(', '));
+}
+function acts() {
+  const on = mode !== 'look' && mode !== 'fit'; $('acts').hidden = !on; $('info').hidden = mode === 'draw' || mode === 'fit'; if (!on) return;
+  $('draw').hidden = mode !== 'stuck'; $('again').hidden = mode === 'stuck'; $('pano').hidden = mode !== 'noFit'; const t = mode === 'drawn' ? W.back : mode === 'noFit' ? W.other : W.cancel; if ($('again').textContent !== t) $('again').textContent = t;
+}
+$('draw').onclick = () => { if (mode === 'stuck') freeze(); };
+$('again').onclick = () => { finger = null; if (mode === 'drawn') { track.last = performance.now(); track.misses = 0; } thaw(); tell(); };
 
 /* ---------- sheets ---------- */
 function open(p) {
@@ -211,7 +281,7 @@ function open(p) {
 const shut = () => { $('peak').hidden = $('test').hidden = true; sel = null; };
 document.querySelectorAll('.shut').forEach(b => { b.onclick = shut; }); document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 over.parentNode.addEventListener('click', e => { if (e.target === v) shut(); });
-const report = () => ['Mountain-AI live view v1', new Date().toISOString(), `Camera ${v.videoWidth}x${v.videoHeight}, screen ${innerWidth}x${innerHeight}, angle ${turn()}`, `Motion ${relSeen ? 'gyro-based' : 'compass-based'}, compass ${ios ? 'iPhone' : abs ? 'absolute orientation' : 'none'}`, ...log, navigator.userAgent].join('\n');
+const report = () => ['Mountain-AI live view v2', new Date().toISOString(), `Camera ${v.videoWidth}x${v.videoHeight}, screen ${innerWidth}x${innerHeight}, angle ${turn()}`, `Motion ${relSeen ? 'gyro-based' : 'compass-based'}, compass ${ios ? 'iPhone' : abs ? 'absolute orientation' : 'none'}`, ...log, navigator.userAgent].join('\n');
 $('info').onclick = () => { $('peak').hidden = true; $('log').value = report(); $('copy').textContent = W.copy; $('test').hidden = false; $('test').focus({ preventScroll: true }); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('log').value); $('copy').textContent = W.copied; } catch (e) { $('log').focus(); $('log').select(); } };
 

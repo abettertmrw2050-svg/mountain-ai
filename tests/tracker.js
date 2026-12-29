@@ -11,4 +11,6 @@ let bad=worst>1e-6;const eq=(a,b,m)=>{if(a!==b)bad=true;console.log(a===b?'ok  '
 eq(T.match(raw,real,300,pts,0),'check','one match is not enough');eq(T.match(raw,{...real,yaw:28},300,pts,1000),'check','a different direction does not confirm');eq(T.match(raw,{...real,yaw:28.4},300,pts,2000),'found','second agreeing match');
 eq(T.knows(10),true,'fitting part known');eq(T.knows(35),false,'other part not');eq(Math.round(T.real({yaw:0,pitch:0,roll:0}).yaw),38,'link');
 eq(T.tick(26000),'found','still there');eq(T.tick(28000),'search','stale goes');T.match(raw,real,300,pts,0);T.match(raw,real,300,pts,1);for(let i=0;i<2;i++)T.confirm('miss',raw);eq(T.state,'found','two misses');T.confirm('miss',raw);eq(T.state,'search','three misses');
+T.match(raw,real,300,pts,0);const near={yaw:30.8,pitch:1,roll:0};eq(T.agrees(near,300,30000,K.RULES.handWait),true,'a drawing agrees with a waiting match');eq(T.agrees({...near,yaw:34},300,30000,K.RULES.handWait),false,'a drawing in another direction does not');eq(T.agrees(near,300,61000,K.RULES.handWait),false,'nor one that comes too late');
+eq(T.sketch(raw,real,300,pts,[[5,2]],0),'found','a matched drawing is enough');eq(T.drawn.length,1,'the drawing is kept');for(let i=0;i<3;i++)T.confirm('miss',raw);eq(T.drawn,null,'and dropped when the ridge is lost');
 process.exit(bad?1:0);

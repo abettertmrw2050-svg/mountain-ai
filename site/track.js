@@ -16,19 +16,26 @@ const RULES = {
   agree: 1.5,        // two pictures must give the same direction within this, degrees
   zoom: .08,         // and the same lens within this share
   wait: 20000,       // the second picture must come within this, ms
+  handWait: 60000,   // a drawing takes longer than a picture
   misses: 3,         // checks in a row that may fail before the names go
   stale: 25000       // names go when nothing has confirmed the ridge for this long, ms
 };
 class Tracker {
   constructor() { this.reset(); }
-  reset() { this.state = 'search'; this.pending = null; this.link = null; this.f = 0; this.last = 0; this.misses = 0; this.seen = new Uint8Array(360); }
+  reset() { this.state = 'search'; this.pending = null; this.link = null; this.f = 0; this.last = 0; this.misses = 0; this.seen = new Uint8Array(360); this.drawn = null; }
   // A match over the full circle, or around the compass, passed every limit. raw is the sensor pose at that picture.
   match(raw, real, f, points, t) {
     const link = { yaw: wrap(real.yaw - raw.yaw), pitch: real.pitch - raw.pitch, roll: real.roll - raw.roll }, p = this.pending;
-    if (p && t - p.t < RULES.wait && Math.abs(wrap(link.yaw - p.link.yaw)) < RULES.agree && Math.abs(link.pitch - p.link.pitch) < RULES.agree && Math.abs(Math.log(f / p.f)) < RULES.zoom) {
+    if (this.agrees(link, f, t, RULES.wait)) {
       this.link = link; this.f = f; this.last = t; this.misses = 0; this.state = 'found'; this.pending = null; this.mark(p.points); this.mark(points);
     } else { this.pending = { link, f, points, t }; this.state = 'check'; }
     return this.state;
+  }
+  // Does a second answer say the same as the match that is waiting for one?
+  agrees(link, f, t, wait) { const p = this.pending; return !!p && t - p.t < wait && Math.abs(wrap(link.yaw - p.link.yaw)) < RULES.agree && Math.abs(link.pitch - p.link.pitch) < RULES.agree && Math.abs(Math.log(f / p.f)) < RULES.zoom; }
+  // The ridge was drawn by a person and it matched. drawn: [bearing, angle] pairs of the drawing, kept to read later pictures.
+  sketch(raw, real, f, points, drawn, t) {
+    this.reset(); this.link = { yaw: wrap(real.yaw - raw.yaw), pitch: real.pitch - raw.pitch, roll: real.roll - raw.roll }; this.f = f; this.last = t; this.state = 'found'; this.drawn = drawn; this.mark(points); return this.state;
   }
   // The quick check of a later picture.
   confirm(verdict, raw, real, f, points, t) {
