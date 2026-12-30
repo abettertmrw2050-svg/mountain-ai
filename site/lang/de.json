@@ -86,6 +86,7 @@
 "aMapOut": "Karte verkleinern",
 "near": "Bei {t}",
 "main": "Der Hauptgipfel, {h}, liegt verdeckt dahinter.",
+"place": "Die Karte nennt für diese Anhöhe keinen Namen. Dies ist der Name des Ortes darauf.",
 "camera": "Berge mit der Kamera erkennen",
 "recheck": "Eine Zugangsbeschränkung muss hier neu geprüft werden. Bitte vor dem Aufbruch beim Park nachfragen."
 },

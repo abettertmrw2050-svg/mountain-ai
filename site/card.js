@@ -8,6 +8,7 @@ window.Card = (box, p, { L, text, code, about, trails }) => {
   const say = x => { const e = make('span', text[x] || x); if (code !== 'it' && !text[x]) { e.lang = 'it'; e.append(make('small', L.only)); } return e; };
   if (p.behind) box.append(make('p', L.behind));
   if (p.main) box.append(make('p', fill(L.main, { h: height(p.main) })));
+  if (p.place) box.append(make('p', L.place));
   if (a.it) { const e = make('p'); e.append(say(a.it)); box.append(e); }
   if (a.article) { const e = make('p'); e.append(link(L.article, a.article)); box.append(e); }
   if (a.source) { const s = make('small', L.source); a.source.split(' ; ').forEach((u, i) => { if (i) s.append(', '); let n = u; try { n = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {} s.append(link(n, u)); }); box.append(s); }
