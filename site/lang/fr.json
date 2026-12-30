@@ -86,6 +86,7 @@
 "aMapOut": "Dézoomer la carte",
 "near": "Près de {t}",
 "main": "Le sommet principal, {h}, est caché derrière.",
+"place": "La carte ne donne pas de nom à cette hauteur. C’est le nom du lieu qui s’y trouve.",
 "camera": "Reconnaître les montagnes avec la caméra",
 "recheck": "Une restriction d’accès doit être vérifiée à nouveau ici. Renseignez-vous auprès du parc avant de partir."
 },

@@ -60,10 +60,10 @@ function paint() {
 function names() {
   $('names').replaceChildren(); if (mode !== 'found') return; const w = $('stage').clientWidth, h = $('stage').clientHeight, s = w / out.W, used = [], g = $('pic').getContext('2d'); let n = 0;
   for (const { p, x, y } of out.shown) {
-    if (n >= (w < 600 ? 5 : 9)) break; const e = document.createElement('button'), b = document.createElement('b'), X = x * s, Y = y * s; b.textContent = p.name.split(/ - | \(/)[0]; e.append(b, (p.approx ? '~' : '') + p.height + ' m'); e.onclick = () => open(p); $('names').append(e);
+    if (n >= D.most(w)) break; const e = document.createElement('button'), b = document.createElement('b'), X = x * s, Y = y * s; b.textContent = p.name.split(/ - | \(/)[0]; e.append(b, (p.approx ? '~' : '') + p.height + ' m'); e.onclick = () => open(p); $('names').append(e);
     const bw = e.offsetWidth, bh = e.offsetHeight, bx = Math.max(2, Math.min(w - bw - 2, X - bw / 2)), hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
     const boxes = up => up > 0 ? [[bx - 3, Y - up - bh - 3, bx + bw + 3, Y - up + 3], [X - 3, Y - up, X + 3, Y]] : [[bx - 3, Y - up - 3, bx + bw + 3, Y - up + bh + 3], [X - 3, Y, X + 3, Y - up]];
-    const up = (p.ridge ? [24, 74, 124, 174, 224, 10, -22, -72] : [-18, -68, 24, 74, 124]).find(u => { const q = boxes(u); return q[0][1] >= 0 && q[0][3] <= h && !used.some(a => q.some(b => hit(a, b))); });
+    const up = (p.ridge ? [24, 74, 124, 174, 224, 10, -22, -72] : [-18, -68, -118, 24, 74, 124]).find(u => { const q = boxes(u); return q[0][1] >= 0 && q[0][3] <= h && !used.some(a => q.some(b => hit(a, b))); });
     if (!up) { e.remove(); continue; }
     n++; used.push(...boxes(up)); const top = up > 0 ? Y - up - bh : Y - up, end = up > 0 ? top + bh : top; e.style.transform = `translate(${bx.toFixed(1)}px,${top.toFixed(1)}px)`;
     for (const [wide, col] of [[4, '#225023'], [1.5, '#fff']]) { g.lineWidth = wide; g.strokeStyle = col; g.beginPath(); g.moveTo(X, end); g.lineTo(X, Y); g.stroke(); }
@@ -131,7 +131,7 @@ function result(d) {
     if (M.apart(p.bearing, d.pose.yaw) > 80) continue; const q = M.project(d.pose, w, h, p.bearing, p.angle); if (!q || q[0] < 4 || q[0] > w - 4 || q[1] < 4 || q[1] > h - 4) continue;
     const near = ridge.filter(r => Math.abs(r[0] - q[0]) < 14); if (near.length && near.filter(r => r[2]).length / near.length >= .7) shown.push({ p, x: q[0], y: q[1] });
   }
-  out = { pose: d.pose, W: w, ridge, shown: shown.sort((a, b) => b.p.ridge - a.p.ridge || b.p.size - a.p.size) };
+  out = { pose: d.pose, W: w, ridge, shown: D.order(shown.map(x => x.p), p => p.size).map(p => shown.find(x => x.p === p)) };
 }
 
 /* ---------- drawing the ridge by hand ---------- */

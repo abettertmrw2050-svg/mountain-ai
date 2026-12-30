@@ -25,7 +25,14 @@ function draw(g, d, w, h, no, zoomed) {
   ridge(g, d.now.slice(-80).map(q => [X + (q[0] - x) * z, Y + (q[1] - y) * z]), '#F5E85A', 2.5); g.restore();
   g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath(); g.arc(X, Y, R, 0, 7); g.stroke(); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X - 9, Y); g.lineTo(X + 9, Y); g.moveTo(X, Y - 9); g.lineTo(X, Y + 9); g.stroke();
 }
+/* Which names get a place on the picture first: the biggest tops on the ridge, then the hills nearby, then the rest.
+   Without this the mountains on the skyline would take every place and the hills in front of them would stay unnamed. */
+const FIRST = 5, most = w => w < 600 ? 9 : 13;
+function order(list, score) {
+  const s = [...list].sort((a, b) => b.ridge - a.ridge || score(b) - score(a)), top = s.slice(0, FIRST), rest = s.slice(FIRST);
+  return [...top, ...rest.filter(p => p.near), ...rest.filter(p => !p.near)];
+}
 // How far a line reaches from left to right.
 const span = p => { const x = p.map(q => q[0]); return Math.max(...x) - Math.min(...x); };
-window.Trace = { ridge, joined, heard, draw, span, TAP: 12 };      // TAP: a shorter touch is a tap, not a line
+window.Trace = { ridge, joined, heard, draw, span, order, most, TAP: 12 };      // TAP: a shorter touch is a tap, not a line
 }

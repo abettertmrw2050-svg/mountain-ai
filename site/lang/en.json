@@ -86,6 +86,7 @@
 "aMapOut": "Zoom the map out",
 "near": "Near {t}",
 "main": "The main summit, {h}, is hidden behind it.",
+"place": "The map has no name for this hill. This is the name of the place on it.",
 "camera": "Recognise mountains with the camera",
 "recheck": "An access limit here needs to be checked again. Check with the park before you set out."
 },

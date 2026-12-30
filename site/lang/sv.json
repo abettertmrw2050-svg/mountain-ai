@@ -86,6 +86,7 @@
 "aMapOut": "Zooma ut kartan",
 "near": "Nära {t}",
 "main": "Huvudtoppen, {h}, är dold bakom den.",
+"place": "Kartan har inget namn på den här höjden. Det här är namnet på platsen som ligger där.",
 "camera": "Känn igen berg med kameran",
 "recheck": "En begränsning av tillträdet här behöver kontrolleras igen. Fråga parken innan du ger dig av."
 },

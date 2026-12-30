@@ -21,7 +21,7 @@ const FINE = 1500;               // px per degree of latitude from which the 30 
 class PlaceMap {
   constructor(canvas, load, index, peaks, towns) {
     this.c = canvas; this.g = canvas.getContext('2d'); this.towns = towns; this.at = { lat: 42.1, lon: 13.2, z: 130 }; this.wanted = '';
-    this.tops = peaks.map(p => ({ name: p[0], lat: E.NORTH - p[1] / 3600, lon: E.WEST + p[2] / 3600, height: p[3], rank: p[6] || 0 })).filter(p => p.name).sort((a, b) => b.rank - a.rank);
+    this.tops = peaks.filter(p => !p[9]).map(p => ({ name: p[0], lat: E.NORTH - p[1] / 3600, lon: E.WEST + p[2] / 3600, height: p[3], rank: p[6] || 0 })).filter(p => p.name).sort((a, b) => b.rank - a.rank);
     this.T = new E.Terrain(load, { near: index.near, mid: [] }); this.fine = false; this.hands();
     new ResizeObserver(() => this.draw()).observe(canvas);
     this.ready = this.T.start().then(() => { this.T.fast = [[], []]; this.relief(); this.draw(); });

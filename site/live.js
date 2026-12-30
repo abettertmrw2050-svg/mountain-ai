@@ -168,17 +168,17 @@ function place(list, p, w, h, t) {
   if (!list.length) { if (labels.length) { labels.forEach(l => l.e.remove()); labels = []; } return; }
   const at = q => M.project(p, w, h, q.bearing, q.angle), foot = h - $('bar').offsetHeight;
   if (t - pickedAt > 250) {
-    pickedAt = t; const old = new Map(labels.map(l => [l.p, l])), keep = [], most = w < 600 ? 5 : 8, used = [];
+    pickedAt = t; const old = new Map(labels.map(l => [l.p, l])), keep = [], most = D.most(w), used = [];
     // A name that is already there stays ahead of a slightly bigger newcomer.
-    const score = q => (q.ridge ? 100 : 0) + q.size * (old.has(q) ? 1.4 : 1);
-    for (const q of [...list].sort((a, b) => score(b) - score(a))) {
+    const score = q => q.size * (old.has(q) ? 1.4 : 1);
+    for (const q of D.order(list, score)) {
       if (keep.length >= most) break; const s = at(q); if (!s || s[0] < 6 || s[0] > w - 6 || s[1] < 40 || s[1] > foot - 10) continue;
       let l = old.get(q); if (!l) { const e = document.createElement('button'), b = document.createElement('b'); b.textContent = q.name.split(/ - | \(/)[0]; e.append(b, (q.approx ? '~' : '') + q.height + ' m'); e.onclick = () => open(q); $('names').append(e); l = { p: q, e, w: e.offsetWidth, h: e.offsetHeight, up: 0 }; }
       // up: from the summit to the near edge of the name, px. A top below the skyline gets its name underneath, so that the ridge stays free.
       const x = Math.max(2, Math.min(w - l.w - 2, s[0] - l.w / 2)), top = up => up > 0 ? s[1] - up - l.h : s[1] - up, clash = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
       const boxes = up => { const y = top(up); return [[x - 3, y - 3, x + l.w + 3, y + l.h + 3], up > 0 ? [s[0] - 3, y + l.h, s[0] + 3, s[1]] : [s[0] - 3, s[1], s[0] + 3, y]]; };
       const free = up => { const y = top(up), mine = boxes(up); return y > 4 && y + l.h < foot && !used.some(u => mine.some(m => clash(u, m))); };
-      const up = [l.up, ...(q.ridge ? [26, 78, 130, 182, 234] : [-18, -70])].find(u => u && free(u)); if (!up) { if (!old.has(q)) l.e.remove(); continue; }
+      const up = [l.up, ...(q.ridge ? [26, 78, 130, 182, 234] : [-18, -70, -122])].find(u => u && free(u)); if (!up) { if (!old.has(q)) l.e.remove(); continue; }
       l.up = up; used.push(...boxes(up)); keep.push(l);
     }
     for (const l of labels) if (!keep.includes(l)) l.e.remove(); labels = keep;

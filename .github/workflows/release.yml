@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: { test: [content, database, editor, tracker, panorama, recognition, sketch, lens, pages, foto] }
+      matrix: { test: [content, database, editor, tracker, panorama, hills, recognition, sketch, lens, pages, foto] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ inputs.version || github.sha }}", persist-credentials: false }

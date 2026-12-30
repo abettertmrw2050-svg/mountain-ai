@@ -7,6 +7,7 @@ const REACH = 160000;                       // how far the terrain is traced, m
 const SKIP = 100;                           // ground right at the viewer's feet that is ignored, m
 const SLACK = 0.05;                         // a summit hidden by less than this counts as visible: terrain and refraction are no more exact, degrees
 const NEAR = 10000, MID = 45000;            // where the 30 m and the 90 m terrain stop, m
+const HILL = 15000;                         // up to here a hill is near: its name comes before those of far mountains that are not on the ridge, m
 const RAYS = 9000;                          // directions in the full circle, 0.04 degrees apart
 const drop = d => d * d * (1 - REFRACTION) / (2 * EARTH);
 
@@ -144,7 +145,8 @@ function cover(V, bearing, d) {
 }
 const skyline = (V, bearing) => cover(V, bearing, Infinity);
 
-/* peaks: rows [name, south", east", height, approx, terrain height, prominence, wikidata, OpenStreetMap id].
+/* peaks: rows [name, south", east", height, approx, terrain height, prominence, wikidata, OpenStreetMap id, place].
+   place: 1 when the map has no name for the hill itself and the name is that of the village or locality on it. Those are shown only from nearby.
    A peak counts as visible when nothing in front of its own summit slope is higher in the view. */
 function visible(V, peaks, T, reach = 150000) {
   const out = [], tucked = [], dy = reach / 111000, dx = dy / Math.cos(V.lat * RAD);
@@ -152,30 +154,30 @@ function visible(V, peaks, T, reach = 150000) {
     const la = NORTH - p[1] / 3600, lo = WEST + p[2] / 3600;
     if (Math.abs(la - V.lat) > dy || Math.abs(lo - V.lon) > dx) continue;
     const { distance: d, bearing } = toward(V.lat, V.lon, la, lo);
-    if (d > reach || d < 150) continue;
+    if (d > (p[9] ? HILL : reach) || d < 150) continue;
     const angle = Math.atan((p[5] - V.eye - drop(d)) / d) / RAD;
     const own = Math.max(90, d * 0.012, d < NEAR ? 0 : d < MID ? 140 : 550);
-    const front = cover(V, bearing, d - own), peak = { name: p[0], height: p[3], approx: !!p[4], prominence: p[6], wikidata: p[7], id: p[8], lat: la, lon: lo, distance: d, bearing, angle, size: Math.atan(p[6] / d) / RAD };
+    const front = cover(V, bearing, d - own), peak = { name: p[0], height: p[3], approx: !!p[4], prominence: p[6], wikidata: p[7], id: p[8], place: !!p[9], lat: la, lon: lo, distance: d, bearing, angle, size: Math.atan(p[6] / d) / RAD };
     if (front < angle + SLACK) out.push(peak);
-    else if (p[6] >= 250 && d > 1500 && T && shoulder(V, T, peak, d - own, p[5])) tucked.push(Object.assign(peak, { angle: front, behind: true }));
+    else if (T && (p[6] >= 250 && d > 1500 && shoulder(V, T, peak, d - own, p[5]) || p[6] >= 10 && d > 300 && d <= HILL && shoulder(V, T, peak, d - own, p[5], Math.min(600, d * .35), 10))) tucked.push(Object.assign(peak, { angle: front, behind: true }));
   }
-  // A big mountain whose top is hidden only by its own slope is still named. If a lower top of the same name is in sight, that one stands for it.
+  // A big mountain or a hill nearby whose top is hidden only by its own slope is still named. If a lower top of the same name is in sight, that one stands for it.
   for (const p of tucked) {
     const q = out.find(q => (q.name.startsWith(p.name) || p.name.startsWith(q.name)) && toward(p.lat, p.lon, q.lat, q.lon).distance < 1500);
     if (!q) out.push(p); else { q.size = Math.max(q.size, p.size); if (p.height > q.height + 10) q.main = p; }
   }
   return out.sort((a, b) => b.size - a.size);
 }
-// True when what hides a top is a nearer slope of the same mountain: close to the top, nearly as high, no dip between.
-function shoulder(V, T, p, d, top) {
+// True when what hides a top is a nearer slope of the same mountain: within far of the top, nearly as high above the viewer, no dip between.
+function shoulder(V, T, p, d, top, far = Math.min(2000, p.distance * .2), dip = 60) {
   const r = Math.round(p.bearing / 360 * RAYS) % RAYS; let k = -1;
   for (let i = V.start[r]; i < V.start[r+1] && V.dist[i] < d; i++) k = i;
-  if (k < 0 || p.distance - V.dist[k] > Math.min(2000, p.distance * .2)) return false;
+  if (k < 0 || p.distance - V.dist[k] > far) return false;
   const h = m => T.at(...ahead(V.lat, V.lon, p.bearing * RAD, m), m < NEAR ? 0 : m < MID ? 1 : 2), at = h(V.dist[k]);
-  if (at < top * .7) return false;
-  for (let m = V.dist[k]; m < p.distance; m += 60) if (at - h(m) > 60) return false;
+  if (at < top * .7 || (dip < 60 && at - V.eye < (top - V.eye) * .7)) return false;
+  for (let m = V.dist[k]; m < p.distance; m += 60) if (at - h(m) > dip) return false;
   return true;
 }
-const api = { Terrain, trace, visible, cover, skyline, toward, ahead, decode, drop, RAYS, NORTH, WEST, EYE, RAD };
+const api = { Terrain, trace, visible, cover, skyline, toward, ahead, decode, drop, RAYS, NORTH, WEST, EYE, RAD, HILL };
 if (typeof module !== 'undefined') module.exports = api; else window.Engine = api;
 }

@@ -73,10 +73,10 @@ const short = n => { const s = n.split(/ - | \(/)[0]; return s.length > 26 ? s.s
 function labels(r, W, H, ppd, up, y0, C) {
   const gap = 27 * r, least = .5 * fov / 60, most = Math.max(8, Math.round(W / r / 62)), names = new Set();
   shown = [];
-  const pick = sel ? [sel, ...vis.filter(p => p !== sel)] : vis;      // vis is already in order of weight
-  for (const p of pick) {
-    if (shown.length >= most) break;
-    if (p !== sel && p.weight < least) break;
+  // vis is already in order of weight. Big tops first, then the hills nearby fill the room that is left.
+  const big = vis.filter(p => p !== sel && p.weight >= least), hills = vis.filter(p => p !== sel && p.weight < least && p.distance <= E.HILL), last = big.length + (sel ? 1 : 0);
+  for (const [i, p] of [...(sel ? [sel] : []), ...big, ...hills].entries()) {
+    if (shown.length >= (i < last ? most : most + 4)) { if (i < last) continue; break; }
     const x = at(p, W, ppd); if (x < 8 * r || x > W - 26 * r) continue;
     const n = short(p.name), y = y0 - p.angle * up; if (y > H - 64 * r) continue;      // below the picture or behind the buttons
     pc.font = `700 ${15 * r}px 'Monte Sans','Segoe UI',sans-serif`; if (p !== sel && x + (pc.measureText(n + ' 0000 m').width + 6 * r) * .53 > W) continue;
@@ -188,6 +188,7 @@ function card(p) {
   const say = x => { const e = make('span', text[x] || x); if (code !== 'it' && !text[x]) { e.lang = 'it'; e.append(make('small', L.only)); } return e; };
   if (p.behind) box.append(make('p', L.behind));
   if (p.main) box.append(make('p', fill(L.main, { h: height(p.main) })));
+  if (p.place) box.append(make('p', L.place));
   if (a.it) { const e = make('p'); e.append(say(a.it)); box.append(e); }
   if (a.article) { const e = make('p'); e.append(link(L.article, a.article)); box.append(e); }
   if (a.source) { const s = make('small', L.source); a.source.split(' ; ').forEach((u, i) => { if (i) s.append(', '); let n = u; try { n = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {} s.append(link(n, u)); }); box.append(s); }
@@ -261,7 +262,7 @@ function search() {
   else if (s.length > 1) {
     const rank = n => { const q = plain(n), i = q.indexOf(s); return i < 0 ? 9 : q === s ? 0 : i === 0 ? 1 : q[i - 1] === ' ' ? 2 : 5; }, all = [];
     towns.forEach((t, i) => { const k = rank(t[0]); if (k < 9) all.push([k + i / 9000, { name: t[0], lat: t[1], lon: t[2], note: L.town, town: true }]); });
-    peaks.forEach((p, i) => { const k = rank(p[0]); if (k > 5) return; const la = E.NORTH - p[1] / 3600, lo = E.WEST + p[2] / 3600; if (inPilot(la, lo)) all.push([k + (3000 - p[3]) / 30000, { name: p[0], lat: la, lon: lo, note: `${L.peak}, ${p[3]} m` }]); });
+    peaks.forEach((p, i) => { const k = rank(p[0]); if (k > 5 || p[9]) return; const la = E.NORTH - p[1] / 3600, lo = E.WEST + p[2] / 3600; if (inPilot(la, lo)) all.push([k + (3000 - p[3]) / 30000, { name: p[0], lat: la, lon: lo, note: `${L.peak}, ${p[3]} m` }]); });
     hits = all.sort((a, b) => a[0] - b[0]).slice(0, 12).map(a => a[1]);
     // Many peaks share a name, so say which one.
     for (const h of hits) if (!h.town && h.note !== L.coords) { let n = '', m = 1e9; for (const t of towns) { if (t[3] < 300) continue; const d = Math.hypot(t[1] - h.lat, (t[2] - h.lon) * KX); if (d < m) { m = d; n = t[0]; } } h.note += ', ' + n; }
