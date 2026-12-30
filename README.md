@@ -6,7 +6,7 @@ A web app that recognises mountains through a phone's camera and shows their nam
 | --- | --- |
 | `/` | The start page, then the camera view: names appear when the ridge is recognised. After 5 seconds without a match it asks the person to draw the ridge |
 | `/panorama` | Drawn panorama from any place, with a card for each peak |
-| `/foto` | Names the mountains in a photo already taken. The place comes from the photo, or is set by hand on a map |
+| `/foto` | Names the mountains in a photo already taken. The place comes from the photo, or is set by hand on a map with roads, paths and buildings |
 | `/photo` | Test page: recognition on a saved photo |
 | `/sensors` | Test page: accuracy of the phone's motion sensors |
 
@@ -22,7 +22,7 @@ Position and pictures are processed on the phone and are not sent. The host can 
 - After a change to the page wording in `tools/lang.py`, run `npm run build`. Never edit the built files in `site/`.
 - The skyline on the start page is the real one seen from Barrea. `node tools/start-picture.js` draws it again from the terrain.
 - `data/build/` holds the scripts that made the terrain and peak files from open sources. They are kept for reference: they need large downloads and local paths, and do not run from a fresh copy.
-- Terrain and font files are cached for a week. If a terrain file changes, give it a new name.
+- Terrain, map and font files are cached for a week. `site/w/` holds the map of the photo page, made by `data/build/ways.py` from Overture Maps. If a terrain or map file changes, give it a new name.
 
 ## Content: who decides what is shown
 

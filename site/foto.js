@@ -91,7 +91,7 @@ $('file').onchange = async e => {
 /* ---------- where it was taken ---------- */
 async function ask(reason) {
   why = reason || ''; $('q').value = ''; $('hits').hidden = true; set('place'); scrollTo({ top: 0 });
-  try { if (!map) { const [i, p, t] = await Promise.all(['index.json', 'peaks.json', 'towns.json'].map(load)); map = map || new PlaceMap($('map'), bytes, i, p, t); } if (photo && photo.lat != null) map.go(photo.lat, photo.lon, 9000); else map.draw(); await map.ready; }
+  try { if (!map) { const [i, p, t] = await Promise.all(['index.json', 'peaks.json', 'towns.json'].map(load)); map = map || new PlaceMap($('map'), bytes, i, p, t); } if (photo && photo.lat != null) map.go(photo.lat, photo.lon, 50000); else map.draw(); await map.ready; }
   catch (e) { map = null; why = 'fail'; tell(); }
 }
 function put(lat, lon, how, near) { if (!inside({ lat, lon })) { why = 'outside'; return tell(); } Object.assign(photo, { lat, lon, how, near }); why = ''; start(); }

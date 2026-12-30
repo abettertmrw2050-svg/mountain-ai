@@ -30,8 +30,8 @@ h1{margin:0 0 10px;font-size:32px;line-height:1.1;color:var(--green)}p{margin:0 
 #from{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:10px 20px 0}
 #place{padding:14px 20px 0}#find{position:relative;margin:0 0 12px}#q{width:100%;height:48px;padding:0 12px;border:1px solid var(--moss);background:#fff}#q::placeholder{color:var(--soft);opacity:1}
 #hits{position:absolute;z-index:3;left:0;right:0;top:48px;max-height:290px;overflow:auto;background:#fff;border:1px solid var(--moss)}#hits button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--sand);background:none;text-align:left}#hits span{color:var(--soft)}#hits p{margin:0;padding:12px}
-#mapbox{position:relative;height:min(46vh,420px);min-height:260px;margin:0 0 12px;overflow:hidden;background:#c9dde4}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#mapbox svg{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none}#zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}#zoom button{width:46px;min-height:46px;border:0;background:#fff;color:var(--green);font-weight:700;font-size:20px}
+#mapbox{position:relative;height:min(60vh,560px);min-height:260px;margin:0 0 12px;overflow:hidden;background:#c9dde4}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#mapbox svg{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none}#zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}#zoom button{width:46px;min-height:46px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:20px}
 #where{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}#where .main{flex:1 1 240px}#where .next{flex:1 1 240px;max-width:480px}
 #pickbox{padding:12px 20px 0}#data{margin:14px 20px 0;border:0;background:none;color:var(--green);text-decoration:underline;padding:0}
 footer{max-width:1100px;margin:0 auto;padding:16px 20px calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
@@ -63,7 +63,7 @@ textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px
   <div id="pickbox"><input type="file" id="file"><label for="file" id="pick" class="main"></label><p class="s" id="android" style="margin-top:12px" data-t="android" hidden></p><p class="s" style="margin-top:12px" data-t="stays"></p></div>
   <button id="data" data-t="data" hidden></button>
 </main>
-<footer>Peaks, towns, trails: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>. Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</footer>
+<footer>Peaks, towns, roads, buildings, trails: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, Microsoft, TomTom, Esri Community Maps contributors. Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</footer>
 <section id="peak" class="sheet" role="dialog" aria-labelledby="pName" tabindex="-1" hidden><div><h2 id="pName"></h2><p id="pFacts"></p></div><button class="shut" data-a="close">×</button><article id="card"></article></section>
 <section id="test" class="sheet" role="dialog" aria-labelledby="tName" tabindex="-1" hidden><div><h2 id="tName" data-t="data"></h2></div><button class="shut" data-a="close">×</button><article><p data-t="dataNote"></p><textarea id="log" readonly aria-labelledby="tName"></textarea><button id="copy" class="main" data-t="copy"></button></article></section>
 <script src="engine.js"></script>
@@ -72,6 +72,7 @@ textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px
 <script src="words.js"></script>
 <script src="foto-words.js"></script>
 <script src="card.js"></script>
+<script src="ways.js"></script>
 <script src="foto-place.js"></script>
 <script src="foto.js"></script>
 </body>

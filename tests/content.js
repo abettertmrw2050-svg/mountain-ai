@@ -28,6 +28,7 @@ rule('no page has code inside the HTML, which the security policy would block', 
 const files = fs.readdirSync(S, { recursive: true }).map(f => path.join(S, f)).filter(f => fs.statSync(f).isFile());
 rule('files stay within the free limits (20,000 files, 25 MiB each)', files.length > 20000 ? [files.length + ' files'] : files.filter(f => fs.statSync(f).size > 25 * 1024 * 1024));
 const index = json('site/index.json'); rule('every terrain tile in the index exists', [...index.near.map(k => 'n' + k), ...index.mid.map(k => 'm' + k), 'far'].filter(k => !fs.existsSync(path.join(S, 't', k + '.png'))));
+rule('every map tile in the index exists', index.ways.length ? index.ways.filter(k => !fs.existsSync(path.join(S, 'w', k + '.bin'))) : ['none']);
 // The font licence must keep its copyright line, which has the author's public address.
 rule('no email address or key in the repository', execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: R, encoding: 'utf8' }).trim().split('\n').filter(f => /\.(js|py|json|jsonc|md|html|txt|csv|yml)$/.test(f) && f !== 'package-lock.json' && f !== 'site/f/OFL.txt' && fs.existsSync(path.join(R, f))).filter(f => /[\w.+-]+@(?!users\.noreply|example\.org|\d)[\w-]+\.(com|it|org|net)\b|-{5}BEGIN|gh[pousr]_\w{20}/.test(fs.readFileSync(path.join(R, f), 'utf8'))));
 const today = new Date().toISOString().slice(0, 10), texts = items.filter(i => i.body.text), single = of('text').filter(i => i.sources.length < 2).length;

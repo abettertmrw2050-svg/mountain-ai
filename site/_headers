@@ -7,6 +7,9 @@
 /f/*
   ! Cache-Control
   Cache-Control: public, max-age=604800
+/w/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
 /t/*
   ! Cache-Control
   Cache-Control: public, max-age=604800
