@@ -4,7 +4,7 @@ A web app that recognises mountains through a phone's camera and shows their nam
 
 | Page | What it does |
 | --- | --- |
-| `/` | Camera view: names appear when the ridge is recognised. After 5 seconds without a match it asks the person to draw the ridge |
+| `/` | The start page, then the camera view: names appear when the ridge is recognised. After 5 seconds without a match it asks the person to draw the ridge |
 | `/panorama` | Drawn panorama from any place, with a card for each peak |
 | `/foto` | Names the mountains in a photo already taken. The place comes from the photo, or is set by hand on a map |
 | `/photo` | Test page: recognition on a saved photo |
@@ -20,6 +20,7 @@ Position and pictures are processed on the phone and are not sent. The host can 
 - `data/content.json` and `data/backup.json` come from the database. Texts, trails, access limits and their sources are changed in the editor, not in these files.
 - `editor/` is the editor, a separate Cloudflare Worker with a D1 database. The rules for publishing are in `editor/migrations/`.
 - After a change to the page wording in `tools/lang.py`, run `npm run build`. Never edit the built files in `site/`.
+- The skyline on the start page is the real one seen from Barrea. `node tools/start-picture.js` draws it again from the terrain.
 - `data/build/` holds the scripts that made the terrain and peak files from open sources. They are kept for reference: they need large downloads and local paths, and do not run from a fresh copy.
 - Terrain and font files are cached for a week. If a terrain file changes, give it a new name.
 

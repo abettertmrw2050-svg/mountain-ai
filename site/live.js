@@ -27,11 +27,12 @@ const track = new K.Tracker(), log = [];
 const note = (what, more = '') => { log.push(((performance.now() - began) / 1000).toFixed(1) + ' s  ' + what + (more ? '  ' + more : '')); if (log.length > 160) log.splice(20, 1); };
 
 /* ---------- words ---------- */
-async function speak(to) {
-  const d = await load('lang/' + to + '.json'); code = to; W = window.Words[to]; L = d.ui; text = d.text;
-  document.documentElement.lang = to; document.title = W.title; $('lang').value = to;
+// The page's own words are in words.js, so they show at once, before the longer texts have loaded.
+function label(to) {
+  W = window.Words[to]; document.documentElement.lang = to; document.title = W.title; $('lang').value = to;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = W[e.dataset.t]; }); document.querySelectorAll('[data-a]').forEach(e => { e.setAttribute('aria-label', W[e.dataset.a]); });
 }
+async function speak(to) { const d = await load('lang/' + to + '.json'); code = to; L = d.ui; text = d.text; label(to); }
 for (const [k, n] of Object.entries(LANGS)) { const o = new Option(n, k); o.lang = k; $('lang').append(o); }
 $('lang').onchange = async () => { const to = $('lang').value; try { await speak(to); store.set(to); } catch (e) { $('lang').value = code; } };
 const facing = a => L.points[Math.round(((a % 360) + 360) % 360 / 45) % 8];
@@ -380,8 +381,8 @@ document.addEventListener('visibilitychange', () => {
   if (!stream || stream.getTracks().some(t => t.readyState === 'ended')) camera().catch(() => { problem = 'noCamera'; }); else v.play().catch(() => {});
 });
 (async () => {
-  const kept = store.get(); $('go').disabled = true;
-  try { await speak('it'); if (kept && kept !== 'it' && LANGS[kept]) await speak(kept).catch(() => {}); $('go').disabled = false; } catch (e) { $('msg').textContent = 'La pagina non si è caricata. Ricaricala.'; return; }
+  const kept = store.get(); $('go').disabled = true; label(LANGS[kept] ? kept : 'it');
+  try { if (!LANGS[kept] || kept === 'it' || !await speak(kept).then(() => true, () => false)) await speak('it'); $('go').disabled = false; } catch (e) { $('msg').textContent = 'La pagina non si è caricata. Ricaricala.'; return; }
   [about, trails] = await Promise.all(['descriptions.json', 'trails.json'].map(n => load(n).catch(() => ({}))));
 })();
 }
