@@ -10,7 +10,7 @@ const fill = (s, o) => s.replace(/\{(\w)\}/g, (m, k) => o[k]), bytes = async n =
 const inside = p => p.lat > 41.2 && p.lat < 44.5 && p.lon > 9.6 && p.lon < 14.9;
 
 let code = 'it', W = {}, L = null, text = {}, about = {}, trails = {};
-/* mode: empty, read (opening the file), place (asks where), work, found, unsure, draw, fit, noFit, fail */
+/* mode: empty, read (opening the file), place (asks where), way (asks which way the photo looks), work, found, unsure, draw, fit, noFit, fail */
 // The drawing: finished strokes, the line they make, the stroke under the finger, and the line the app read when it did not match.
 function fresh() { return { strokes: [], stroke: [], now: null, read: null }; }
 let mode = 'empty', photo = null, job = 0, part = 0, ground = null, out = null, line = fresh(), why = '', log = [], map = null;
@@ -29,24 +29,26 @@ $('lang').onchange = async () => { const to = $('lang').value; try { await speak
 const facing = a => L.points[Math.round(((a % 360) + 360) % 360 / 45) % 8];
 
 /* ---------- what is on the page ---------- */
+const blind = () => !!photo && !photo.sensor;            // no direction, neither from the file nor from the person
 function set(m) { mode = m; tell(); size(); }
 function tell() {
-  const lost = !photo || photo.lat == null, say = { read: [W.reading], place: [W.noPlace, why && W[why]], work: [ground ? W.matching : W.terrain], unsure: [W.unsure, photo && photo.how === 'from' ? W.unsureOwn : W.unsureSet], draw: [W.drawing, line.strokes.length ? W.goOn : W.drawingMore], fit: [W.fitting], noFit: [W.noFit, W.fix + (photo && photo.how !== 'from' ? ' ' + W.orPlace : '')], fail: [W[why] || W.fail] }[mode] || [];
+  const lost = !photo || photo.lat == null, say = { read: [W.reading], place: [W.noPlace, why && W[why]], way: [W.wayAsk, W[why] || W.wayHow], work: [ground ? W.matching : W.terrain], unsure: [W.unsure, blind() ? W.unsureWay : photo && photo.how === 'from' ? W.unsureOwn : W.unsureSet], draw: [W.drawing, line.strokes.length ? W.goOn : W.drawingMore], fit: [W.fitting], noFit: [W.noFit, W.fix + (photo && photo.how !== 'from' ? ' ' + W.orPlace : '')], fail: [W[why] || W.fail] }[mode] || [];
   if (mode === 'found') { const n = out.count == null ? out.shown.length : out.count; say.push(W.found, (n ? fill(n === 1 ? W.one : W.many, { n, p: facing(out.pose.yaw) }) + '. ' + W.tap : W.zero)); }
   $('state').hidden = !say[0]; $('say').textContent = say[0] || ''; $('more').textContent = say[1] || '';
   $('work').hidden = !['work', 'read', 'fit'].includes(mode); $('work').firstChild.style.width = (mode === 'work' && !ground ? part * 85 : 90) + '%';
   $('hello').hidden = mode !== 'empty'; $('stage').hidden = !photo; $('stage').className = mode === 'draw' || mode === 'noFit' ? 'draw' : '';
-  $('place').hidden = mode !== 'place'; $('still').hidden = !('geolocation' in navigator);
-  const begun = mode === 'draw' && line.strokes.length > 0; $('draw').hidden = !['unsure', 'noFit'].includes(mode) && !begun; $('draw').textContent = mode === 'noFit' || begun ? W.wipe : W.draw; $('move').hidden = !['unsure', 'noFit'].includes(mode) && !(mode === 'fail' && !lost); $('cancel').hidden = mode !== 'draw' && !(mode === 'place' && !lost);
+  const way = mode === 'way'; $('place').hidden = mode !== 'place' && !way; $('still').hidden = way || !('geolocation' in navigator); $('paste').hidden = way; $('aim').hidden = way; $('here').textContent = way ? W.wayOk : W.here;
+  $('way').hidden = !['unsure', 'noFit'].includes(mode); const lead = blind() && mode === 'unsure'; $('way').className = lead ? 'main' : 'main next'; $('draw').className = lead ? 'main next' : 'main';
+  const begun = mode === 'draw' && line.strokes.length > 0; $('draw').hidden = !['unsure', 'noFit'].includes(mode) && !begun; $('draw').textContent = mode === 'noFit' || begun ? W.wipe : W.draw; $('move').hidden = !['unsure', 'noFit'].includes(mode) && !(mode === 'fail' && !lost); $('cancel').hidden = mode !== 'draw' && !way && !(mode === 'place' && !lost);
   $('from').hidden = lost || !['work', 'found'].includes(mode); if (!lost) $('source').textContent = fill(W[photo.how], { n: photo.near }); $('change').hidden = mode !== 'found';
-  $('pickbox').hidden = ['work', 'read', 'fit', 'draw', 'place'].includes(mode) && !(mode === 'place' && lost); $('pick').textContent = photo ? W.another : W.pick; $('pick').className = photo ? 'main next' : 'main'; $('android').hidden = !ANDROID;
+  $('pickbox').hidden = ['work', 'read', 'fit', 'draw', 'place', 'way'].includes(mode) && !(mode === 'place' && lost); $('pick').textContent = ANDROID ? W.files : photo ? W.another : W.pick; $('pick').className = photo || ANDROID ? 'main next' : 'main'; $('gallery').className = photo ? 'main next' : 'main'; $('gallery').hidden = $('album').hidden = $('android').hidden = !ANDROID;
   $('data').hidden = !log.length || !['found', 'unsure', 'noFit', 'fail'].includes(mode);
 }
 
 /* ---------- the picture ---------- */
 let k = 1;                       // screen px per px of the matcher's picture
 function size() {
-  if (!photo) return; const box = document.querySelector('main').clientWidth, high = innerHeight * (mode === 'place' ? .26 : .66), s = Math.min(box / photo.w, high / photo.h), w = Math.round(photo.w * s), h = Math.round(photo.h * s), r = Math.min(2, devicePixelRatio || 1), c = $('pic');
+  if (!photo) return; const box = document.querySelector('main').clientWidth, high = innerHeight * (mode === 'place' || mode === 'way' ? .26 : .66), s = Math.min(box / photo.w, high / photo.h), w = Math.round(photo.w * s), h = Math.round(photo.h * s), r = Math.min(2, devicePixelRatio || 1), c = $('pic');
   if (k !== s) { const z = p => p && p.map(q => [q[0] * s / k, q[1] * s / k]); line = { strokes: line.strokes.map(z), stroke: z(line.stroke), now: z(line.now), read: z(line.read) }; }
   k = s; $('stage').style.width = w + 'px'; $('stage').style.height = h + 'px'; if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } paint(); names();
 }
@@ -73,9 +75,9 @@ function names() {
 }
 
 /* ---------- choosing a photo ---------- */
-// Android's gallery picker hands over photos without their position. Asking for any kind of file opens the phone's files instead, where it may still be there.
+// Android has two ways in. The gallery hands over photos without their position. Asking for any kind of file opens the phone's files, where it may still be there.
 $('file').accept = 'image/jpeg,image/png' + (ANDROID ? ',image/webp,application/octet-stream' : '');
-$('file').onchange = async e => {
+$('file').onchange = $('album').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; e.target.value = ''; const me = ++job; shut(); photo = null; out = null; line = fresh(); log = []; why = ''; set('read');
   try {
     const x = exif(await f.slice(0, 1 << 19).arrayBuffer()), url = URL.createObjectURL(f), pic = new Image(); pic.src = url; await pic.decode(); if (me !== job) return;
@@ -89,13 +91,13 @@ $('file').onchange = async e => {
 };
 
 /* ---------- where it was taken ---------- */
-async function ask(reason) {
-  why = reason || ''; $('q').value = ''; $('hits').hidden = true; set('place'); scrollTo({ top: 0 });
-  try { if (!map) { const [i, p, t] = await Promise.all(['index.json', 'peaks.json', 'towns.json'].map(load)); map = map || new PlaceMap($('map'), bytes, i, p, t); } if (photo && photo.lat != null) map.go(photo.lat, photo.lon, 50000); else map.draw(); await map.ready; }
+async function ask(reason, m = 'place') {
+  why = reason || ''; $('q').value = ''; $('hits').hidden = true; set(m); scrollTo({ top: 0 });
+  try { if (!map) { const [i, p, t] = await Promise.all(['index.json', 'peaks.json', 'towns.json'].map(load)); map = map || new PlaceMap($('map'), bytes, i, p, t); } map.from = m === 'way' ? { lat: photo.lat, lon: photo.lon } : null; if (m === 'way') { const t = photo.goal || photo; map.go(t.lat, t.lon, 3000); } else if (photo && photo.lat != null) map.go(photo.lat, photo.lon, 50000); else map.draw(); await map.ready; }
   catch (e) { map = null; why = 'fail'; tell(); }
 }
 function put(lat, lon, how, near) { if (!inside({ lat, lon })) { why = 'outside'; return tell(); } Object.assign(photo, { lat, lon, how, near }); why = ''; start(); }
-$('here').onclick = () => { if (map) put(map.at.lat, map.at.lon, 'set'); };
+$('here').onclick = () => { if (map && mode === 'way') looks(map.at.lat, map.at.lon); else if (map) put(map.at.lat, map.at.lon, 'set'); };
 $('bigger').onclick = () => map && map.zoom(1.8); $('smaller').onclick = () => map && map.zoom(1 / 1.8);
 $('change').onclick = $('move').onclick = () => ask();
 $('still').onclick = () => { const me = job, b = $('still'); b.disabled = true; b.textContent = W.where; const end = () => { b.disabled = false; b.textContent = W.still; };
@@ -104,11 +106,17 @@ $('q').oninput = () => {
   if (!map) return; const list = map.search($('q').value), box = $('hits'); box.replaceChildren(...list.map(p => { const b = document.createElement('button'), s = document.createElement('span'); s.textContent = p.note; b.append(p.name, s); b.onclick = () => take(p); return b; }));
   if (!list.length && $('q').value.trim().length > 1) { const p = document.createElement('p'); p.textContent = W.none; box.append(p); } box.hidden = !box.childNodes.length; $('q').setAttribute('aria-expanded', !box.hidden);
 };
-function take(p) { $('hits').hidden = true; $('q').setAttribute('aria-expanded', false); $('q').blur(); if (!inside(p)) { why = 'outside'; return tell(); } $('q').value = p.name; why = ''; tell(); map.go(p.lat, p.lon, p.z); }
+function take(p) { $('hits').hidden = true; $('q').setAttribute('aria-expanded', false); $('q').blur(); if (!inside(p)) { why = 'outside'; return tell(); } if (mode === 'way') p = { ...p, z: map.at.z }; $('q').value = p.name; why = ''; tell(); map.go(p.lat, p.lon, p.z); }
 $('q').onkeydown = e => { if (e.key === 'Escape') $('hits').hidden = true; if (e.key === 'Enter' && map) { const p = map.search($('q').value)[0]; if (p) take(p); } };
 
+/* ---------- which way it looks ---------- */
+// A rough direction leaves fewer ridges to confuse. The limits stay those of a photo with a compass direction.
+$('way').onclick = () => ask('', 'way');
+function aimed() { const t = window.Engine.toward(photo.lat, photo.lon, photo.goal.lat, photo.goal.lon); if (t.distance < 300) return false; photo.sensor = { yaw: t.bearing }; note('direction', t.bearing.toFixed(0) + ' shown by hand'); return true; }
+function looks(lat, lon) { const old = photo.goal; photo.goal = { lat, lon }; if (!aimed()) { photo.goal = old; why = 'wayNear'; return tell(); } why = ''; line = fresh(); set('work'); scrollTo({ top: 0 }); compare(); }
+
 /* ---------- recognising ---------- */
-function start() { out = null; line = fresh(); ground = null; part = 0; note('place', `${photo.lat.toFixed(4)}, ${photo.lon.toFixed(4)} ${{ from: 'from the photo', set: 'set by hand', phone: `from the phone, within ${photo.near} m` }[photo.how]}`); worker.postMessage({ type: 'place', id: ++job, lat: photo.lat, lon: photo.lon }); set('work'); scrollTo({ top: 0 }); }
+function start() { if (photo.goal && !aimed()) photo.goal = photo.sensor = null; out = null; line = fresh(); ground = null; part = 0; note('place', `${photo.lat.toFixed(4)}, ${photo.lon.toFixed(4)} ${{ from: 'from the photo', set: 'set by hand', phone: `from the phone, within ${photo.near} m` }[photo.how]}`); worker.postMessage({ type: 'place', id: ++job, lat: photo.lat, lon: photo.lon }); set('work'); scrollTo({ top: 0 }); }
 function compare(points) {
   const s = Math.min(1, SIZE / Math.max(photo.w, photo.h)), c = document.createElement('canvas'), w = c.width = Math.round(photo.w * s), h = c.height = Math.round(photo.h * s), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(photo.pic, 0, 0, w, h); const px = g.getImageData(0, 0, w, h).data.buffer, z = Math.max(1, Math.max(w, h) / M.WIDTH);
   photo.W = Math.round(w / z); photo.H = Math.round(h / z);

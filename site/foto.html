@@ -13,12 +13,12 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Monte Sans','Segoe UI',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit;border-radius:0}button{min-height:48px;cursor:pointer;touch-action:manipulation}a{color:var(--green)}
-:focus-visible,#file:focus-visible+label{outline:3px solid var(--petrol);outline-offset:2px}
+:focus-visible,#pickbox input:focus-visible+label{outline:3px solid var(--petrol);outline-offset:2px}
 header{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top)) max(16px,2vw) 6px;border-top:5px solid var(--petrol);background:var(--stone)}header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 select{height:44px;padding:0 10px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:600}
 main{max-width:1100px;margin:0 auto}.text{padding:18px 20px 4px}
 h1{margin:0 0 10px;font-size:32px;line-height:1.1;color:var(--green)}p{margin:0 0 14px;max-width:62ch}.s{font-size:15px;color:var(--soft)}
-#file{position:absolute;opacity:0;width:1px;height:1px}
+#pickbox input{position:absolute;opacity:0;width:1px;height:1px}#gallery:not([hidden])~#pick{margin-top:10px}
 .main{display:flex;align-items:center;justify-content:center;width:100%;max-width:480px;min-height:54px;padding:8px 16px;border:0;background:var(--green);color:#fff;font-weight:700;font-size:19px;text-align:center;cursor:pointer}
 .next{border:1px solid var(--green);background:none;color:var(--green);font-weight:600;padding:4px 14px}
 #stage{position:relative;margin:0 auto;background:#0B1712;overflow:hidden}#pic{display:block;width:100%;height:100%}#stage.draw #pic{touch-action:none;cursor:crosshair}
@@ -51,16 +51,16 @@ textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px
   <div class="text" id="hello"><h1 data-t="title"></h1><p data-t="intro"></p></div>
   <div id="stage" hidden><canvas id="pic"></canvas><div id="names"></div></div>
   <div id="state" role="status" hidden><div id="work"><i></i></div><b id="say"></b><span id="more"></span>
-    <div id="acts"><button class="main" id="draw" data-t="draw"></button><button class="next" id="move" data-t="move"></button><button class="next" id="cancel" data-t="cancel"></button></div></div>
+    <div id="acts"><button class="main" id="way" data-t="way"></button><button class="main" id="draw" data-t="draw"></button><button class="next" id="move" data-t="move"></button><button class="next" id="cancel" data-t="cancel"></button></div></div>
   <section id="place" hidden>
     <div id="find"><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" data-a="find"><div id="hits" hidden></div></div>
-    <p data-t="aim"></p>
+    <p id="aim" data-t="aim"></p>
     <div id="mapbox"><canvas id="map" tabindex="0" role="img" data-a="aMap"></canvas><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4V19M24 29V44M4 24H19M29 24H44" stroke="#fff" stroke-width="6"/><path d="M24 4V19M24 29V44M4 24H19M29 24H44" stroke="#C8102E" stroke-width="2.5"/><circle cx="24" cy="24" r="2" fill="#C8102E"/></svg><div id="zoom"><button id="bigger" data-a="bigger">+</button><button id="smaller" data-a="smaller">−</button></div></div>
-    <div id="where"><button class="main" id="here" data-t="here"></button><button class="next" id="still" data-t="still"></button></div>
-    <p class="s" data-t="paste"></p>
+    <div id="where"><button class="main" id="here"></button><button class="next" id="still" data-t="still"></button></div>
+    <p class="s" id="paste" data-t="paste"></p>
   </section>
   <div id="from" hidden><span id="source"></span><button class="next" id="change" data-t="move"></button></div>
-  <div id="pickbox"><input type="file" id="file"><label for="file" id="pick" class="main"></label><p class="s" id="android" style="margin-top:12px" data-t="android" hidden></p><p class="s" style="margin-top:12px" data-t="stays"></p></div>
+  <div id="pickbox"><input type="file" id="album" accept="image/jpeg,image/png,image/webp"><label for="album" id="gallery" class="main" data-t="gallery" hidden></label><input type="file" id="file"><label for="file" id="pick" class="main"></label><p class="s" id="android" style="margin-top:12px" data-t="android" hidden></p><p class="s" style="margin-top:12px" data-t="stays"></p></div>
   <button id="data" data-t="data" hidden></button>
 </main>
 <footer>Peaks, towns, roads, buildings, trails: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, Microsoft, TomTom, Esri Community Maps contributors. Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</footer>
