@@ -22,19 +22,61 @@ const rich = p => !!(about[p.id] || trails[p.id]);
 const dark = () => getComputedStyle(document.body).colorScheme === 'dark' || document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 const load = async n => { const r = await fetch(n); if (!r.ok) throw new Error(n + ' ' + r.status); return r.arrayBuffer(); };
 
-function size(c) {
-  const r = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r);
+function size(c, most = 2) {
+  const r = Math.min(most, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r);
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   return r;
 }
 
 /* ---------- panorama ---------- */
-const DAY = { sky: ['#8fbfd6', '#e3eff2'], near: [58, 88, 46], mid: [118, 142, 118], far: [184, 204, 208], foot: '#2F4F26', ink: '#1E3A1C' };
-const NIGHT = { sky: ['#07130f', '#24463c'], near: [14, 27, 21], mid: [32, 56, 48], far: [62, 94, 86], foot: '#08110d', ink: '#EEF3EE' };
+const DAY = { sky: ['#8fbfd6', '#e3eff2'], near: [58, 88, 46], mid: [118, 142, 118], far: [184, 204, 208], foot: '#2F4F26', ink: '#1E3A1C', line: [[24, 40, 18], [92, 118, 122]] };
+const NIGHT = { sky: ['#07130f', '#24463c'], near: [14, 27, 21], mid: [32, 56, 48], far: [62, 94, 86], foot: '#08110d', ink: '#EEF3EE', line: [[176, 206, 186], [118, 150, 142]] };
 const GREEN = '#225023', YELLOW = '#F5E85A', BLACK = '#1D1D1B';     // name plates: black on yellow
-let horizon = 0;
+let horizon = 0, rough = false;                         // rough: fewer pixels while a finger turns the view
+/* Outlines. Where the next thing seen above is much farther, or is the sky, a ridge ends. These points are joined from
+   one direction to the next into lines, once for each viewpoint, so the picture can be turned without the lines changing.
+   A line starts where the step in distance is clear and goes on while a small one is left. */
+const STEP = 360 / E.RAYS;
+function outlines(V) {
+  const done = [], sky = []; let open = [];
+  for (let k = 0; k <= E.RAYS; k++) {
+    const r = k % E.RAYS, e = V.start[r + 1], next = [];
+    for (let i = V.start[r]; i < e; i++) {
+      const d = V.dist[i], far = i + 1 === e, step = far ? Infinity : V.dist[i + 1] - d; if (step <= d * .025 + 60) continue;
+      const a = V.angle[i], depth = far ? 9 : Math.log(V.dist[i + 1] / d);
+      if (far) sky.push(a);
+      let best = null, m = .05 + 60 / d;
+      for (const c of open) { const q = Math.abs(Math.log(d / c.last)); if (!c.used && q < m && Math.abs(a - c.angle[c.angle.length - 1]) < .35) { m = q; best = c; } }
+      if (!best && step <= d * .07 + 120) continue;
+      if (!best) { best = { from: k, angle: [], dist: 0, depth: 0 }; done.push(best); }
+      best.used = true; best.last = d; best.angle.push(a); best.dist += d; best.depth += Math.min(depth, 1.2); next.push(best);
+    }
+    for (const c of next) c.used = false;
+    open = next;
+  }
+  const soft = a => a.map((v, i) => i && i < a.length - 1 ? (a[i - 1] + 2 * v + a[i + 1]) / 4 : v);
+  // Short pieces are roughness of the terrain, not ridges.
+  return { sky, lines: done.filter(c => c.angle.length * STEP > .5).map(c => ({ from: c.from, angle: soft(c.angle), dist: c.dist / c.angle.length, depth: c.depth / c.angle.length })) };
+}
+function strokes(r, W, ppd, up, y0, C) {
+  const left = face - fov / 2, tint = d => { const f = Math.min(1, Math.log1p(d / 6000) / Math.log1p(18)); return C.line[0].map((v, i) => Math.round(v + (C.line[1][i] - v) * f)); };
+  const run = (from, angle) => {
+    for (const turn of [-360, 0, 360]) {
+      const x = k => ((from + k) * STEP + turn - left) * ppd, a = Math.max(0, Math.floor((left - turn) / STEP - from) - 1), b = Math.min(angle.length - 1, Math.ceil((left + fov - turn) / STEP - from) + 1);
+      if (b <= a) continue;
+      pc.moveTo(x(a), y0 - angle[a] * up); for (let k = a + 1; k <= b; k++) pc.lineTo(x(k), y0 - angle[k] * up);
+    }
+  };
+  pc.lineJoin = pc.lineCap = 'round';
+  // Far lines first and finer. A line is stronger the more depth lies behind the ridge.
+  for (const l of [...V.lines.lines].sort((a, b) => b.dist - a.dist)) {
+    const k = Math.min(1, l.depth / 1.2); pc.strokeStyle = `rgba(${tint(l.dist)},${.45 + .5 * k})`; pc.lineWidth = (.9 + .9 * k) * r;
+    pc.beginPath(); run(l.from, l.angle); pc.stroke();
+  }
+  pc.strokeStyle = `rgba(${C.line[0]},.92)`; pc.lineWidth = 2 * r; pc.beginPath(); run(0, V.lines.sky); pc.stroke();
+}
 function draw() {
-  const r = size(pano), W = pano.width, H = pano.height, C = dark() ? NIGHT : DAY, ppd = W / fov, up = ppd * stretch;
+  const r = size(pano, rough ? 2 : 3), W = pano.width, H = pano.height, C = dark() ? NIGHT : DAY, ppd = W / fov, up = ppd * stretch;
   const sky = pc.createLinearGradient(0, 0, 0, H * .8); sky.addColorStop(0, C.sky[0]); sky.addColorStop(1, C.sky[1]);
   pc.fillStyle = sky; pc.fillRect(0, 0, W, H);
   if (!V) return;
@@ -45,7 +87,6 @@ function draw() {
   horizon = Math.max(room + top * up, H * .66 + (top + low) / 2 * up);
   const y0 = horizon, img = pc.getImageData(0, 0, W, H), px = img.data;
   const foot = [1, 3, 5].map(i => parseInt(C.foot.slice(i, i + 2), 16));
-  const line = Math.max(1, Math.round(r));
   for (let x = 0; x < W; x++) {
     const b = ((face + (x + .5 - W / 2) / ppd) % 360 + 360) % 360, k = Math.floor(b / 360 * E.RAYS + .5) % E.RAYS;
     let y = H;
@@ -55,16 +96,12 @@ function draw() {
       const A = h < .5 ? C.near : C.mid, B = h < .5 ? C.mid : C.far, f = h < .5 ? h * 2 : h * 2 - 1, s = 1 + (V.light[i] / 255 - .62) * .75 * (1 - h * .55);
       let R = (A[0] + (B[0] - A[0]) * f) * s, G = (A[1] + (B[1] - A[1]) * f) * s, L = (A[2] + (B[2] - A[2]) * f) * s;
       if (first) { R = foot[0]; G = foot[1]; L = foot[2]; }
-      // A ridge: the next thing seen above is much farther, or it is the sky.
-      const crest = i + 1 === e || V.dist[i + 1] > d * 1.12 + 150;
-      for (let q = y - 1; q >= t; q--) {
-        const o = (q * W + x) * 4, m = crest && q < t + line ? .62 : 1;
-        px[o] = R * m; px[o + 1] = G * m; px[o + 2] = L * m;
-      }
+      for (let q = y - 1; q >= t; q--) { const o = (q * W + x) * 4; px[o] = R; px[o + 1] = G; px[o + 2] = L; }
       y = t; if (!y) break;
     }
   }
   pc.putImageData(img, 0, 0);
+  strokes(r, W, ppd, up, y0, C);
   labels(r, W, H, ppd, up, y0, C); compass(r, W, H, ppd, C);
 }
 const at = (p, W, ppd) => W / 2 + wrap(p.bearing - face) * ppd;
@@ -220,7 +257,7 @@ async function go(to) {
   try {
     await T.around(to.lat, to.lon, (a, b) => wait(fill(L.part, { a, b }), a / b * .6)); if (me !== job) return;
     const v = await E.trace(T, to.lat, to.lon, f => { if (me !== job) throw new Error('replaced'); wait(L.ridges, .6 + f * .4); }); if (me !== job) return;
-    V = v; vis = E.visible(V, peaks, T);
+    V = v; V.lines = outlines(V); vis = E.visible(V, peaks, T);
     // Peaks with something to read are named first and from farther away.
     for (const p of vis) p.weight = p.size * (rich(p) ? 2 : 1);
     vis.sort((a, b) => b.weight - a.weight);
@@ -287,7 +324,7 @@ function hands(c, move, tap, zoom) {
 }
 const zoomPano = k => { fov = clamp(fov / k, 20, 120); refresh(); }, zoomMap = k => { mapView.z = clamp(mapView.z * k, 60, 3000); refresh(); };
 const turn = d => { face = ((face + d) % 360 + 360) % 360; refresh(); };
-hands(pano, dx => turn(-dx * fov / pano.clientWidth), (x, y) => {
+hands(pano, dx => { rough = true; turn(-dx * fov / pano.clientWidth); }, (x, y) => {
   const r = pano.width / pano.clientWidth; let b = null, m = 26 * r; x *= r; y *= r;
   for (const s of shown) { const lx = y < s.base ? s.x + (s.base - y) / Math.tan(58 * E.RAD) : s.x, d = Math.abs(lx - x); if (d < m) { m = d; b = s.p; } }
   if (!b) for (const p of vis) { const q = Math.hypot(at(p, pano.width, pano.width / fov) - x, horizon - p.angle * pano.width / fov * stretch - y); if (q < m) { m = q; b = p; } }
@@ -298,6 +335,7 @@ hands(map, (dx, dy) => { mapView.lon = clamp(mapView.lon - dx / mapView.z / KX, 
   if (!T || !index) return;
   go(spotAt(la, lo));
 }, zoomMap);
+for (const n of ['pointerup', 'pointercancel']) pano.addEventListener(n, () => { if (rough) { rough = false; refresh(); } });
 pano.addEventListener('keydown', e => { const k = { ArrowLeft: () => turn(-fov / 12), ArrowRight: () => turn(fov / 12), '+': () => zoomPano(1.25), '=': () => zoomPano(1.25), '-': () => zoomPano(.8) }[e.key]; if (k) { e.preventDefault(); k(); } });
 $('in').onclick = () => zoomPano(1.35); $('out').onclick = () => zoomPano(1 / 1.35); $('mapIn').onclick = () => zoomMap(1.6); $('mapOut').onclick = () => zoomMap(1 / 1.6);
 const tall = () => { $('tall').textContent = stretch === 1 ? L.real : L.tall + stretch; };
