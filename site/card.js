@@ -28,7 +28,7 @@ window.Card = (box, p, { L, text, code, about, trails }) => {
     const f = F && F.peaks[p.id]; if (!f || !data.isConnected) return;
     const dl = make('dl'), row = (name, value, why) => { const d = make('dd', value); if (why) d.append(make('small', why)); dl.append(make('dt', name), d); }, n = Math.max(1, F.scale.filter(h => h <= p.height).length);
     row(f[0].length > 1 ? L.municipalities : L.municipality, f[0].map(i => { const [town, province, region] = F.places[i]; return `${town} (${province}, ${region})`; }).join('; '));
-    row(L.rank, n + '/100', fill(L.rankWhy, { n, t: F.tops.toLocaleString(code) }));
+    if (p.height < F.lowest) row(L.rank, fill(L.rankLow, { h: F.lowest })); else row(L.rank, n + '/100', fill(L.rankWhy, { n, h: F.lowest, t: F.tops.toLocaleString(code) }));
     if (f[1]) row(L.prominence, L.approx + (Math.round(f[1] / 10) * 10).toLocaleString(code) + ' m', L.prominenceWhy);
     row(L.position, p.lat.toFixed(4) + ', ' + p.lon.toFixed(4)); data.append(make('h3', L.facts2), dl);
   });
