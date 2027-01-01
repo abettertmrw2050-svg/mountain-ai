@@ -20,7 +20,9 @@ window.Card = (box, p, { L, text, code, about, trails }) => {
   const item = (name, url, info, flag) => { const li = make('li'), d = make('div'), b = make('b'); b.append(link(name, url)); d.append(b); if (info) d.append(make('small', info)); if (flag) li.append(make('span', flag, 'flag')); li.append(d); return li; };
   const note = t => { const e = make('small', t); e.style.marginBottom = '4px'; return e; };
   // Closures come first. The page never says that a trail is open.
-  const limit = x => { const e = make('p', '', 'limit'); if (!(x.review_by >= new Date().toISOString().slice(0, 10))) { e.append(L.recheck + ' ', link(L.park, x.park_url)); return e; } e.append(say(x.text.it), ' '); if (x.source) e.append(link(L.src, x.source)); return e; };
+  // Every notice and every activity names the site it comes from.
+  const site = url => { try { return L.src + (code === 'fr' ? '\u00a0: ' : ': ') + new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const limit = x => { const e = make('p', '', 'limit'); if (!(x.review_by >= new Date().toISOString().slice(0, 10))) { e.append(L.recheck + ' ', link(L.park, x.park_url)); if (x.source) e.append('. ', link(site(x.source), x.source)); return e; } e.append(say(x.text.it), ' '); if (x.source) e.append(link(site(x.source), x.source)); return e; };
   if (t.access && t.access.length) box.append(make('h3', L.limits), ...t.access.map(limit));
   // Municipality, height among the Italian peaks, prominence, place. They arrive after the card is open.
   const data = make('div'); box.append(data);
@@ -43,5 +45,5 @@ window.Card = (box, p, { L, text, code, about, trails }) => {
   if (all.length) { const e = make('p', L.check + ' '); e.style.marginTop = '12px'; e.append(link(L.park, 'https://www.parcoabruzzo.it/rete-sentieristica.php')); box.append(e); }
   group(L.huts, t.huts, r => item(r.name, r.url, r.distance_km && r.distance_km.toLocaleString(code) + ' km')); if (t.huts && t.huts.length) box.lastChild.before(note(L.hutNote));
   const season = s => ({ 'all year, booking required': L.allyear + ', ' + L.booking, 'spring, autumn': L.spring, winter: L.winter })[s] || '';
-  group(L.acts, t.activities, r => item(text[r.text.it] || r.text.it, r.url, season(r.season)));
+  group(L.acts, t.activities, r => item(text[r.text.it] || r.text.it, r.url, [season(r.season), site(r.url)].filter(Boolean).join('. ')));
 };

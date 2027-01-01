@@ -4,6 +4,7 @@ import json, os, re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 TEXTS = [i['body']['text'] for i in json.load(open('data/content.json'))['items'] if 'text' in i['body']]
 TEXTS += [o[k] for o in json.load(open('data/origins.json')).values() for k in ('origin', 'history') if k in o]      # name and history of a peak
+TEXTS += [a['text'] for o in json.load(open('data/activities.json')).values() for a in o['activities']]
 K = 'letters points facts count approx find town peak coords none hint outside tap blind start part ridges fail dead real tall shut article source summit close closeNote huts hutNote limits src up park grade acts check only stand inview how data app mine locating noloc deny exact lang behind allyear booking spring winter aFind aPano aTall aOut aIn aMap aMapIn aMapOut near main place'.split()
 G = ['T', 'E', 'EE', 'EEA']
 UI = {

@@ -56,24 +56,6 @@
 "url": "https://www.openstreetmap.org/way/530052478"
 }
 ],
-"activities": [
-{
-"text": {
-"it": "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.",
-"en": "Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding."
-},
-"url": "https://www.wildlifeadventures.it/it/esperienze/il-monte-marsicano-tra-orsi-cervi-e-camosci",
-"season": "spring, autumn"
-},
-{
-"text": {
-"it": "Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.",
-"en": "Self-catered night at the Prato Rosso hut (1,536 m, 8 beds), about 3 hours from the summit."
-},
-"url": "https://www.wildlifeadventures.it/it/rifugio-di-prato-rosso",
-"season": "all year, booking required"
-}
-],
 "access": [
 {
 "text": {
@@ -110,16 +92,6 @@
 "review_by": "2027-05-01"
 }
 ]
-}
-],
-"activities": [
-{
-"text": {
-"it": "Escursione guidata dalla Val Fondillo: circa 10 km, 7 ore, con tratti esposti in cresta.",
-"en": "Guided hike from Val Fondillo: about 10 km, 7 hours, with exposed sections on the ridge."
-},
-"url": "https://www.wildlifeadventures.it/it/esperienze/monte-amaro-di-opi-evoluzioni-ad-alta-quota",
-"season": "spring, autumn"
 }
 ]
 },
@@ -178,15 +150,6 @@
 "name": "Rifugio delle Femmine",
 "distance_km": 2.9,
 "url": "https://www.openstreetmap.org/way/1081092514"
-}
-],
-"activities": [
-{
-"text": {
-"it": "Escursione guidata in vetta dal Pianoro Le Forme per il Passo dei Monaci: circa 13 km, 7 ore.",
-"en": "Guided summit hike from Pianoro Le Forme over the Passo dei Monaci: about 13 km, 7 hours."
-},
-"url": "https://www.wildlifeadventures.it/it/esperienze/monte-meta-una-terrazza-su-tre-regioni"
 }
 ]
 },
@@ -288,16 +251,6 @@
 "distance_km": 1.1,
 "url": "https://www.openstreetmap.org/way/764637248"
 }
-],
-"activities": [
-{
-"text": {
-"it": "Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.",
-"en": "Guided snowshoe walk in the Terraegna valley, below the ridge: about 12 km, 6 hours."
-},
-"url": "https://www.wildlifeadventures.it/it/esperienze/con-le-ciaspole-nella-valle-di-terraegna",
-"season": "winter"
-}
 ]
 },
 "n1325310595": {
@@ -332,16 +285,6 @@
 "name": "Rifugio Passo Godi",
 "distance_km": 2,
 "url": "https://www.openstreetmap.org/way/127628418"
-}
-],
-"activities": [
-{
-"text": {
-"it": "Itinerario con le ciaspole nella Valle di Ziomas, dalla SR479 poco oltre Passo Godi.",
-"en": "Snowshoe route in the Ziomas valley, from the SR479 just past Passo Godi."
-},
-"url": "https://www.wildlifeadventures.it/it/magazine/escursioni-ciaspole-pescasseroli-inverno",
-"season": "winter"
 }
 ]
 },
@@ -438,24 +381,6 @@
 "url": "https://www.openstreetmap.org/way/764637248"
 }
 ],
-"activities": [
-{
-"text": {
-"it": "Ciaspolata guidata nella Valle di Terraegna, ai piedi della cresta: circa 12 km, 6 ore.",
-"en": "Guided snowshoe walk in the Terraegna valley, below the ridge: about 12 km, 6 hours."
-},
-"url": "https://www.wildlifeadventures.it/it/esperienze/con-le-ciaspole-nella-valle-di-terraegna",
-"season": "winter"
-},
-{
-"text": {
-"it": "Notte in autogestione al Rifugio di Prato Rosso (1536 m, 8 posti), a circa 3 ore dalla cima.",
-"en": "Self-catered night at the Prato Rosso hut (1,536 m, 8 beds), about 3 hours from the summit."
-},
-"url": "https://www.wildlifeadventures.it/it/rifugio-di-prato-rosso",
-"season": "all year, booking required"
-}
-],
 "no_summit_trail": {
 "it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
 "en": "No marked trail to the summit in OpenStreetMap data."
@@ -532,16 +457,6 @@
 "name": "Rifugio Aceretta",
 "distance_km": 2.7,
 "url": "https://www.openstreetmap.org/way/1106456268"
-}
-],
-"activities": [
-{
-"text": {
-"it": "Sci di discesa agli impianti di Pescasseroli.",
-"en": "Downhill skiing at the Pescasseroli lifts."
-},
-"url": "https://www.sciareapescasseroli.it/",
-"season": "winter"
 }
 ]
 },
@@ -800,16 +715,6 @@
 "url": "https://www.openstreetmap.org/way/530052478"
 }
 ],
-"activities": [
-{
-"text": {
-"it": "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.",
-"en": "Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding."
-},
-"url": "https://www.wildlifeadventures.it/it/esperienze/il-monte-marsicano-tra-orsi-cervi-e-camosci",
-"season": "spring, autumn"
-}
-],
 "access": [
 {
 "text": {
@@ -884,6 +789,61 @@
 "it": "Nessun sentiero segnato fino in cima nei dati OpenStreetMap.",
 "en": "No marked trail to the summit in OpenStreetMap data."
 }
+},
+"n26863786": {
+"activities": [
+{
+"text": {
+"it": "Sentiero del Parco dal Rifugio Pomilio alla cima: circa 13 km, 1130 m di salita e 5 ore solo andata. Per escursionisti esperti.",
+"en": "The Park’s own trail from the Pomilio hut to the summit: about 13 km, 1,130 m of climbing and 5 hours one way. For experienced hikers."
+},
+"url": "https://www.parcomajella.it/TAPPA-3-dal-rifugio-Pomilio-a-Monte-Amaro.htm"
+}
+]
+},
+"n1814857087": {
+"activities": [
+{
+"text": {
+"it": "Giro ad anello dal Rifugio Pomilio: circa 680 m di salita e 7 ore, con un tratto attrezzato. Il sentiero G7 a volte può essere chiuso per controllare la fauna.",
+"en": "Loop from the Pomilio hut: about 680 m of climbing and 7 hours, with a section fitted with fixed aids. Trail G7 may sometimes be closed to monitor wildlife."
+},
+"url": "https://www.parcomajella.it/dal-rifugio-pomilio-a-cima-murelle.htm"
+}
+]
+},
+"n26863954": {
+"activities": [
+{
+"text": {
+"it": "Traversata di cresta da Rivisondoli al Bosco di Sant’Antonio: circa 800 m di salita e 6 ore. Per escursionisti esperti.",
+"en": "Ridge traverse from Rivisondoli to the Bosco di Sant’Antonio: about 800 m of climbing and 6 hours. For experienced hikers."
+},
+"url": "https://www.parcomajella.it/traversata-di-cresta-di-monte-rotella.htm"
+}
+]
+},
+"n26864314": {
+"activities": [
+{
+"text": {
+"it": "Traversata da Pescocostanzo a Piano Cerreto per la cima: circa 13 km, 740 m di salita e quasi 4 ore. Per escursionisti esperti.",
+"en": "Traverse from Pescocostanzo to Piano Cerreto over the summit: about 13 km, 740 m of climbing and almost 4 hours. For experienced hikers."
+},
+"url": "https://www.parcomajella.it/O3-Traversata-di-Monte-Pizzalto-da-Pescocostanzo.htm"
+}
+]
+},
+"n1930745042": {
+"activities": [
+{
+"text": {
+"it": "Tappa del Sentiero del Parco da Monte Amaro alla stazione di Palena, sulla cresta e sulla cima del Porrara: circa 22 km e 7 ore. Per escursionisti esperti.",
+"en": "Stage of the Park’s own trail from Monte Amaro to Palena station, along the ridge and over the top of Porrara: about 22 km and 7 hours. For experienced hikers."
+},
+"url": "https://www.parcomajella.it/TAPPA-4-da-Monte-Amaro-al-Quarto-Santa-Chiara-stazione-di-Palena.htm"
+}
+]
 },
 "n1325281787": {
 "no_summit_trail": {
