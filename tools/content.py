@@ -14,13 +14,19 @@ def slim(x, kind=''):
     return {k: slim(x[k], k) for k in KEEP[kind] if x.get(k) not in (None, '', [], {})}
 def write(name, d):
     with open(f'site/{name}', 'w') as f: json.dump(d, f, ensure_ascii=False, indent=0)
-def build(c):
+def build(c, origins):
     of = lambda kind: [i for i in c['items'] if i['kind'] == kind]
     about = {}
     for i in of('text'):
         d = about[i['peak']] = {'it': i['body']['text']['it']}
         if i['body'].get('article'): d['article'] = i['body']['article']
         d['source'] = ' ; '.join(s['url'] for s in i['sources'])
+    # Name and history are written in data/origins.json and approved with the pull request, not in the database.
+    for p, o in origins.items():
+        d = about.setdefault(p, {})
+        for k in ('origin', 'history'):
+            if k in o: d[k] = o[k]['it']
+        d['told'] = [s['url'] for s in o['sources']]
     trails = {}
     at = lambda p: trails.setdefault(p, {'trails': [], 'huts': [], 'activities': [], 'access': []})
     for i in of('trail'): at(i['peak'])['trails'].append({**i['body'], 'restrictions': []})
@@ -36,7 +42,7 @@ def build(c):
             if hit: hit[0]['restrictions'].append(x)        # a trail that is not published has nowhere to show it
     return about, {k: slim(v) for k, v in trails.items()}
 if __name__ == '__main__':
-    about, trails = build(json.load(open('data/content.json')))
+    about, trails = build(json.load(open('data/content.json')), json.load(open('data/origins.json')))
     write('descriptions.json', about); write('trails.json', trails)
     # The peaks the editor page can choose from, one per line.
     with open('editor/peaks.txt', 'w') as f: f.write('\n' + ''.join(f'{p[8]}\t{p[0]}\t{p[3]}\n' for p in json.load(open('site/peaks.json'))))

@@ -14,6 +14,14 @@ const saysOpen = require('../tools/open.js');
 rule('the open-trail rule catches it in six languages', ['Il sentiero è aperto.', 'I rifugi sono sempre aperti', 'The trail is open', 'Le sentier est ouvert', 'El sendero está abierto', 'Der Weg ist geöffnet', 'Leden är öppen'].filter(t => !saysOpen(t)).concat(['The valley opens into a bowl', 'È vietato lasciare aperti i cancelli'].filter(saysOpen)));
 rule('no text says that a trail is open', items.filter(i => i.body.text && Object.values(i.body.text).some(saysOpen)).map(name));
 rule('every text exists in Italian', items.filter(i => i.body.text && !i.body.text.it).map(name));
+// Name and history are approved with the pull request, so their rules are here and not in the database.
+const origins = Object.entries(json('data/origins.json')), told = origins.flatMap(([p, o]) => ['origin', 'history'].filter(k => o[k]).map(k => [`${o.name}: ${k}`, o[k]]));
+rule('every name and history belongs to a known peak and has https sources with a recorded licence', origins.filter(([p, o]) => !ids.has(p) || !(o.origin || o.history) || !o.sources.length || !o.sources.every(s => https(s.url) && s.licence && s.licence !== 'Not checked')).map(([p, o]) => o.name));
+rule('every name and history is written in six languages', told.filter(([n, t]) => !LANGS.every(l => (t[l] || '').trim())).map(x => x[0]));
+rule('no name or history says that a trail is open', told.filter(([n, t]) => Object.values(t).some(saysOpen)).map(x => x[0]));
+const facts = json('site/facts.json');
+rule('the facts file fits the peaks: known ids, existing places, a rising scale of 99 heights', [...Object.entries(facts.peaks).filter(([p, [towns, drop]]) => !ids.has(p) || !towns.length || !towns.every(i => facts.places[i] && facts.places[i].every(Boolean)) || drop !== undefined && !(drop >= 100)).map(x => x[0]), ...(facts.scale.length === 99 && facts.scale.every((h, i) => !i || h >= facts.scale[i - 1]) ? [] : ['scale'])]);
+rule('known summits lie in the right municipality', [['n26863897', 'Opi'], ['n2285409838', 'Terelle'], ['n9922548051', 'Pietracamela'], ['n6135166710', 'Abbadia San Salvatore']].filter(([p, t]) => !facts.peaks[p] || !facts.peaks[p][0].some(i => facts.places[i][0] === t)).map(x => x.join(': ')));
 rule('every language has the same page wording', LANGS.flatMap(l => Object.keys(langs.it.ui).filter(k => langs.it.ui[k] !== '' && !langs[l].ui[k]).map(k => l + ': ' + k)));
 const before = ['trails.json', 'descriptions.json', ...LANGS.map(l => `lang/${l}.json`)].map(f => [f, fs.readFileSync(path.join(S, f), 'utf8')]);
 execFileSync('python3', [path.join(R, 'tools/content.py')]); execFileSync('python3', [path.join(R, 'tools/lang.py')]);

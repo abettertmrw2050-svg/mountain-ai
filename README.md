@@ -18,6 +18,8 @@ Position and pictures are processed on the phone and are not sent. The host can 
 
 - `site/` is the app, exactly as released.
 - `data/content.json` and `data/backup.json` come from the database. Texts, trails, access limits and their sources are changed in the editor, not in these files.
+- `data/origins.json` holds the origin of the name and the history of a peak, with sources, in six languages. It is not in the database: a change is approved with its pull request. Run `npm run build` after it.
+- `site/facts.json` gives each Italian peak its municipality, its prominence and its place among the named Italian peaks. `data/build/facts.py` makes it from open data.
 - `editor/` is the editor, a separate Cloudflare Worker with a D1 database. The rules for publishing are in `editor/migrations/`.
 - After a change to the page wording in `tools/lang.py`, run `npm run build`. Never edit the built files in `site/`.
 - The skyline on the start page is the real one seen from Barrea. `node tools/start-picture.js` draws it again from the terrain.
@@ -58,7 +60,7 @@ Do not lower a limit to get a release out. To go back to an earlier version, run
 
 ## Not proven yet
 
-Where the map has no name for a hill, the app uses the name of the village, hamlet or locality on it, and the card says so. These names were matched by distance to the top, not checked one by one. Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only. Android removes the position from photos picked in the gallery; whether the Files app keeps it has not been tried on a real phone.
+Where the map has no name for a hill, the app uses the name of the village, hamlet or locality on it, and the card says so. These names were matched by distance to the top, not checked one by one. A municipality is the one the summit lies in on OpenStreetMap, or all of them within 60 m. A prominence worked out from the terrain can be wrong for a few peaks. Most origins and histories rest on Wikipedia alone. Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only. Android removes the position from photos picked in the gallery; whether the Files app keeps it has not been tried on a real phone.
 
 ## Licences
 
