@@ -23,6 +23,8 @@ h1{margin:0 0 10px;font-size:32px;line-height:1.1;color:var(--green)}p{margin:0 
 .next{border:1px solid var(--green);background:none;color:var(--green);font-weight:600;padding:4px 14px}
 #stage{position:relative;margin:0 auto;background:#0B1712;overflow:hidden}#pic{display:block;width:100%;height:100%}#stage.draw #pic{touch-action:none;cursor:crosshair}
 #strip{display:block;width:100%;height:112px;touch-action:none;cursor:grab;background:#C9DDE4}
+#tune{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding:2px 20px 10px;background:var(--sand);font-size:15px}#tune label{display:block}#tune span{display:block;line-height:1.25}#tune input{width:100%;height:40px;margin:0;accent-color:var(--green);touch-action:none}
+.hands{touch-action:pan-y}
 #names button{position:absolute;left:0;top:0;min-height:0;padding:2px 8px 4px;border:0;border-radius:4px;background:var(--yellow);color:#1D1D1B;text-align:left;line-height:1.2;font-size:14px;white-space:nowrap}
 #names button::after{content:'';position:absolute;inset:-4px -3px}#names b{display:block;font-size:16px}
 #state{position:relative;padding:14px 20px;background:var(--sand)}#say{display:block;font-size:20px;line-height:1.2;color:var(--deep)}#more{display:block}
@@ -32,7 +34,7 @@ h1{margin:0 0 10px;font-size:32px;line-height:1.1;color:var(--green)}p{margin:0 
 #place{padding:14px 20px 0}#find{position:relative;margin:0 0 12px}#q{width:100%;height:48px;padding:0 12px;border:1px solid var(--moss);background:#fff}#q::placeholder{color:var(--soft);opacity:1}
 #hits{position:absolute;z-index:3;left:0;right:0;top:48px;max-height:290px;overflow:auto;background:#fff;border:1px solid var(--moss)}#hits button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--sand);background:none;text-align:left}#hits span{color:var(--soft)}#hits p{margin:0;padding:12px}
 #mapbox{position:relative;height:min(60vh,560px);min-height:260px;margin:0 0 12px;overflow:hidden;background:#c9dde4}#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#mapbox svg{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none}.zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}.zoom button{width:46px;min-height:46px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:20px}
+#mapbox svg{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none}.zoom button:disabled{color:#9AA096;border-color:#9AA096}.zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}.zoom button{width:46px;min-height:46px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:700;font-size:20px}
 #where{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}#where .main{flex:1 1 240px}#where .next{flex:1 1 240px;max-width:480px}
 #pickbox{padding:12px 20px 0}#data{margin:14px 20px 0;border:0;background:none;color:var(--green);text-decoration:underline;padding:0}
 footer{max-width:1100px;margin:0 auto;padding:16px 20px calc(28px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
@@ -50,10 +52,11 @@ textarea{width:100%;height:150px;font:13px/1.4 ui-monospace,monospace;border:1px
 <header><a href="./" data-t="camera"></a><select id="lang" data-a="lang"></select></header>
 <main>
   <div class="text" id="hello"><h1 data-t="title"></h1><p data-t="intro"></p></div>
-  <div id="stage" hidden><canvas id="pic"></canvas><div id="names"></div><div id="size" class="zoom" hidden><button id="lineBig" data-a="lineBig">+</button><button id="lineSmall" data-a="lineSmall">−</button></div></div>
+  <div id="stage" hidden><canvas id="pic"></canvas><div id="names"></div><div id="size" class="zoom" hidden><button id="picBig" data-a="picBig">+</button><button id="picSmall" data-a="picSmall">−</button></div></div>
   <canvas id="strip" tabindex="0" role="img" data-a="aSlide" hidden></canvas>
   <div id="state" role="status" hidden><div id="work"><i></i></div><b id="say"></b><span id="more"></span>
-    <div id="acts"><button class="main" id="fits" data-t="slideOk"></button><button class="next" id="again" data-t="again"></button><button class="main" id="draw" data-t="draw"></button><button class="next" id="move" data-t="move"></button><button class="next" id="cancel" data-t="cancel"></button></div></div>
+    <div id="acts"><button class="main" id="fits" data-t="slideOk"></button><button class="next" id="again" data-t="again"></button><button class="next" id="reset" data-t="reset"></button><button class="main" id="draw" data-t="draw"></button><button class="next" id="move" data-t="move"></button><button class="next" id="cancel" data-t="cancel"></button></div></div>
+  <div id="tune" hidden><label><span data-t="lineSize"></span><input type="range" id="lineSize" min="-1" max="1" step=".01"></label><label><span data-t="lineTilt"></span><input type="range" id="lineTilt" min="-12" max="12" step=".1"></label></div>
   <section id="place" hidden>
     <div id="find"><input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" data-a="find"><div id="hits" hidden></div></div>
     <p id="aim" data-t="aim"></p>

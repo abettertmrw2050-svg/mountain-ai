@@ -30,14 +30,17 @@ $('lang').onchange = async () => { const to = $('lang').value; try { await speak
 const facing = a => L.points[Math.round(((a % 360) + 360) % 360 / 45) % 8];
 
 /* ---------- what is on the page ---------- */
-function set(m) { mode = m; tell(); size(); }
+function set(m) { mode = m; eye = { z: 1, x: 0, y: 0 }; $('picBig').disabled = false; $('picSmall').disabled = true;
+  // While the line is moved by hand, two fingers must not enlarge the whole page: it would be hard to get back.
+  const hands = m === 'unsure'; document.documentElement.classList.toggle('hands', hands); document.querySelector('meta[name=viewport]').content = 'width=device-width,initial-scale=1,viewport-fit=cover' + (hands ? ',maximum-scale=1' : '');
+  tell(); size(); }
 function tell() {
   const lost = !photo || photo.lat == null, say = { read: [W.reading], place: [W.noPlace, why && W[why]], work: [ground ? W.matching : W.terrain], unsure: [W.unsure, held ? W.slideHeld : W.slideHow], draw: [W.drawing, line.strokes.length ? W.goOn : W.drawingMore], fit: [W.fitting], noFit: [W.noFit, W.fix + (photo && photo.how !== 'from' ? ' ' + W.orPlace : '')], fail: [W[why] || W.fail] }[mode] || [];
   if (mode === 'found') { const n = out.count == null ? out.shown.length : out.count; say.push(out.hand ? W.byHand : W.found, (out.hand ? W.handNote + ' ' : '') + (n ? fill(n === 1 ? W.one : W.many, { n, p: facing(out.pose.yaw) }) + '. ' + W.tap : W.zero)); }
   $('state').hidden = !say[0]; $('say').textContent = say[0] || ''; $('more').textContent = say[1] || '';
   $('work').hidden = !['work', 'read', 'fit'].includes(mode); $('work').firstChild.style.width = (mode === 'work' && !ground ? part * 85 : 90) + '%';
   $('hello').hidden = mode !== 'empty'; $('stage').hidden = !photo; $('stage').className = ['draw', 'noFit', 'unsure'].includes(mode) ? 'draw' : '';
-  $('place').hidden = mode !== 'place'; $('still').hidden = !('geolocation' in navigator); $('strip').hidden = $('size').hidden = $('fits').hidden = mode !== 'unsure'; $('again').hidden = mode !== 'noFit' && !(mode === 'found' && out.hand);
+  $('place').hidden = mode !== 'place'; $('still').hidden = !('geolocation' in navigator); $('strip').hidden = $('size').hidden = $('tune').hidden = $('reset').hidden = $('fits').hidden = mode !== 'unsure'; $('again').hidden = mode !== 'noFit' && !(mode === 'found' && out.hand);
   $('draw').className = mode === 'unsure' ? 'next' : 'main';
   const begun = mode === 'draw' && line.strokes.length > 0; $('draw').hidden = !['unsure', 'noFit'].includes(mode) && !begun; $('draw').textContent = mode === 'noFit' || begun ? W.wipe : W.draw; $('move').hidden = !['unsure', 'noFit'].includes(mode) && !(mode === 'fail' && !lost); $('cancel').hidden = mode !== 'draw' && !(mode === 'place' && !lost);
   $('from').hidden = lost || !['work', 'found'].includes(mode); if (!lost) $('source').textContent = fill(W[photo.how], { n: photo.near }); $('change').hidden = mode !== 'found';
@@ -53,10 +56,10 @@ function size() {
   k = s; $('stage').style.width = w + 'px'; $('stage').style.height = h + 'px'; if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } paint(); names();
 }
 function paint() {
-  if (!photo) return; const c = $('pic'), g = c.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), w = c.width / r, h = c.height / r; g.setTransform(r, 0, 0, r, 0, 0); g.drawImage(photo.pic, 0, 0, w, h); g.lineJoin = g.lineCap = 'round';
+  if (!photo) return; const c = $('pic'), g = c.getContext('2d'), r = Math.min(2, devicePixelRatio || 1), w = c.width / r, h = c.height / r; g.setTransform(r, 0, 0, r, 0, 0); if (mode === 'unsure') g.drawImage(photo.pic, eye.x, eye.y, w * eye.z, h * eye.z); else g.drawImage(photo.pic, 0, 0, w, h); g.lineJoin = g.lineCap = 'round';
   const ridge = (pts, col, wide) => D.ridge(g, pts, col, wide);
   if (mode === 'found') { const s = w / out.W, on = out.ridge.map(q => q[2] ? [q[0] * s, q[1] * s] : null), off = out.ridge.map(q => q[2] ? null : [q[0] * s, q[1] * s]); ridge(off, '#fffa', 1.5); ridge(on, '#225023', 7); ridge(on, out.hand ? HAND : '#4DFF88', 3.5); }
-  else if (mode === 'unsure') { const s = w / photo.W, p = []; for (let b = -75; b <= 75; b += .1) { const q = M.project(pose, photo.W, photo.H, pose.yaw + b, height(pose.yaw + b)); p.push(q && isFinite(q[1]) ? [q[0] * s, q[1] * s] : null); } ridge(p, '#2F352C', 6); ridge(p, HAND, 3); strip(); }
+  else if (mode === 'unsure') { const s = w / photo.W * eye.z, p = []; for (let b = -75; b <= 75; b += .1) { const q = M.project(pose, photo.W, photo.H, pose.yaw + b, height(pose.yaw + b)); p.push(q && isFinite(q[1]) ? [q[0] * s + eye.x, q[1] * s + eye.y] : null); } ridge(p, '#2F352C', grip ? 9 : 6); ridge(p, HAND, grip ? 5 : 3); strip(); }
   else if (line.stroke.length || line.now) { const z = photo.pic.width / w; D.draw(g, line, w, h, mode === 'noFit', (x, y, s) => [photo.pic, (x - s) * z, (y - s) * z, 2 * s * z]); }
 }
 // Names are real buttons. Those on the ridge come first; they never overlap each other.
@@ -145,6 +148,9 @@ function result(d) {
 /* ---------- lining the ridge up by hand ---------- */
 // pose: where the line is. held: it is a good fit found by the app. lined: what the person has confirmed.
 const good = d => !!d.pose && d.numbers.cost <= .13 && d.numbers.fits >= .9;      // good enough to propose, not to name
+/* eye: the part of the photo on the screen, z times as large, its corner at x, y. The line belongs to the photo, so both grow together.
+   first: where the line started. grip: a finger is moving the line. */
+let eye = { z: 1, x: 0, y: 0 }, first = null, grip = false;
 let pose = null, held = false, lined = null, turn = 0, later = 0, glide = 0;
 // The terrain says nothing (NaN) where the ground rises right beside the place.
 const height = b => { const n = ground.a.length; return ground.a[Math.round(((b % 360 + 360) % 360) / 360 * n) % n]; }, lens = v => M.WIDTH / 2 / Math.tan(v / 2 * M.RAD), view = f => 2 * Math.atan(M.WIDTH / 2 / f) / M.RAD, hold = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -152,8 +158,24 @@ const height = b => { const n = ground.a.length; return ground.a[Math.round(((b 
 function guess(d) {
   const p = d.pose; held = good(d); turn++;
   pose = held ? { ...p } : { yaw: photo.sensor ? photo.sensor.yaw : p ? p.yaw : 0, pitch: p && Math.abs(p.pitch) < 12 ? p.pitch : 0, roll: 0, f: lens(photo.fov === FOV ? 71 : (photo.fov[0] + photo.fov[1]) / 2) };
+  first = { ...pose, held }; $('lineSize').value = 0; $('lineTilt').value = pose.roll;
 }
-function move(to) { pose = { yaw: (to.yaw % 360 + 360) % 360, pitch: hold(to.pitch, -35, 35), roll: hold(to.roll, -20, 20), f: hold(to.f, lens(110), lens(15)) }; paint(); }
+// Height of the line in the middle of the picture: of the land across the view, the middle value.
+function middle(p) { const half = view(p.f) * (photo.W < photo.H ? photo.W / photo.H : 1) / 2, a = []; for (let b = -half; b <= half; b += half / 20) { const x = height(p.yaw + b); if (isFinite(x)) a.push(x); } return a.length ? a.sort((x, y) => x - y)[a.length >> 1] : 0; }
+const LEAST = lens(110), MOST = lens(15), rise = (p, e, f) => f * Math.tan((e - p.pitch) * M.RAD);
+// Wherever the line is sent, it stays in the part of the photo on the screen.
+function move(to) {
+  const p = { yaw: (to.yaw % 360 + 360) % 360, pitch: hold(to.pitch, -45, 45), roll: hold(to.roll, -20, 20), f: hold(to.f, LEAST, MOST) }, e = middle(p), s = $('stage').clientWidth / photo.W * eye.z, top = -eye.y / s, tall = $('stage').clientHeight / s, y = photo.H / 2 - rise(p, e, p.f), in_ = hold(y, top + tall * .08, top + tall * .92);
+  if (in_ !== y) p.pitch = e - Math.atan((photo.H / 2 - in_) / p.f) / M.RAD;
+  pose = p; $('lineSize').value = Math.log(p.f / first.f) / Math.log(1.6); $('lineTilt').value = p.roll; paint();
+}
+// A new size leaves the line at the height where it is.
+function resize(f) { const e = middle(pose), y = rise(pose, e, pose.f); move({ ...pose, f, pitch: e - Math.atan(y / f) / M.RAD }); }
+// Enlarges the photo around a point of the screen, and never leaves an empty edge.
+function zoom(k, x, y, dx = 0, dy = 0) {
+  const w = $('stage').clientWidth, h = $('stage').clientHeight, z = hold(eye.z * k, 1, 6), r = z / eye.z; eye = { z, x: hold(x - (x - eye.x) * r + dx, w * (1 - z), 0), y: hold(y - (y - eye.y) * r + dy, h * (1 - z), 0) };
+  $('picBig').disabled = z >= 6; $('picSmall').disabled = z <= 1; paint();
+}
 function stop() { turn++; clearTimeout(later); cancelAnimationFrame(glide); if (held) { held = false; tell(); } }
 function run(to, then) {
   const a = { ...pose }, t0 = performance.now(), T = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 300, me = turn, far = (to.yaw - a.yaw + 540) % 360 - 180;
@@ -178,22 +200,31 @@ function strip() {
   for (const p of tops) { const x = X(p.bearing), n = p.name.split(/ - | \(/)[0], l = g.measureText(n).width / 2 + 4, y = Y(p.angle) - 9; if (x - l < 0 || x + l > w || used.some(u => x - l < u[1] && x + l > u[0])) continue; used.push([x - l, x + l]); g.fillStyle = '#225023'; g.beginPath(); g.moveTo(x, y + 2); g.lineTo(x - 4, y + 9); g.lineTo(x + 4, y + 9); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.strokeText(n, x, y - 2); g.fillText(n, x, y - 2); }
 }
 let tops = [];
-// One finger moves the line, two fingers also size and tilt it. In the strip a tap goes to a direction.
+// On the photo one finger moves the line and nothing else; two fingers move and enlarge the photo and nothing else. In the strip a tap goes to a direction.
 function fingers(c, flat) {
-  const P = new Map(); let way = 0;
-  c.addEventListener('pointerdown', e => { if (mode !== 'unsure') return; e.preventDefault(); stop(); c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); way = 0; });
-  c.addEventListener('pointermove', e => {
-    const o = P.get(e.pointerId); if (!o || mode !== 'unsure') return; const two = !flat && P.size === 2 && [...P].find(q => q[0] !== e.pointerId)[1], n = [e.clientX, e.clientY], dx = (n[0] - o[0]) / P.size, dy = (n[1] - o[1]) / P.size, to = { ...pose }, s = $('stage').clientWidth / photo.W; P.set(e.pointerId, n); way += Math.hypot(dx, dy);
-    to.yaw -= flat ? dx / c.clientWidth * ACROSS : dx / s / pose.f / M.RAD; if (!flat) to.pitch += dy / s / pose.f / M.RAD;
-    if (two) { const a = [o[0] - two[0], o[1] - two[1]], b = [n[0] - two[0], n[1] - two[1]], A = Math.hypot(...a), B = Math.hypot(...b); if (A > 20 && B > 20) { to.f *= B / A; to.roll += ((Math.atan2(b[1], b[0]) - Math.atan2(a[1], a[0])) / M.RAD + 540) % 360 - 180; } }
-    move(to);
+  const P = new Map(); let two = false, begun = false;
+  c.addEventListener('pointerdown', e => {
+    if (mode !== 'unsure') return; e.preventDefault(); c.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (P.size === 1) { two = begun = false; } else if (!flat && P.size === 2) { two = true; if (begun) { move(begun); grip = false; begun = false; paint(); } }      // the first finger was only the start of a pinch
   });
-  const up = e => { if (!P.delete(e.pointerId) || P.size || mode !== 'unsure') return; if (flat && way < 6 && e.type === 'pointerup') return run({ ...pose, yaw: pose.yaw + ((e.clientX - c.getBoundingClientRect().left) / c.clientWidth - .5) * ACROSS }, settle); if (way > 2) settle(); };
+  c.addEventListener('pointermove', e => {
+    const o = P.get(e.pointerId); if (!o || mode !== 'unsure') return; const n = [e.clientX, e.clientY], dx = n[0] - o[0], dy = n[1] - o[1];
+    if (two) { P.set(e.pointerId, n); if (P.size !== 2) return; const q = [...P].find(x => x[0] !== e.pointerId)[1], b = c.getBoundingClientRect(), A = Math.hypot(o[0] - q[0], o[1] - q[1]), B = Math.hypot(n[0] - q[0], n[1] - q[1]); return zoom(A > 20 && B > 20 ? B / A : 1, (o[0] + q[0]) / 2 - b.left, (o[1] + q[1]) / 2 - b.top, dx / 2, dy / 2); }
+    if (!begun) { if (Math.hypot(dx, dy) < 5) return; stop(); begun = { ...pose }; grip = !flat; } P.set(e.pointerId, n);
+    const k = 1 / ($('stage').clientWidth / photo.W * eye.z) / pose.f / M.RAD; move({ ...pose, yaw: pose.yaw - (flat ? dx / c.clientWidth * ACROSS : dx * k), pitch: pose.pitch + (flat ? 0 : dy * k) });
+  });
+  const up = e => {
+    if (!P.delete(e.pointerId) || P.size) return; const moved = begun; begun = false; grip = false; if (mode !== 'unsure' || two) return; paint();
+    if (moved) settle(); else if (flat && e.type === 'pointerup') { stop(); run({ ...pose, yaw: pose.yaw + ((e.clientX - c.getBoundingClientRect().left) / c.clientWidth - .5) * ACROSS }, settle); }
+  };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
 }
 fingers($('pic')); fingers($('strip'), true);
 $('strip').onkeydown = e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, .3], ArrowDown: [0, -.3] }[e.key]; if (!k) return; e.preventDefault(); stop(); move({ ...pose, yaw: pose.yaw + k[0], pitch: pose.pitch + k[1] }); settle(); };
-$('lineBig').onclick = () => { stop(); move({ ...pose, f: pose.f * 1.04 }); }; $('lineSmall').onclick = () => { stop(); move({ ...pose, f: pose.f / 1.04 }); };
+// The buttons enlarge the photo around the line.
+for (const [b, k] of [['picBig', 1.5], ['picSmall', 1 / 1.5]]) $(b).onclick = () => { const w = $('stage').clientWidth, h = $('stage').clientHeight, y = (photo.H / 2 - rise(pose, middle(pose), pose.f)) * w / photo.W * eye.z + eye.y; zoom(k, w / 2, hold(y, 0, h)); };
+$('lineSize').oninput = e => { const v = +e.target.value; stop(); resize(first.f * 1.6 ** v); }; $('lineTilt').oninput = e => { const v = +e.target.value; stop(); move({ ...pose, roll: v }); };
+$('reset').onclick = () => { stop(); settled = null; zoom(0, 0, 0); move(first); held = first.held; tell(); };
 // Confirmed: the app tries once more in that direction. If it still cannot be sure, the names are shown as lined up by the person.
 $('fits').onclick = () => { stop(); lined = { ...pose }; photo.sensor = { yaw: pose.yaw }; note('lined up by hand', `facing ${pose.yaw.toFixed(1)}, view ${view(pose.f).toFixed(0)}, height ${pose.pitch.toFixed(1)}, tilt ${pose.roll.toFixed(1)}`); set('fit'); scrollTo({ top: 0 }); compare(); };
 function byHand() { const points = []; for (let b = -75; b <= 75; b += .25) points.push([lined.yaw + b, true]); pose = lined; lined = null; result({ pose, points }); out.hand = true; note('names', out.shown.map(x => x.p.name).slice(0, 9).join(', ')); }
