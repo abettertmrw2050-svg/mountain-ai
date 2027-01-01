@@ -1,0 +1,18 @@
+[
+ {"id": "Q97649592", "name": "Monte Grande", "lat": 41.57, "lon": 13.5733, "height": 358, "wikidata": "Q97649592", "source": "https://it.wikipedia.org/wiki/Monte_Grande_(Arce)", "note": "Wikipedia puts the point on the lower hill next to it (315 m). The height of 358 m fits only this one."},
+ {"id": "Q142867489", "name": "Monte Piccolo", "lat": 41.5683, "lon": 13.5833, "height": 320, "wikidata": "Q142867489", "source": "https://it.wikipedia.org/wiki/Monte_Piccolo_(Arce)", "note": "Height from https://www.dalvolturnoacassino.it/asp/doc.asp?id=046. Wikipedia puts the point 400 m farther east on the same hill."},
+ {"id": "x1", "name": "Monte Orio", "lat": 41.5692, "lon": 13.62, "height": 490, "source": "https://www.dalvolturnoacassino.it/asp/doc.asp?id=046", "note": "The page says 490 m, north of the Casilina above Fraioli. The only top there is this one, 488 m in the terrain."},
+ {"id": "Q31620890", "name": "Colle Illirio", "lat": 41.70297, "lon": 12.92001, "height": 733, "wikidata": "Q31620890", "source": "https://it.wikipedia.org/wiki/Colle_Illirio"},
+ {"id": "Q55831517", "name": "Monte la Speluca", "lat": 42.62415, "lon": 13.12541, "wikidata": "Q55831517", "source": "https://it.wikipedia.org/wiki/Monte_la_Speluca"},
+ {"id": "Q3682722", "name": "Colle Abate", "lat": 41.5569, "lon": 13.8031, "height": 919, "wikidata": "Q3682722", "source": "https://it.wikipedia.org/wiki/Colle_Abate"},
+ {"id": "Q55831641", "name": "Monte l'Acereto", "lat": 41.75419, "lon": 13.55357, "wikidata": "Q55831641", "source": "https://it.wikipedia.org/wiki/Monte_l'Acereto"},
+ {"id": "Q97276777", "name": "Costa Pecci", "lat": 41.64503, "lon": 13.06973, "height": 816, "wikidata": "Q97276777", "source": "https://it.wikipedia.org/wiki/Costa_Pecci"},
+ {"id": "Q97276990", "name": "Monte Ravola Scrima", "lat": 41.56182, "lon": 13.20013, "height": 903, "wikidata": "Q97276990", "source": "https://it.wikipedia.org/wiki/Monte_Ravola_Scrima"},
+ {"id": "Q97176951", "name": "Monte Furchia Vecchia", "lat": 41.55564, "lon": 13.01111, "height": 780, "wikidata": "Q97176951", "source": "https://it.wikipedia.org/wiki/Monte_Furchia_Vecchia"},
+ {"id": "Q3862064", "name": "Monte Terruto", "lat": 41.28372, "lon": 13.58343, "height": 905, "wikidata": "Q3862064", "source": "https://it.wikipedia.org/wiki/Monte_Terruto"},
+ {"id": "Q97277066", "name": "Punta di Mastro Marco", "lat": 41.57812, "lon": 13.22187, "height": 910, "wikidata": "Q97277066", "source": "https://it.wikipedia.org/wiki/Punta_di_Mastro_Marco"},
+ {"id": "Q97276702", "name": "Colle Santo", "lat": 41.53589, "lon": 13.20389, "height": 817, "wikidata": "Q97276702", "source": "https://it.wikipedia.org/wiki/Colle_Santo"},
+ {"id": "Q97179922", "name": "Monte Fuga", "lat": 41.32678, "lon": 13.84562, "height": 658, "wikidata": "Q97179922", "source": "https://it.wikipedia.org/wiki/Monte_Fuga"},
+ {"id": "Q97276722", "name": "Colle la Costa", "lat": 41.61711, "lon": 13.04177, "height": 817, "wikidata": "Q97276722", "source": "https://it.wikipedia.org/wiki/Colle_la_Costa"},
+ {"id": "Q97276712", "name": "Colle Zappetella", "lat": 41.61362, "lon": 13.02784, "height": 930, "wikidata": "Q97276712", "source": "https://it.wikipedia.org/wiki/Colle_Zappetella"}
+]
