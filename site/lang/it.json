@@ -100,7 +100,17 @@
 "position": "Coordinate",
 "origin": "Origine del nome",
 "history": "Storia",
-"noSource": "Non presente: non abbiamo ancora una fonte."
+"noSource": "Non presente: non abbiamo ancora una fonte.",
+"drawn": "Disegno",
+"count3": "{n} cime con il nome in questa vista. Le distanze partono dal punto scelto.",
+"touch3": "Un dito sposta il terreno. Due dita lo avvicinano, lo girano e lo inclinano. Tocca un nome per raggiungere la cima.",
+"mouse3": "Trascina per spostare il terreno, con il tasto destro per girarlo. La rotella avvicina. Clicca un nome per raggiungere la cima.",
+"no3d": "Questo browser non può mostrare il 3D.",
+"a3d": "Vista 3D. Le frecce spostano, maiuscole e frecce girano e inclinano, più e meno cambiano lo zoom. Le cime con il nome sono anche nell’elenco qui sotto.",
+"aNorth": "Rimetti il nord in alto",
+"aLeft": "Gira a sinistra",
+"aRight": "Gira a destra",
+"aHome": "Torna al punto scelto"
 },
 "text": {}
 }

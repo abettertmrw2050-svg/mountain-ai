@@ -100,7 +100,17 @@
 "position": "Coordinates",
 "origin": "Origin of the name",
 "history": "History",
-"noSource": "Not available: we have no source yet."
+"noSource": "Not available: we have no source yet.",
+"drawn": "Drawing",
+"count3": "{n} named peaks in this view. Distances are from the chosen place.",
+"touch3": "One finger moves the land. Two fingers zoom, turn and tilt it. Tap a name to go to the peak.",
+"mouse3": "Drag to move the land, with the right button to turn it. The wheel zooms. Click a name to go to the peak.",
+"no3d": "This browser cannot show 3D.",
+"a3d": "3D view. Arrow keys move, shift and arrows turn and tilt, plus and minus zoom. The named peaks are also in the list below.",
+"aNorth": "Put north at the top",
+"aLeft": "Turn left",
+"aRight": "Turn right",
+"aHome": "Back to the chosen place"
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guided summit hike from Pescasseroli: about 17 km, 8 to 9 hours, demanding.",

@@ -100,7 +100,17 @@
 "position": "Koordinater",
 "origin": "Namnets ursprung",
 "history": "Historia",
-"noSource": "Saknas: vi har ännu ingen källa."
+"noSource": "Saknas: vi har ännu ingen källa.",
+"drawn": "Teckning",
+"count3": "{n} namngivna toppar i den här vyn. Avstånden räknas från den valda platsen.",
+"touch3": "Ett finger flyttar terrängen. Två fingrar zoomar, vrider och lutar den. Tryck på ett namn för att komma till toppen.",
+"mouse3": "Dra för att flytta terrängen, med höger knapp för att vrida den. Hjulet zoomar. Klicka på ett namn för att komma till toppen.",
+"no3d": "Den här webbläsaren kan inte visa 3D.",
+"a3d": "3D-vy. Piltangenterna flyttar, skift och pilar vrider och lutar, plus och minus zoomar. De namngivna topparna finns också i listan nedanför.",
+"aNorth": "Vrid norr uppåt",
+"aLeft": "Vrid åt vänster",
+"aRight": "Vrid åt höger",
+"aHome": "Tillbaka till den valda platsen"
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guidad topptur från Pescasseroli: cirka 17 km, 8–9 timmar, krävande.",
