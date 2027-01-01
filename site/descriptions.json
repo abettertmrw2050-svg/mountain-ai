@@ -12,7 +12,16 @@
 "n2942145669": {
 "it": "È il punto più alto del Marsicano, qualche metro sopra la cima da 2245 m che porta il nome del monte.",
 "article": "https://it.wikipedia.org/wiki/Monte_Marsicano",
-"source": "https://it.wikipedia.org/wiki/Monte_Marsicano"
+"source": "https://it.wikipedia.org/wiki/Monte_Marsicano",
+"origin": "Dalla Marsica, la regione storica degli antichi Marsi.",
+"history": "Nell’antichità segnava il confine tra i Marsi, i Peligni e altri popoli italici. Fino all’alto Medioevo divise la Marsica dall’Alto Sangro.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Marsicano"
+],
+"toldOf": [
+"Monte Marsicano",
+2245
+]
 },
 "n1324420110": {
 "it": "Chiude in alto la Val di Corte, che parte tra i prati, si stringe in una forra e si apre in un anfiteatro senza alberi. I boschi della valle ospitano orsi e cervi.",
@@ -463,6 +472,63 @@
 "history": "Nel VI secolo vi si rifugiarono famiglie di Aquino. L’abate Mansone di Montecassino vi fondò il castello alla fine del X secolo. Dal Cinquecento gli abitanti scesero a valle.",
 "told": [
 "https://www.italia.it/it/lazio/castrocielo/castello-di-castrum-coeli"
+]
+},
+"n8206789428": {
+"history": "Si racconta che nel Medioevo vi si esercitassero i cavalieri templari.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rotella"
+],
+"toldOf": [
+"Monte Rotella",
+2127
+]
+},
+"n1402717707": {
+"origin": "I Romani chiamavano il massiccio Fiscellus, nel Medioevo era Monte Corno. «Gran Sasso d’Italia» compare su una carta del Settecento.",
+"history": "Il 19 agosto 1573 il bolognese Francesco De Marchi, a 69 anni, lo salì in poco più di cinque ore, secondo il suo racconto. È la prima salita conosciuta.",
+"told": [
+"https://www.montagna.tv/183343/gran-sasso-ditalia/amp/",
+"https://it.wikipedia.org/wiki/Corno_Grande"
+],
+"toldOf": [
+"Corno Grande - Vetta Occidentale",
+2912
+]
+},
+"n9922156797": {
+"origin": "I Romani chiamavano il massiccio Fiscellus, nel Medioevo era Monte Corno. «Gran Sasso d’Italia» compare su una carta del Settecento.",
+"history": "Il 19 agosto 1573 il bolognese Francesco De Marchi, a 69 anni, lo salì in poco più di cinque ore, secondo il suo racconto. È la prima salita conosciuta.",
+"told": [
+"https://www.montagna.tv/183343/gran-sasso-ditalia/amp/",
+"https://it.wikipedia.org/wiki/Corno_Grande"
+],
+"toldOf": [
+"Corno Grande - Vetta Occidentale",
+2912
+]
+},
+"n1433004778": {
+"origin": "Da «termine», confine: qui passava quello tra Stato Pontificio e Regno di Napoli. Il nome si impose sugli atlanti solo nell’Ottocento.",
+"history": "Il primo rifugio del massiccio arrivò nel 1901: era stato esposto a Parigi l’anno prima. La strada del 1933-1935 aprì la montagna al turismo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Terminillo",
+"https://csc.cai.it/wp-content/uploads/2018/01/rinaldi_1.pdf"
+],
+"toldOf": [
+"Monte Terminillo",
+2217
+]
+},
+"n9813215206": {
+"origin": "Forse dall’antico nome Mons Clarius, legato a un tempio di Apollo Clario. È una tradizione, senza prove certe.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cairo",
+"https://en.wikipedia.org/wiki/Monte_Cairo"
+],
+"toldOf": [
+"Monte Cairo",
+1669
 ]
 }
 }

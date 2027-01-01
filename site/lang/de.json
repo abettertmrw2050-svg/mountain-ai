@@ -104,6 +104,7 @@
 "prominenceLow": "weniger als 100 m",
 "prominenceTop": "Der höhere Gipfel in der Nähe ist {t}, {h} m.",
 "prominenceNone": "Nicht berechnet: Die Geländedaten reichen hier nicht aus.",
+"toldOf": "Diese Texte beziehen sich auf {t}, {h} m, am selben Berg.",
 "drawn": "Zeichnung",
 "count3": "{n} Gipfel mit Namen in dieser Ansicht. Entfernungen ab dem gewählten Ort.",
 "touch3": "Ein Finger verschiebt das Gelände. Zwei Finger zoomen, drehen und neigen es. Tippe auf einen Namen, um zum Gipfel zu kommen.",

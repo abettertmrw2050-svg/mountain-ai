@@ -1,6 +1,6 @@
 # Builds what the pop-up reads from data/content.json, which is the approved content of the database. Run this first, then tools/lang.py.
 # Never edit data/content.json by hand: the next export from the database overwrites it.
-import json, os
+import json, math, os, re
 from urllib.parse import urlparse
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 KEEP = {
@@ -18,7 +18,18 @@ def slim(x, kind=''):
     return {k: slim(x[k], k) for k in KEEP[kind] if x.get(k) not in (None, '', [], {})}
 def write(name, d):
     with open(f'site/{name}', 'w') as f: json.dump(d, f, ensure_ascii=False, indent=0)
-def build(c, origins, routes):
+# Two tops share a name when only the side or the kind of top differs: "Monte Cairo (vetta ovest)" and "Monte Cairo", but not "Omo di Cairo".
+SIDE = {'monte', 'vetta', 'cima', 'anticima', 'nord', 'sud', 'est', 'ovest', 'occidentale', 'orientale', 'settentrionale', 'meridionale', 'centrale', 'principale'}
+stem = lambda name: ' '.join(w for w in re.findall(r"[^\W_]+", name.lower()) if w not in SIDE)
+def siblings(peaks, origins):
+    """Tops without a text of their own within 3 km of one that has it and with the same name: top -> the highest one that has it."""
+    out = {}; told = [p for p in peaks if p[8] in origins]; apart = lambda a, b: math.hypot(a[1] - b[1], (a[2] - b[2]) * .74) * 30.9
+    for p in peaks:
+        if p[8] in origins or len(p) > 9: continue
+        near = [q for q in told if apart(p, q) <= 3000 and stem(p[0]) and stem(p[0]) == stem(q[0])]
+        if near: out[p[8]] = max(near, key=lambda q: q[3])
+    return out
+def build(c, origins, routes, peaks):
     of = lambda kind: [i for i in c['items'] if i['kind'] == kind]
     about = {}
     for i in of('text'):
@@ -31,6 +42,7 @@ def build(c, origins, routes):
         for k in ('origin', 'history'):
             if k in o: d[k] = o[k]['it']
         d['told'] = [s['url'] for s in o['sources']]
+    for p, q in siblings(peaks, origins).items(): d = about.setdefault(p, {}); d.update({k: about[q[8]][k] for k in ('origin', 'history', 'told') if k in about[q[8]]}, toldOf=[q[0], q[3]])
     trails = {}
     at = lambda p: trails.setdefault(p, {'trails': [], 'huts': [], 'activities': [], 'access': []})
     for i in of('trail'): at(i['peak'])['trails'].append({**i['body'], 'restrictions': []})
@@ -50,7 +62,7 @@ def build(c, origins, routes):
             if hit: hit[0]['restrictions'].append(x)        # a trail that is not published has nowhere to show it
     return about, {k: slim(v) for k, v in trails.items()}
 if __name__ == '__main__':
-    about, trails = build(json.load(open('data/content.json')), json.load(open('data/origins.json')), json.load(open('data/activities.json')))
+    about, trails = build(json.load(open('data/content.json')), json.load(open('data/origins.json')), json.load(open('data/activities.json')), json.load(open('site/peaks.json')))
     write('descriptions.json', about); write('trails.json', trails)
     # The peaks the editor page can choose from, one per line.
     with open('editor/peaks.txt', 'w') as f: f.write('\n' + ''.join(f'{p[8]}\t{p[0]}\t{p[3]}\n' for p in json.load(open('site/peaks.json'))))
