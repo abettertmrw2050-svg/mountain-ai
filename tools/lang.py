@@ -3,6 +3,7 @@
 import json, os, re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 TEXTS = [i['body']['text'] for i in json.load(open('data/content.json'))['items'] if 'text' in i['body']]
+TEXTS += [o[k] for o in json.load(open('data/origins.json')).values() for k in ('origin', 'history') if k in o]      # name and history of a peak
 K = 'letters points facts count approx find town peak coords none hint outside tap blind start part ridges fail dead real tall shut article source summit close closeNote huts hutNote limits src up park grade acts check only stand inview how data app mine locating noloc deny exact lang behind allyear booking spring winter aFind aPano aTall aOut aIn aMap aMapIn aMapOut near main place'.split()
 G = ['T', 'E', 'EE', 'EEA']
 UI = {
@@ -25,13 +26,21 @@ UI3 = {
 'de': ['Zeichnung', '{n} Gipfel mit Namen in dieser Ansicht. Entfernungen ab dem gewählten Ort.', 'Ein Finger verschiebt das Gelände. Zwei Finger zoomen, drehen und neigen es. Tippe auf einen Namen, um zum Gipfel zu kommen.', 'Ziehe, um das Gelände zu verschieben, mit der rechten Taste, um es zu drehen. Das Mausrad zoomt. Klicke auf einen Namen, um zum Gipfel zu kommen.', 'Dieser Browser kann kein 3D anzeigen.', '3D-Ansicht. Pfeiltasten verschieben, Umschalt und Pfeiltasten drehen und neigen, Plus und Minus zoomen. Die Gipfel mit Namen stehen auch in der Liste unten.', 'Norden nach oben', 'Nach links drehen', 'Nach rechts drehen', 'Zurück zum gewählten Ort'],
 'sv': ['Teckning', '{n} namngivna toppar i den här vyn. Avstånden räknas från den valda platsen.', 'Ett finger flyttar terrängen. Två fingrar zoomar, vrider och lutar den. Tryck på ett namn för att komma till toppen.', 'Dra för att flytta terrängen, med höger knapp för att vrida den. Hjulet zoomar. Klicka på ett namn för att komma till toppen.', 'Den här webbläsaren kan inte visa 3D.', '3D-vy. Piltangenterna flyttar, skift och pilar vrider och lutar, plus och minus zoomar. De namngivna topparna finns också i listan nedanför.', 'Vrid norr uppåt', 'Vrid åt vänster', 'Vrid åt höger', 'Tillbaka till den valda platsen'],
 }
+CARD = {c: dict(zip(['facts2', 'town', 'towns', 'rank', 'rankWhy', 'prominence', 'prominenceWhy', 'position', 'origin', 'history'], row)) for c, row in {
+    'it': ['Dati', 'Comune della cima', 'Comuni, la cima è sul confine', 'Percentile di altezza', 'Su 100 cime italiane, circa {n} sono più basse. Calcolato su {t} cime con nome e quota su OpenStreetMap.', 'Prominenza', 'Quanto bisogna scendere, al minimo, per raggiungere un monte più alto.', 'Coordinate', 'Origine del nome', 'Storia'],
+    'en': ['Facts', 'Municipality of the summit', 'Municipalities, the summit is on the border', 'Height percentile', 'Of 100 Italian peaks, about {n} are lower. Worked out from {t} peaks with a name and a height on OpenStreetMap.', 'Prominence', 'The least you have to descend to reach a higher mountain.', 'Coordinates', 'Origin of the name', 'History'],
+    'fr': ['Données', 'Commune du sommet', 'Communes, le sommet est sur la limite', 'Percentile d’altitude', 'Sur 100 sommets italiens, environ {n} sont plus bas. Calculé sur {t} sommets ayant un nom et une altitude sur OpenStreetMap.', 'Proéminence', 'Le minimum à descendre pour atteindre une montagne plus haute.', 'Coordonnées', 'Origine du nom', 'Histoire'],
+    'es': ['Datos', 'Municipio de la cima', 'Municipios, la cima está en el límite', 'Percentil de altura', 'De 100 cimas italianas, unas {n} son más bajas. Calculado con {t} cimas con nombre y altura en OpenStreetMap.', 'Prominencia', 'Lo mínimo que hay que bajar para llegar a un monte más alto.', 'Coordenadas', 'Origen del nombre', 'Historia'],
+    'de': ['Daten', 'Gemeinde am Gipfel', 'Gemeinden, der Gipfel liegt auf der Grenze', 'Höhenperzentil', 'Von 100 italienischen Gipfeln sind etwa {n} niedriger. Berechnet aus {t} Gipfeln mit Name und Höhe in OpenStreetMap.', 'Schartenhöhe', 'So weit muss man mindestens absteigen, um einen höheren Berg zu erreichen.', 'Koordinaten', 'Herkunft des Namens', 'Geschichte'],
+    'sv': ['Fakta', 'Kommun vid toppen', 'Kommuner, toppen ligger på gränsen', 'Höjdpercentil', 'Av 100 italienska toppar är ungefär {n} lägre. Beräknat på {t} toppar med namn och höjd i OpenStreetMap.', 'Primärfaktor', 'Så långt måste man minst gå ned för att nå ett högre berg.', 'Koordinater', 'Namnets ursprung', 'Historia'],
+}.items()}
 num = lambda s: sorted(re.findall(r'\d+', re.sub(r'(?<=\d),(?=\d{3})', '', s)))
 for c, row in UI.items():
     assert len(row) == len(K), (c, len(row), len(K))
-    ui = dict(zip(K, row)); ui['grade'] = dict(zip(G, ui['grade'])); ui['camera'] = CAMERA[c]; ui['recheck'] = RECHECK[c]
+    ui = dict(zip(K, row)); ui['grade'] = dict(zip(G, ui['grade'])); ui['camera'] = CAMERA[c]; ui['recheck'] = RECHECK[c]; ui.update(CARD[c])
     assert len(UI3[c]) == len(K3), c
     for k, v in ui.items():
-        a = UI['it'][K.index(k)] if k in K else ''
+        a = UI['it'][K.index(k)] if k in K else CARD['it'].get(k, '')
         if isinstance(a, str): assert set(re.findall(r'\{\w\}', a)) == set(re.findall(r'\{\w\}', v)), (c, k)
     assert '{n}' in UI3[c][1], c; ui.update(zip(K3, UI3[c]))
     text = {}

@@ -14,6 +14,9 @@ const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', t); }
     'sensors.html': p => p.waitForSelector('button')
   };
   await Promise.all(Object.entries(pages).map(async ([u, ready]) => { const p = await open(u); let done = true; await ready(p).catch(e => { done = false; }); say(done && !p.errs.length && !await wide(p), `${u} opens, fits a phone, no errors ${p.errs.join(' ; ')}`); await p.context().close(); }));
+  { const p = await open('panorama.html#41.71800,13.61300,140'); await p.waitForFunction(() => document.querySelectorAll('#list button').length > 0, null, { timeout: 60000 }).catch(() => {});
+    await p.evaluate(() => { const b = [...document.querySelectorAll('#list button')].find(b => b.querySelector('b').textContent === 'Monte Cairo'); if (b) b.click(); }); await p.waitForSelector('#more dl', { timeout: 10000 }).catch(() => {});
+    const t = await p.textContent('#more'); say(/Terelle \(Frosinone, Lazio\)/.test(t) && /\d\d\/100/.test(t) && /Origine del nome/.test(t) && !await wide(p) && !p.errs.length, `a card gives municipality, height percentile and origin of the name ${p.errs.join(' ; ')}`); await p.context().close(); }
   // The 3D view: opens from the switch, follows fingers, opens the card of a tapped name, moves to another place and goes back to the drawing.
   { const p = await open('panorama.html'), cdp = await p.context().newCDPSession(p), listed = () => p.waitForFunction(() => document.getElementById('wait').hidden && document.querySelectorAll('#list button').length > 0, null, { timeout: 30000 }); await listed();
     await p.evaluate(() => { const R = window.Relief3D, o = R.prototype.open; R.prototype.open = function (...a) { window.VIEW = this; return o.apply(this, a); }; }); await p.click('#solid');

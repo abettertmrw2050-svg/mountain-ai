@@ -2,7 +2,12 @@
 "n26863897": {
 "it": "Domina la conca di Pescasseroli e Opi. Negli anni Settanta WWF e CAI fermarono un progetto di impianti di risalita, e nel 1976 il Parco si allargò fino a comprenderlo.",
 "article": "https://it.wikipedia.org/wiki/Monte_Marsicano",
-"source": "https://it.wikipedia.org/wiki/Monte_Marsicano ; https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/ ; https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf"
+"source": "https://it.wikipedia.org/wiki/Monte_Marsicano ; https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/ ; https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf",
+"origin": "Dalla Marsica, la regione storica degli antichi Marsi.",
+"history": "Nell’antichità segnava il confine tra i Marsi, i Peligni e altri popoli italici. Fino all’alto Medioevo divise la Marsica dall’Alto Sangro.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Marsicano"
+]
 },
 "n2942145669": {
 "it": "È il punto più alto del Marsicano, qualche metro sopra la cima da 2245 m che porta il nome del monte.",
@@ -61,7 +66,11 @@
 },
 "n2365956252": {
 "it": "Qui si incontrano Abruzzo, Lazio e Molise. Dal vicino Passo dei Monaci si andava dall’abbazia di Montecassino a quella di San Vincenzo al Volturno. Nelle giornate limpide si vede il Vesuvio.",
-"source": "https://www.montagna.tv/251341/la-meta-una-vetta-per-tre-regioni-e-per-esperti/amp/ ; https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/"
+"source": "https://www.montagna.tv/251341/la-meta-una-vetta-per-tre-regioni-e-per-esperti/amp/ ; https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+"history": "Il Passo dei Monaci, ai suoi piedi, era già usato da Sanniti e Romani. Sul lato abruzzese restano i ruderi di un fortino dell’Ottocento, costruito contro il brigantaggio.",
+"told": [
+"https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/"
+]
 },
 "n1327345091": {
 "it": "Una delle cime sopra la Camosciara, l’anfiteatro di calcare e dolomia che prende il nome dai camosci.",
@@ -104,7 +113,11 @@
 "n26863954": {
 "it": "Sovrasta l’altopiano delle Cinquemiglia. In vetta ci sono una croce e un monumento agli alpini del 1986.",
 "article": "https://it.wikipedia.org/wiki/Monte_Rotella",
-"source": "https://it.wikipedia.org/wiki/Monte_Rotella"
+"source": "https://it.wikipedia.org/wiki/Monte_Rotella",
+"history": "Si racconta che nel Medioevo vi si esercitassero i cavalieri templari.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rotella"
+]
 },
 "n2924714805": {
 "it": "Sotto la cima c’è la Val Cervara, una delle faggete più antiche d’Europa e patrimonio UNESCO. Alcuni faggi hanno più di 500 anni.",
@@ -176,7 +189,11 @@
 },
 "n3350656923": {
 "it": "Il 31 marzo 1944 gli alpini del battaglione Piemonte lo occuparono salendo di notte, al buio, e arrivarono in cima verso le sei del mattino.",
-"source": "https://italy.liberationroute.com/pois/1206/battle-of-monte-marrone ; https://it.wikipedia.org/wiki/Mainarde"
+"source": "https://italy.liberationroute.com/pois/1206/battle-of-monte-marrone ; https://it.wikipedia.org/wiki/Mainarde",
+"history": "Dopo che gli alpini lo presero, i tedeschi attaccarono il 3 e il 10 aprile 1944, ma gli italiani tennero la cima.",
+"told": [
+"https://en.wikipedia.org/wiki/Battle_of_Monte_Marrone"
+]
 },
 "n7454314581": {
 "it": "È la montagna degli impianti da sci di Pescasseroli, a ovest del paese.",
@@ -193,5 +210,200 @@
 "n3377735593": {
 "it": "È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.",
 "source": "https://www.terremarsicane.it/atlante-marsica/itinerari-escursione-al-monte-turchio/"
+},
+"n2285409838": {
+"origin": "Forse dall’antico nome Mons Clarius, legato a un tempio di Apollo Clario. È una tradizione, senza prove certe.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cairo",
+"https://en.wikipedia.org/wiki/Monte_Cairo"
+]
+},
+"n9922548051": {
+"origin": "I Romani chiamavano il massiccio Fiscellus, nel Medioevo era Monte Corno. «Gran Sasso d’Italia» compare su una carta del Settecento.",
+"history": "Il 19 agosto 1573 il bolognese Francesco De Marchi, a 69 anni, lo salì in poco più di cinque ore, secondo il suo racconto. È la prima salita conosciuta.",
+"told": [
+"https://www.montagna.tv/183343/gran-sasso-ditalia/amp/",
+"https://it.wikipedia.org/wiki/Corno_Grande"
+]
+},
+"n1402717713": {
+"history": "Il primo a salirla fu il marchese teramano Orazio Delfico, il 30 luglio 1794. Ne misurò anche l’altezza.",
+"told": [
+"https://www.montagna.tv/183343/gran-sasso-ditalia/amp/"
+]
+},
+"n2418689130": {
+"history": "La prima salita è attribuita a Enrico Abbate e alla guida Giovanni Acitelli, l’8 settembre 1887. Forse il geologo Antonio Orsini ci arrivò già nel 1840, ma mancano prove certe.",
+"told": [
+"https://www.montagna.tv/132972/il-mistero-del-corno-piccolo-di-stefano-ardito/amp/"
+]
+},
+"n1321728571": {
+"history": "La parete nord, detta «l’Eiger dell’Appennino», fu salita per la prima volta il 20 settembre 1934 da Bruno Marsilii e Antonio Panza, di Pietracamela.",
+"told": [
+"https://www.montagna.tv/241139/storia-dellalpinismo-anno-1934/amp/",
+"https://www.montagna.tv/183343/gran-sasso-ditalia/amp/"
+]
+},
+"n26863786": {
+"origin": "In una bolla papale del XIII secolo è «Mons Malus», monte cattivo, per la sua asprezza. Da lì il nome di oggi.",
+"history": "Nel 1890 il Club Alpino Italiano ebbe la vetta in dono e vi costruì un rifugio, distrutto nella Seconda guerra mondiale. Il bivacco rosso di oggi è del 1982.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Amaro_(Maiella)",
+"https://en.wikipedia.org/wiki/Monte_Amaro"
+]
+},
+"n26863998": {
+"origin": "Incerta. Un’ipotesi lo lega a due parole dei Marsi, «vel» e «inu», per sorgenti, fiumi o laghi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Velino",
+"https://pescararacconta.it/monte-velino-storia-natura-e-sentieri-della-grande-vetta-della-marsica/"
+]
+},
+"n26864002": {
+"origin": "Dal latino «victor», vincitore: supera tutti gli altri Monti Sibillini.",
+"history": "Una leggenda dice che il corpo di Ponzio Pilato finì nel lago di Pilato, sotto la cima.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Vettore"
+]
+},
+"n26863987": {
+"origin": "Da «termine», confine: qui passava quello tra Stato Pontificio e Regno di Napoli. Il nome si impose sugli atlanti solo nell’Ottocento.",
+"history": "Il primo rifugio del massiccio arrivò nel 1901: era stato esposto a Parigi l’anno prima. La strada del 1933-1935 aprì la montagna al turismo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Terminillo",
+"https://csc.cai.it/wp-content/uploads/2018/01/rinaldi_1.pdf"
+]
+},
+"n6135166710": {
+"origin": "Discussa. Forse dal latino «ad meata», alle sorgenti, oppure da Tinia, dio degli Etruschi.",
+"history": "Nel 1897 nacque la miniera di Abbadia San Salvatore, una delle più importanti al mondo per il mercurio. La croce in vetta è del 1910.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Amiata"
+]
+},
+"n1340939255": {
+"origin": "Probabilmente da Soranus, il dio a cui i Falisci avevano consacrato il monte.",
+"history": "Nel 1937 iniziò lo scavo di gallerie per proteggere il governo. Nella guerra le usò il comando tedesco di Kesselring, nella Guerra fredda una parte diventò un rifugio antiatomico.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Soratte",
+"https://en.wikipedia.org/wiki/Monte_Soratte",
+"https://www.geopop.it/alle-porte-di-roma-il-tunnel-antiatomico-usato-fino-alla-guerra-fredda-storia-del-bunker-del-monte-soratte/"
+]
+},
+"n519870345": {
+"origin": "I Romani lo chiamavano Mons Circeius. La tradizione lo lega a Circe, la maga dell’Odissea.",
+"history": "Nel 1939 nella Grotta Guattari si trovò un cranio di Neanderthal. Nel 2021 sono stati annunciati i resti di altri nove individui.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Circeo",
+"https://en.wikipedia.org/wiki/Mount_Circeo",
+"https://cultura.gov.it/luogo/grotta-guattari"
+]
+},
+"n262471892": {
+"origin": "Da Cabum, antica città latina dove oggi c’è Rocca di Papa. Per i Romani era il Mons Albanus.",
+"history": "Ogni anno i popoli latini salivano al tempio di Giove sulla cima, lungo la Via Sacra. Poi vi sorsero un convento, un albergo e le antenne militari.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cavo",
+"https://www.italia.it/it/lazio/rocca-di-papa/via-sacra"
+]
+},
+"n830265233": {
+"origin": "L’ipotesi più diffusa è il greco «kòmaros», corbezzolo: il monte dei corbezzoli.",
+"history": "Ci vivevano già cacciatori del Paleolitico. Nel Medioevo arrivarono eremiti e benedettini, e dal 1561 al 1864 i camaldolesi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Conero"
+]
+},
+"n1079805588": {
+"history": "Secondo alcuni è il «Cacume» che Dante nomina nel quarto canto del Purgatorio. Altri leggono il verso in modo diverso.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cacume"
+]
+},
+"n26863979": {
+"history": "San Francesco si ritirava a pregare con i compagni nell’Eremo delle Carceri, sulle sue pendici. Anche Dante ricorda il monte nella Commedia.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Subasio"
+]
+},
+"n650171997": {
+"origin": "Da una chiesa che stava in cima, «Sancti Ianuarii in cima montis». Resta il dubbio se ricordi San Gennaro o il dio Giano.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Gennaro"
+]
+},
+"n26863815": {
+"history": "Ai suoi piedi c’è l’eremo di Fonte Avellana, del X secolo, ricordato da Dante. La croce in vetta è del 1901: il vento l’ha abbattuta e fu rialzata l’ultima volta nel 1963.",
+"told": [
+"https://www.montagna.tv/258624/sullappennino-marchigiano-dalleremo-di-fonte-avellana-al-monte-catria/",
+"https://it.wikipedia.org/wiki/Monte_Catria"
+]
+},
+"n818766664": {
+"origin": "Dalla Sibilla Appenninica, la profetessa che la leggenda fa vivere in una grotta vicino alla cima. Da qui il nome di tutti i Monti Sibillini.",
+"history": "Nel 1420 il francese Antoine de la Sale salì in cima e descrisse la grotta. L’ingresso è crollato per l’uso di esplosivi e non è più accessibile.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sibilla",
+"https://www.montagna.tv/226364/sibilla-e-priora-le-regine-dei-monti-sibillini/amp/"
+]
+},
+"n479302330": {
+"history": "Nel 1838 una donna al pascolo trovò per caso una statuetta di bronzo vicino al Lago degli Idoli. Gli scavi portarono alla luce molti reperti etruschi, oggi in parte al Louvre e al British Museum.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Falterona"
+]
+},
+"n26863910": {
+"origin": "Probabilmente dalle nubi nere che spesso coprono la cima. Una tradizione lo lega invece al console Claudio Nerone, che combatté sul Metauro.",
+"history": "Nella Grotta delle Nottole gli scavi hanno trovato tracce umane tra il 2300 e il 1200 avanti Cristo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Nerone"
+]
+},
+"n1129651346": {
+"origin": "Sembra derivare da Quinto Fabio Labeone, generale e console romano.",
+"history": "La torre in vetta è legata a Davide Lazzaretti, il predicatore dell’Amiata dell’Ottocento.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Labbro"
+]
+},
+"n26863936": {
+"origin": "La leggenda parla di un principe pisano fuggito in Garfagnana, morto e sepolto qui. Un nome più antico sarebbe Pizzo della Caranca.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pisanino"
+]
+},
+"n3140315349": {
+"origin": "Da «Pietrapana», cioè «Petrae Apuanae», i monti degli Apuani, antico popolo ligure.",
+"history": "Dante la nomina nell’Inferno come «Pietrapana». La ricordano anche Boccaccio, Ariosto, Pascoli e D’Annunzio.",
+"told": [
+"https://it.wikipedia.org/wiki/Pania_della_Croce"
+]
+},
+"n665658985": {
+"origin": "Dall’oratorio costruito in cima nel Medioevo da Meco del Sacco. Prima si chiamava Monte Nero, forse per i boschi fitti, e poi Polesio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_dell'Ascensione"
+]
+},
+"n3755582364": {
+"history": "In cima c’era un grande villaggio della tarda età del bronzo. Per i Romani la Silva Ciminia, la foresta intorno, era sacra e invalicabile.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cimino"
+]
+},
+"n4993231784": {
+"history": "Restano le grandi mura di un abitato italico del V-IV secolo avanti Cristo, identificato con l’antica Pallanum.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pallano"
+]
+},
+"n4311950317": {
+"origin": "Da Casinum, la città romana ai piedi del monte.",
+"history": "San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.",
+"told": [
+"https://en.wikipedia.org/wiki/Monte_Cassino"
+]
 }
 }
