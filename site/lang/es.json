@@ -96,7 +96,7 @@
 "rankWhy": "De 100 cimas italianas de {h} m o más, unas {n} son más bajas. Calculado con {t} cimas con nombre y altura en OpenStreetMap.",
 "rankLow": "No calculado: solo se comparan las cimas de {h} m o más.",
 "prominence": "Prominencia",
-"prominenceWhy": "Lo mínimo que hay que bajar para llegar a un monte más alto.",
+"prominenceWhy": "Indica cuánto destaca el monte sobre sus vecinos: son los metros que hay que bajar, como mínimo, antes de subir a una cima más alta. Si son muchos, el monte está bien aislado. Si son pocos, es una cima secundaria de la misma cresta.",
 "position": "Coordenadas",
 "origin": "Origen del nombre",
 "history": "Historia",

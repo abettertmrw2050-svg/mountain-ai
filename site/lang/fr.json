@@ -96,7 +96,7 @@
 "rankWhy": "Sur 100 sommets italiens de {h} m ou plus, environ {n} sont plus bas. Calculé sur {t} sommets ayant un nom et une altitude sur OpenStreetMap.",
 "rankLow": "Non calculé : seuls les sommets de {h} m ou plus sont comparés.",
 "prominence": "Proéminence",
-"prominenceWhy": "Le minimum à descendre pour atteindre une montagne plus haute.",
+"prominenceWhy": "Elle dit combien la montagne se détache de ses voisines : ce sont les mètres à descendre, au minimum, avant de remonter vers un sommet plus haut. Si elle est grande, la montagne est bien isolée. Si elle est faible, c’est un sommet secondaire de la même crête.",
 "position": "Coordonnées",
 "origin": "Origine du nom",
 "history": "Histoire",

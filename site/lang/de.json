@@ -96,7 +96,7 @@
 "rankWhy": "Von 100 italienischen Gipfeln ab {h} m sind etwa {n} niedriger. Berechnet aus {t} Gipfeln mit Name und Höhe in OpenStreetMap.",
 "rankLow": "Nicht berechnet: Verglichen werden nur Gipfel ab {h} m.",
 "prominence": "Schartenhöhe",
-"prominenceWhy": "So weit muss man mindestens absteigen, um einen höheren Berg zu erreichen.",
+"prominenceWhy": "Sie zeigt, wie deutlich sich der Berg von seinen Nachbarn abhebt: So viele Meter muss man mindestens absteigen, bevor es zu einem höheren Gipfel hinaufgeht. Ist sie groß, steht der Berg für sich. Ist sie klein, ist er ein Nebengipfel desselben Grats.",
 "position": "Koordinaten",
 "origin": "Herkunft des Namens",
 "history": "Geschichte",

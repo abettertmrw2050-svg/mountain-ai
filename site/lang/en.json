@@ -96,7 +96,7 @@
 "rankWhy": "Of 100 Italian peaks of {h} m or more, about {n} are lower. Worked out from {t} peaks with a name and a height on OpenStreetMap.",
 "rankLow": "Not worked out: only peaks of {h} m or more are compared.",
 "prominence": "Prominence",
-"prominenceWhy": "The least you have to descend to reach a higher mountain.",
+"prominenceWhy": "It tells how far the mountain stands out from its neighbours: the least you have to descend before climbing to a higher peak. If it is large, the mountain stands well apart. If it is small, it is a minor top on the same ridge.",
 "position": "Coordinates",
 "origin": "Origin of the name",
 "history": "History",

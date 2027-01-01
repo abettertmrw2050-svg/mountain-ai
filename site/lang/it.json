@@ -96,7 +96,7 @@
 "rankWhy": "Su 100 cime italiane da {h} m in su, circa {n} sono più basse. Calcolato su {t} cime con nome e quota su OpenStreetMap.",
 "rankLow": "Non calcolato: il confronto è solo tra le cime da {h} m in su.",
 "prominence": "Prominenza",
-"prominenceWhy": "Quanto bisogna scendere, al minimo, per raggiungere un monte più alto.",
+"prominenceWhy": "Dice quanto il monte si stacca da quelli vicini: sono i metri da scendere, come minimo, prima di risalire verso una cima più alta. Se sono tanti, il monte è ben isolato. Se sono pochi, è una cima secondaria della stessa cresta.",
 "position": "Coordinate",
 "origin": "Origine del nome",
 "history": "Storia",
