@@ -33,7 +33,10 @@ h1{font-weight:700;font-size:32px;line-height:1.1;margin:0;flex:1 1 260px;color:
 canvas{display:block;width:100%;height:100%}
 #pano{touch-action:pan-y;cursor:grab}
 #tools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
-#tools button,#zoom button{min-width:44px;border:0;border-radius:var(--radius);background:var(--bg);color:var(--green);font-weight:700;padding:0 12px}
+#relief,#relief canvas{position:absolute;inset:0}#relief canvas+canvas{touch-action:none;cursor:grab}
+#mode{position:absolute;right:12px;bottom:12px;display:flex}#mode button[aria-pressed=true]{background:var(--fill);color:#fff}
+#around{position:absolute;right:12px;top:12px;display:grid;gap:6px}#around svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2}
+#tools button,#zoom button,#mode button,#around button{min-width:44px;border:0;border-radius:var(--radius);background:var(--bg);color:var(--green);font-weight:700;padding:0 12px}
 #wait{position:absolute;left:0;right:0;bottom:0;padding:12px max(16px,2vw) 14px;background:var(--bg);font-weight:600}
 #wait i{display:block;height:4px;margin-top:8px;background:light-dark(#105A61,#F5E85A);width:0}
 #sel{margin:0;padding:12px max(16px,2vw);background:var(--mist);min-height:50px}
@@ -74,6 +77,14 @@ footer{padding:12px max(16px,2vw) 28px;color:var(--soft);font-size:15px}footer p
 </header>
 <div id="view">
   <canvas id="pano" tabindex="0" role="img" data-a="aPano"></canvas>
+  <div id="relief" hidden></div>
+  <div id="around" hidden>
+    <button id="north" data-a="aNorth"><svg viewBox="0 0 24 24"><path d="M12 2 17 12H7Z" fill="currentColor"/><path d="M7 12h10l-5 10Z"/></svg></button>
+    <button id="left" data-a="aLeft"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10A7.5 7.5 0 1 1 5 14"/></svg></button>
+    <button id="right" data-a="aRight"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.500 10A7.500 7.500 0 1 0 19 14"/></svg></button>
+    <button id="home" data-a="aHome"><svg viewBox="0 0 24 24"><path d="M12 21C8 16 6 13 6 9.500a6 6 0 0 1 12 0C18 13 16 16 12 21Z"/><circle cx="12" cy="9.500" r="1.800" fill="currentColor"/></svg></button>
+  </div>
+  <div id="mode" hidden><button id="flat" data-t="drawn" aria-pressed="true"></button><button id="solid" aria-pressed="false">3D</button></div>
   <div id="tools">
     <button id="tall" data-a="aTall"></button>
     <button id="out" data-a="aOut">−</button><button id="in" data-a="aIn">+</button>
@@ -99,6 +110,7 @@ footer{padding:12px max(16px,2vw) 28px;color:var(--soft);font-size:15px}footer p
   <p><span data-t="data"></span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>. <span lang="en">Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme do not incur any liability for any use of the Copernicus WorldDEM-30.</span></p>
 </footer>
 <script src="engine.js"></script>
+<script src="relief3d.js"></script>
 <script src="card.js"></script>
 <script src="app.js"></script>
 </body>

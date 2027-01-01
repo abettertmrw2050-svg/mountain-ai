@@ -5,7 +5,7 @@ A web app that recognises mountains through a phone's camera and shows their nam
 | Page | What it does |
 | --- | --- |
 | `/` | The start page, then the camera view: names appear when the ridge is recognised. After 5 seconds without a match it asks the person to draw the ridge |
-| `/panorama` | Drawn panorama from any place, with a card for each peak |
+| `/panorama` | Panorama from any place, drawn or in 3D, with a card for each peak. `/panorama#3d` opens the 3D view |
 | `/foto` | Names the mountains in a photo already taken. The place comes from the photo, or is set by hand on a map with roads, paths and buildings |
 | `/photo` | Test page: recognition on a saved photo |
 | `/sensors` | Test page: accuracy of the phone's motion sensors |
@@ -53,14 +53,14 @@ GitHub stops the nightly job after 60 days without a change in the repository. S
 - **Recognition:** at least 11 of 16 sample photos are recognised, and no wrong place or direction is ever confirmed.
 - **Drawing:** when the app can't read the ridge, a person draws it with a finger, in one stroke or several, and can trace a wrong stretch again. At least 38 of 64 imitated drawings on the sample photos lead to a match, and none to a wrong place or direction.
 - **Lens:** some phones give a web page their extra-wide lens. Pictures painted from the terrain, seen with lenses of 60 to 105 degrees, are recognised, and none at a wrong place or direction.
-- **Pages:** every page opens without errors, and the camera page works on a simulated phone, picks the phone's main camera and says so when the hills are too close to tell.
+- **Pages:** every page opens without errors, the 3D view follows fingers and opens the card of a tapped name, and the camera page works on a simulated phone, picks the phone's main camera and says so when the hills are too close to tell.
 - **Photo already taken:** the place is read from the file or set by hand, a wrong place gives no names, and nothing is sent to another site.
 
 Do not lower a limit to get a release out. To go back to an earlier version, run the workflow "Checks and release" by hand with the earlier tag. Releases go to Cloudflare and need the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs the template "Edit Cloudflare Workers" plus the permission D1 Edit.
 
 ## Not proven yet
 
-Where the map has no name for a hill, the app uses the name of the village, hamlet or locality on it, and the card says so. These names were matched by distance to the top, not checked one by one. A municipality is the one the summit lies in on OpenStreetMap, or all of them within 60 m. A prominence worked out from the terrain can be wrong for a few peaks. Most origins and histories rest on Wikipedia alone. Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only. Android removes the position from photos picked in the gallery; whether the Files app keeps it has not been tried on a real phone.
+Where the map has no name for a hill, the app uses the name of the village, hamlet or locality on it, and the card says so. These names were matched by distance to the top, not checked one by one. A municipality is the one the summit lies in on OpenStreetMap, or all of them within 60 m. A prominence worked out from the terrain can be wrong for a few peaks. Most origins and histories rest on Wikipedia alone. Access limits come from press reports and the park has not confirmed them. No native speaker has checked the translations. The 3D view has run on a computer only, so its speed on a phone is not known, and its colours show the shape of the land, not what grows on it: green is what rises well above the lowest ground within about 3 km, so high plains turn grey too. Recognition is confirmed on site for one photo only, and no iPhone has been tested. The drawn ridge has matched imitated drawings only. Android removes the position from photos picked in the gallery; whether the Files app keeps it has not been tried on a real phone.
 
 ## Licences
 

@@ -76,6 +76,7 @@ function strokes(r, W, ppd, up, y0, C) {
   pc.strokeStyle = `rgba(${C.line[0]},.92)`; pc.lineWidth = 2 * r; pc.beginPath(); run(0, V.lines.sky); pc.stroke();
 }
 function draw() {
+  if (three) { if (V) three.draw(moving); return; }
   const r = size(pano, rough ? 2 : 3), W = pano.width, H = pano.height, C = dark() ? NIGHT : DAY, ppd = W / fov, up = ppd * stretch;
   const sky = pc.createLinearGradient(0, 0, 0, H * .8); sky.addColorStop(0, C.sky[0]); sky.addColorStop(1, C.sky[1]);
   pc.fillStyle = sky; pc.fillRect(0, 0, W, H);
@@ -173,7 +174,7 @@ function drawMap() {
   for (const g of index.pilot) g.forEach(([lo, la], i) => { const [x, y] = toMap(la, lo, r); i ? mc.lineTo(x, y) : mc.moveTo(x, y); });
   mc.fillStyle = D ? 'rgba(12,23,18,.6)' : 'rgba(255,255,255,.62)'; mc.fill('evenodd');
   if (spot) {
-    const [x, y] = toMap(spot.lat, spot.lon, r), a = (face - fov / 2 - 90) * E.RAD, b = (face + fov / 2 - 90) * E.RAD, R = Math.max(70 * r, z * .45);
+    const from = three && three.ready && three.eye ? three.place(three.eye.x, three.eye.z) : spot, [x, y] = toMap(from.lat, from.lon, r), a = (face - fov / 2 - 90) * E.RAD, b = (face + fov / 2 - 90) * E.RAD, R = Math.max(70 * r, z * .45);
     mc.fillStyle = 'rgba(245,232,90,.5)'; mc.beginPath(); mc.moveTo(x, y); mc.arc(x, y, R, a, b); mc.fill();
   }
   const used = [], ink = D ? '#EEF3EE' : '#2F352C', halo = D ? '#0C1712' : '#fff';
@@ -195,13 +196,14 @@ function drawMap() {
 const inPilot = (la, lo) => { let c = false; for (const g of index.pilot) for (let i = 0, j = g.length - 1; i < g.length; j = i++) if ((g[i][1] > la) !== (g[j][1] > la) && lo < (g[j][0] - g[i][0]) * (la - g[i][1]) / (g[j][1] - g[i][1]) + g[i][0]) c = !c; return c; };
 
 /* ---------- text around the pictures ---------- */
-let queued = false;
-function refresh() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; draw(); drawMap(); listing(); }); }
+let queued = false, still = 0;
+// While the 3D view moves, the map and the list follow five times a second, to leave the time to the picture.
+function refresh() { if (queued) return; queued = true; requestAnimationFrame(t => { queued = false; draw(); if (three && moving && t - still < 200) return; still = t; drawMap(); listing(); }); }
 let listKey = '';
 function listing() {
-  if (!V) return;
-  const inView = vis.filter(p => Math.abs(wrap(p.bearing - face)) < fov / 2).sort((a, b) => b.size - a.size);
-  $('count').textContent = fill(L.count, { n: inView.length, m: vis.length, p: facing(face) });
+  if (!V || (three && !three.ready)) return;
+  const inView = three ? three.names.map(n => asPeak(n.p)).sort((a, b) => a.distance - b.distance) : vis.filter(p => Math.abs(wrap(p.bearing - face)) < fov / 2).sort((a, b) => b.size - a.size);
+  $('count').textContent = three ? fill(L.count3, { n: inView.length }) : fill(L.count, { n: inView.length, m: vis.length, p: facing(face) });
   const top = inView.slice(0, 60), key = top.map(p => p.name + p.lat).join() + (sel ? sel.name + sel.lat : ''); if (key === listKey) return; listKey = key;
   $('list').replaceChildren(...top.map(p => {
     const b = document.createElement('button'); b.className = (p === sel ? 'on ' : '') + (rich(p) ? 'more' : '');
@@ -212,21 +214,58 @@ function listing() {
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const link = (text, url) => { if (!/^https:\/\//.test(url || '')) return make('span', text); const a = make('a', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
 function choose(p, turn) {
-  sel = p; if (p && turn && Math.abs(wrap(p.bearing - face)) > fov * .35) face = p.bearing;
-  $('sel').textContent = vis.length ? L.tap : L.blind;
-  $('peak').hidden = !p; if (p) { card(p); $('peak').focus({ preventScroll: true }); } refresh();
+  sel = p; if (!three && p && turn && Math.abs(wrap(p.bearing - face)) > fov * .35) face = p.bearing;
+  $('sel').textContent = advice();
+  $('peak').hidden = !p; if (p) { card(p); $('peak').focus({ preventScroll: true }); } if (three && p && turn) three.visit(p); else if (three && !p) three.uncover(); refresh();
 }
+// The line under the picture says what can be done there.
+const advice = () => three ? (matchMedia('(pointer: coarse)').matches ? L.touch3 : L.mouse3) : vis.length ? L.tap : L.blind;
 function card(p) {
   $('pName').textContent = p.name;
   $('pFacts').textContent = fill(L.facts, { h: height(p), d: km(p.distance), p: facing(p.bearing) });
   window.Card($('more'), p, { L, text, code, about, trails });
 }
 
+/* ---------- drawing or 3D ---------- */
+let scene = null, three = null, moving = false;         // scene: the 3D view once it was opened; three: the same while it is on screen
+const rowOf = p => p && peaks.find(q => E.NORTH - q[1] / 3600 === p.lat && E.WEST + q[2] / 3600 === p.lon) || null;
+// A peak of the 3D view as the card wants it: seen from the chosen place, also when it is hidden from there.
+function asPeak(q) {
+  const lat = E.NORTH - q[1] / 3600, lon = E.WEST + q[2] / 3600;
+  return vis.find(p => p.lat === lat && p.lon === lon) || { name: q[0], height: q[3], approx: !!q[4], id: q[8], place: !!q[9], lat, lon, ...E.toward(spot.lat, spot.lon, lat, lon) };
+}
+const enter = () => three.open(spot, face, sel).catch(() => { leave(); $('sel').textContent = L.fail; });
+function show() {
+  const on = !!three; pano.hidden = on; $('relief').hidden = $('around').hidden = !on; for (const [id, x] of [['flat', !on], ['solid', on]]) $(id).setAttribute('aria-pressed', x);
+  tall(); listKey = ''; if (V) $('sel').textContent = advice(); refresh();
+}
+function leave() { if (!three) return; three.close(); three = null; moving = false; show(); }
+function solid() {
+  if (three) return;
+  try {
+    if (!scene) {
+      const [glass, ink] = [0, 1].map(() => document.createElement('canvas')); ink.tabIndex = 0; ink.setAttribute('role', 'img'); ink.setAttribute('aria-label', L.a3d); $('relief').replaceChildren(glass, ink);
+      let chosen = null, row = null;
+      scene = new window.Relief3D({
+        glass, ink, terrain: T, peaks, towns,
+        look: () => { if (chosen !== sel) { chosen = sel; row = rowOf(sel); } return { dark: dark(), sel: row, short, rich: q => !!(about[q[8]] || trails[q[8]]), colours: { yellow: YELLOW, green: GREEN, black: BLACK } }; },
+        keep: () => [$('tools'), $('mode'), $('around')].map(e => [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight]),
+        // On a phone the card lies over the lower part of the picture: the peak moves up into the part left free.
+        lift: () => { const v = $('view').getBoundingClientRect(), c = $('peak').getBoundingClientRect(); return sel && c.width > v.width * .8 ? clamp((v.bottom - c.top) / v.height, 0, .7) : 0; },
+        changed: on => { moving = !!on; if (!three) return; face = three.cam.face; $('north').firstChild.style.transform = `rotate(${-face}deg)`; refresh(); },
+        tap: q => choose(q && asPeak(q), true),
+        lost: () => { leave(); scene = null; }
+      });
+    }
+    three = scene; show(); if (V) enter();
+  } catch (e) { scene = three = null; show(); $('sel').textContent = L.no3d; }
+}
+
 /* ---------- moving to a new place ---------- */
 async function go(to) {
   if (!inPilot(to.lat, to.lon)) { $('hint').textContent = L.outside; return; }
   $('hint').textContent = to.exact ? fill(L.exact, { n: to.exact }) : L.hint;
-  const me = ++job; spot = to; V = null; vis = []; sel = null; $('peak').hidden = true; $('sel').textContent = ''; $('list').replaceChildren(); $('count').textContent = ''; listKey = '';
+  const me = ++job; if (three) three.close(); spot = to; V = null; vis = []; sel = null; $('peak').hidden = true; $('sel').textContent = ''; $('list').replaceChildren(); $('count').textContent = ''; listKey = '';
   naming(); if (to.face != null) face = to.face;
   const wait = (t, f) => { if (me === job) { $('wait').hidden = false; $('waitText').textContent = t; $('bar').style.width = f * 100 + '%'; } };
   wait(L.start, 0); refresh();
@@ -238,7 +277,7 @@ async function go(to) {
     for (const p of vis) p.weight = p.size * (rich(p) ? 2 : 1);
     vis.sort((a, b) => b.weight - a.weight);
     if (to.face == null) face = best();
-    $('wait').hidden = true; choose(null);
+    $('wait').hidden = true; choose(null); if (three) enter();
     store.set(NS, JSON.stringify({ name: to.name, near: to.near, lat: to.lat, lon: to.lon, face: Math.round(face) }));
   } catch (e) { if (me === job) wait(L.fail, 0); }
 }
@@ -298,7 +337,7 @@ function hands(c, move, tap, zoom) {
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   c.addEventListener('wheel', e => { if (c === pano && !e.ctrlKey && Math.abs(e.deltaX) < Math.abs(e.deltaY) && !e.shiftKey && document.activeElement !== pano) return; e.preventDefault(); if (c === pano && Math.abs(e.deltaX) > Math.abs(e.deltaY)) move(-e.deltaX, 0); else zoom(Math.exp(-e.deltaY * .002)); }, { passive: false });
 }
-const zoomPano = k => { fov = clamp(fov / k, 20, 120); refresh(); }, zoomMap = k => { mapView.z = clamp(mapView.z * k, 60, 3000); refresh(); };
+const zoomPano = k => { if (three) { if (three.ready) three.zoom(k, 300); return; } fov = clamp(fov / k, 20, 120); refresh(); }, zoomMap = k => { mapView.z = clamp(mapView.z * k, 60, 3000); refresh(); };
 const turn = d => { face = ((face + d) % 360 + 360) % 360; refresh(); };
 hands(pano, dx => { rough = true; turn(-dx * fov / pano.clientWidth); }, (x, y) => {
   const r = pano.width / pano.clientWidth; let b = null, m = 26 * r; x *= r; y *= r;
@@ -314,14 +353,16 @@ hands(map, (dx, dy) => { mapView.lon = clamp(mapView.lon - dx / mapView.z / KX, 
 for (const n of ['pointerup', 'pointercancel']) pano.addEventListener(n, () => { if (rough) { rough = false; refresh(); } });
 pano.addEventListener('keydown', e => { const k = { ArrowLeft: () => turn(-fov / 12), ArrowRight: () => turn(fov / 12), '+': () => zoomPano(1.25), '=': () => zoomPano(1.25), '-': () => zoomPano(.8) }[e.key]; if (k) { e.preventDefault(); k(); } });
 $('in').onclick = () => zoomPano(1.35); $('out').onclick = () => zoomPano(1 / 1.35); $('mapIn').onclick = () => zoomMap(1.6); $('mapOut').onclick = () => zoomMap(1 / 1.6);
-const tall = () => { $('tall').textContent = stretch === 1 ? L.real : L.tall + stretch; };
-$('tall').onclick = () => { stretch = stretch % 3 + 1; tall(); refresh(); };
-$('shut').onclick = () => { choose(null); pano.focus({ preventScroll: true }); };
+const tall = () => { const k = three ? three.tall : stretch; $('tall').textContent = k === 1 ? L.real : L.tall + k.toLocaleString(code); };
+$('tall').onclick = () => { if (three) three.tall = { 1: 1.5, 1.5: 2, 2: 1 }[three.tall]; else stretch = stretch % 3 + 1; tall(); refresh(); };
+$('flat').onclick = leave; $('solid').onclick = solid;
+for (const [id, f] of [['north', () => three.go({ face: 0 }, 600)], ['left', () => three.go({ face: three.cam.face - 30 }, 350)], ['right', () => three.go({ face: three.cam.face + 30 }, 350)], ['home', () => three.home()]]) $(id).onclick = () => { if (three && three.ready) f(); };
+$('shut').onclick = () => { choose(null); (three ? three.ink : pano).focus({ preventScroll: true }); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) choose(null); });
 $('q').addEventListener('input', search);
 $('q').addEventListener('keydown', e => { if (e.key === 'Escape') $('hits').hidden = true; if (e.key === 'Enter') { e.preventDefault(); take(Math.max(0, cur)); } if (/^Arrow(Up|Down)$/.test(e.key) && hits.length) { e.preventDefault(); cur = clamp(cur + (e.key === 'ArrowDown' ? 1 : -1), 0, hits.length - 1); [...$('hits').children].forEach((b, i) => { b.classList.toggle('on', i === cur); if (i === cur) b.scrollIntoView({ block: 'nearest' }); }); } });
 document.addEventListener('pointerdown', e => { if (!$('find').contains(e.target)) $('hits').hidden = true; });
-const watch = new ResizeObserver(refresh); watch.observe(pano); watch.observe(map);
+const watch = new ResizeObserver(refresh); watch.observe($('view')); watch.observe(map);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
 const themes = new MutationObserver(refresh); themes.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 if (document.fonts) document.fonts.ready.then(refresh);
@@ -332,10 +373,10 @@ async function speak(to) {
   code = to; L = d.ui; text = d.text; document.documentElement.lang = to; $('lang').value = to; document.title = L.app;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; });
   document.querySelectorAll('[data-a]').forEach(e => { e.setAttribute('aria-label', L[e.dataset.a]); });
-  $('q').placeholder = L.find; $('hits').hidden = true; tall(); naming(); listKey = '';
+  if (scene) scene.ink.setAttribute('aria-label', L.a3d); $('q').placeholder = L.find; $('hits').hidden = true; tall(); naming(); listKey = '';
   if (!$('wait').hidden) $('waitText').textContent = L.start;
   if (spot) $('hint').textContent = spot.exact ? fill(L.exact, { n: spot.exact }) : L.hint;
-  if (V) { $('sel').textContent = vis.length ? L.tap : L.blind; if (sel) card(sel); refresh(); }
+  if (V) { $('sel').textContent = advice(); if (sel) card(sel); refresh(); }
 }
 for (const [k, n] of Object.entries(LANGS)) { const o = make('option', n); o.value = k; o.lang = k; $('lang').append(o); }
 $('lang').onchange = async () => { const to = $('lang').value; try { await speak(to); store.set(NS + '-lang', to); } catch (e) { $('lang').value = code; } };
@@ -349,7 +390,9 @@ $('mine').onclick = () => locate(false);
     index = await json('index.json'); T = new E.Terrain(load, index);
     [, peaks, towns, about, trails] = await Promise.all([T.start(), json('peaks.json'), json('towns.json'), extra('descriptions.json'), extra('trails.json')]);
     $('places').append(...PLACES.map(([n, face]) => { const t = towns.find(t => t[0] === n), b = make('button', n); b.onclick = () => { mapView = { lat: t[1], lon: t[2], z: Math.max(mapView.z, 420) }; go({ name: n, lat: t[1], lon: t[2], face }); }; return b; }));
-    $('mine').hidden = !canLocate;
+    $('mine').hidden = !canLocate; $('mode').hidden = false;
+    // A link that ends in #3d opens the 3D view.
+    if (location.hash === '#3d') solid();
     // The camera page hands over its place and direction after the #, which stays in the browser.
     const m = location.hash.match(/^#(\d+\.\d+),(\d+\.\d+),(\d+)$/);
     if (m && inPilot(+m[1], +m[2])) { mapView = { lat: +m[1], lon: +m[2], z: Math.max(mapView.z, 900) }; go({ ...spotAt(+m[1], +m[2]), face: +m[3] % 360 }); return; }
