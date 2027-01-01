@@ -41,7 +41,12 @@
 "n1325281787": {
 "it": "Sui suoi fianchi ci sono circhi glaciali e un sito di interesse paleontologico. È entrato nel Parco con l’ampliamento del 1976.",
 "article": "https://it.wikipedia.org/wiki/Monte_Palombo",
-"source": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf ; https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf"
+"source": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf ; https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/161821/2._pnalm_piano_del_parco_-_relazione.pdf",
+"origin": "Uno studioso lo ha collegato all’antica Palumbinum, ma è solo un’ipotesi.",
+"history": "Nell’antichità qui passava il confine tra Marsi, Sanniti e Peligni. Palumbinum fu presa dal console Spurio Carvilio nel 293 a.C.",
+"told": [
+"https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf"
+]
 },
 "n6609116005": {
 "it": "Il nome verrebbe da «Tronchillo», per i suoi boschi. Più in basso c’è il santuario della Madonna Nera, nato come chiesa-rifugio nel XII secolo e ricostruito nel 1956 dopo il terremoto del 1915.",
@@ -54,7 +59,11 @@
 },
 "n1323033863": {
 "it": "È il Monte Amaro di Opi, da non confondere con quello della Maiella. Si affaccia sulla Val Fondillo e sulla valle del Sangro, e sui suoi prati ripidi è facile vedere i camosci.",
-"source": "https://www.montagna.tv/263979/sul-monte-amaro-di-opi-tra-colori-dautunno-e-camosci/ ; https://it.wikipedia.org/wiki/Monti_della_Meta"
+"source": "https://www.montagna.tv/263979/sul-monte-amaro-di-opi-tra-colori-dautunno-e-camosci/ ; https://it.wikipedia.org/wiki/Monti_della_Meta",
+"origin": "Nel Medioevo era chiamato «Monte Malo» o «Maro», da cui verrebbe il nome di oggi.",
+"told": [
+"https://www.francescoraffaele.com/web-y2016/Camosciara-Canneto_NOTE.htm"
+]
 },
 "n26863932": {
 "it": "È la cima più alta dei Monti della Meta, al confine tra Abruzzo e Lazio. A est scende nella Val Cupella, scavata dai ghiacciai.",
@@ -72,18 +81,28 @@
 "n2365956252": {
 "it": "Qui si incontrano Abruzzo, Lazio e Molise. Dal vicino Passo dei Monaci si andava dall’abbazia di Montecassino a quella di San Vincenzo al Volturno. Nelle giornate limpide si vede il Vesuvio.",
 "source": "https://www.montagna.tv/251341/la-meta-una-vetta-per-tre-regioni-e-per-esperti/amp/ ; https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/amp/",
+"origin": "Nel Medioevo il monte era detto «Aze». Il nome «Meta» compare solo tra Cinquecento e Seicento; il suo significato non è indicato dalla fonte.",
 "history": "Il Passo dei Monaci, ai suoi piedi, era già usato da Sanniti e Romani. Sul lato abruzzese restano i ruderi di un fortino dell’Ottocento, costruito contro il brigantaggio.",
 "told": [
-"https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/"
+"https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/",
+"https://www.francescoraffaele.com/web-y2016/Camosciara-Canneto_NOTE.htm"
 ]
 },
 "n1327345091": {
 "it": "Una delle cime sopra la Camosciara, l’anfiteatro di calcare e dolomia che prende il nome dai camosci.",
-"source": "https://it.wikipedia.org/wiki/Monti_Marsicani ; https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara"
+"source": "https://it.wikipedia.org/wiki/Monti_Marsicani ; https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara",
+"origin": "Viene dalle capre: perché qui si portavano al pascolo, o perché solo loro riescono a passare su un terreno così aspro.",
+"told": [
+"https://www.pescasseroliew.it/pillole-di-toponomastica-mucche-capre-orsi-e-camosci-nei-nomi-di-luogo-dellalta-val-di-sangro/"
+]
 },
 "n1327344943": {
 "it": "Chiude l’anfiteatro della Camosciara, tra boschi di faggio e pino nero. Le sue conche sono opera di antichi ghiacciai.",
-"source": "https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara ; https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf"
+"source": "https://www.italia.it/it/abruzzo/l-aquila/riserva-naturale-camosciara ; https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+"origin": "Vuol dire «sterpi alti». L’idea che venga dal latino «stirps avita», ceppo degli antenati, è ritenuta fantasiosa.",
+"told": [
+"https://www.pescasseroliew.it/pillole-di-toponomastica-fantasiosa-i-casi-di-monte-sterpi-dalto-e-degli-zappineti-civitella-alfedena/"
+]
 },
 "n12211132309": {
 "it": "Fa parte delle balze rocciose della Camosciara, territorio del camoscio appenninico.",
@@ -95,15 +114,27 @@
 },
 "n1325310595": {
 "it": "Sopra Passo Godi, sulla strada per Scanno. È segnato da doline, conche che l’acqua ha scavato nel calcare.",
-"source": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf ; https://www.gulliver.it/itinerari/godi-monte-da-passo-godi/"
+"source": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf ; https://www.gulliver.it/itinerari/godi-monte-da-passo-godi/",
+"origin": "«Godi» verrebbe forse da un nome di persona longobardo, Gôdo.",
+"told": [
+"https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf"
+]
 },
 "n7519628612": {
 "it": "È cosparsa di doline: l’acqua scioglie il calcare e lascia un campo di conche nel terreno.",
-"source": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf"
+"source": "https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+"origin": "«Godi» verrebbe forse da un nome di persona longobardo, Gôdo.",
+"told": [
+"https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf"
+]
 },
 "n1326915538": {
 "it": "Fa parte del massiccio del Monte Greco e sovrasta Passo Godi. Conserva circhi scavati dai ghiacciai.",
-"source": "https://it.wikipedia.org/wiki/Monte_Greco ; https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf"
+"source": "https://it.wikipedia.org/wiki/Monte_Greco ; https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+"history": "Il luogo è ricordato già nel Medioevo, con il nome di «Claranum».",
+"told": [
+"https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf"
+]
 },
 "n1783623767": {
 "it": "È la vetta più alta dei Monti Marsicani. Intorno alla cima si stendono altipiani con il piccolo lago Pantaniello, a circa 1800 m.",
@@ -138,7 +169,11 @@
 },
 "n7172784685": {
 "it": "Vicino alla cima c’è il rifugio di Coppo dell’Orso, costruito dal Parco circa un secolo fa sopra le faggete della Vallelonga. Qui passano i cervi e, più di rado, gli orsi.",
-"source": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/"
+"source": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/",
+"origin": "Un «coppo» è una conca: il nome vuol dire conca dell’orso.",
+"told": [
+"https://www.pescasseroliew.it/pillole-di-toponomastica-mucche-capre-orsi-e-camosci-nei-nomi-di-luogo-dellalta-val-di-sangro/"
+]
 },
 "n1346849400": {
 "it": "Ha circhi glaciali, conche scavate dai ghiacciai che un tempo coprivano queste montagne.",
@@ -409,6 +444,25 @@
 "history": "San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.",
 "told": [
 "https://en.wikipedia.org/wiki/Monte_Cassino"
+]
+},
+"n2924714804": {
+"origin": "Prende il nome dalla Valle Caprara, la valle delle capre.",
+"told": [
+"https://www.pescasseroliew.it/pillole-di-toponomastica-mucche-capre-orsi-e-camosci-nei-nomi-di-luogo-dellalta-val-di-sangro/"
+]
+},
+"n1317847029": {
+"history": "Nel maggio 1944 era parte della linea Hitler. I francesi lo presero, lo persero il 21 maggio e attaccarono altre quattro volte quel giorno, fino a sfondare verso Pico. Nella chiesetta in cima un museo ricorda la battaglia.",
+"told": [
+"https://www.montecassinowartours.com/monte-leuci-battle-museum-in-pontecorvo/"
+]
+},
+"n4868594018": {
+"origin": "Dal castello di Castrum Coeli, «fortezza del cielo», così detto per la sua posizione alta.",
+"history": "Nel VI secolo vi si rifugiarono famiglie di Aquino. L’abate Mansone di Montecassino vi fondò il castello alla fine del X secolo. Dal Cinquecento gli abitanti scesero a valle.",
+"told": [
+"https://www.italia.it/it/lazio/castrocielo/castello-di-castrum-coeli"
 ]
 }
 }
