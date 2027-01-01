@@ -257,7 +257,7 @@ function solid() {
         lost: () => { leave(); scene = null; }
       });
     }
-    scene.stress = store.get(NS + '-green') === '1'; $('green').setAttribute('aria-pressed', scene.stress); three = scene; show(); if (V) enter();
+    three = scene; show(); if (V) enter();
   } catch (e) { scene = three = null; show(); $('sel').textContent = L.no3d; }
 }
 
@@ -356,7 +356,6 @@ $('in').onclick = () => zoomPano(1.35); $('out').onclick = () => zoomPano(1 / 1.
 const tall = () => { const k = three ? three.tall : stretch; $('tall').textContent = k === 1 ? L.real : L.tall + k.toLocaleString(code); };
 $('tall').onclick = () => { if (three) three.tall = { 1: 1.5, 1.5: 2, 2: 1 }[three.tall]; else stretch = stretch % 3 + 1; tall(); refresh(); };
 $('flat').onclick = leave; $('solid').onclick = solid;
-$('green').onclick = () => { if (!three) return; three.stress = !three.stress; store.set(NS + '-green', three.stress ? '1' : '0'); $('green').setAttribute('aria-pressed', three.stress); refresh(); };
 for (const [id, f] of [['north', () => three.go({ face: 0 }, 600)], ['left', () => three.go({ face: three.cam.face - 30 }, 350)], ['right', () => three.go({ face: three.cam.face + 30 }, 350)], ['home', () => three.home()]]) $(id).onclick = () => { if (three && three.ready) f(); };
 $('shut').onclick = () => { choose(null); (three ? three.ink : pano).focus({ preventScroll: true }); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) choose(null); });
@@ -374,7 +373,7 @@ async function speak(to) {
   code = to; L = d.ui; text = d.text; document.documentElement.lang = to; $('lang').value = to; document.title = L.app;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; });
   document.querySelectorAll('[data-a]').forEach(e => { e.setAttribute('aria-label', L[e.dataset.a]); });
-  if (scene) scene.ink.setAttribute('aria-label', L.a3d); $('green').title = L.aGreen; $('q').placeholder = L.find; $('hits').hidden = true; tall(); naming(); listKey = '';
+  if (scene) scene.ink.setAttribute('aria-label', L.a3d); $('q').placeholder = L.find; $('hits').hidden = true; tall(); naming(); listKey = '';
   if (!$('wait').hidden) $('waitText').textContent = L.start;
   if (spot) $('hint').textContent = spot.exact ? fill(L.exact, { n: spot.exact }) : L.hint;
   if (V) { $('sel').textContent = advice(); if (sel) card(sel); refresh(); }

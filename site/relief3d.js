@@ -20,26 +20,22 @@ void main(){
   float w = dot(v, F);
   gl_Position = vec4(dot(v, R) * lens.x, dot(v, U) * lens.y + lift * w, w * lens.z + lens.w, w);
 }`;
-// Colours follow height and steepness: fields, woods, high pasture, bare limestone. They are not land cover.
+// Mountains are green, plains and valley floors grey. This is the shape of the land, not what grows on it.
 const FRAG = `#version 300 es
 precision highp float;
-in vec3 norm; in float high, far, rise; out vec4 o; uniform float night, stress; uniform vec3 mist;
+in vec3 norm; in float high, far, rise; out vec4 o; uniform float night; uniform vec3 mist;
 void main(){
   vec3 n = normalize(norm); float flat_ = n.y;
-  vec3 c = mix(vec3(.80,.83,.64), vec3(.55,.66,.43), smoothstep(250., 1000., high));
-  c = mix(c, vec3(.72,.76,.53), smoothstep(1500., 1850., high));
-  c = mix(c, vec3(.90,.88,.81), smoothstep(1950., 2350., high));
-  c = mix(c, vec3(.76,.74,.67), (1. - smoothstep(.62, .84, flat_)) * smoothstep(700., 1500., high));
-  // The other set of colours: mountains green, plains and valley floors grey. Rise is the height above the lowest ground within about 3 km.
+  // Rise is the height above the lowest ground within about 3 km.
   float hill = smoothstep(.16, .55, rise + .35 * smoothstep(.10, .40, 1. - flat_) * smoothstep(.05, .2, rise));
   vec3 g = mix(vec3(.49,.68,.35), vec3(.31,.56,.25), smoothstep(300., 1100., high)); g = mix(g, vec3(.53,.72,.38), smoothstep(1600., 2400., high));
-  c = mix(c, mix(vec3(.70,.70,.67), g, hill), stress);
+  vec3 c = mix(vec3(.70,.70,.67), g, hill);
   if (high < .5) { c = vec3(.62,.76,.82); n = vec3(0.,1.,0.); }
   float light = .34 + .86 * max(0., dot(n, normalize(vec3(-.66,.50,-.54)))) + .14 * n.y;
   c *= mix(vec3(.80,.92,1.04), vec3(1.), smoothstep(.45, .95, light)) * light;
   float w = fwidth(high / 100.), e = abs(fract(high / 100. - .5) - .5) / max(w, 1e-5);
   c *= 1. - .13 * (1. - smoothstep(.4, 1.5, e)) * (1. - smoothstep(.12, .35, w)) * step(.5, high);
-  c = mix(c, c * mix(vec3(.44,.60,.56), vec3(.50,.56,.54), stress), night);
+  c = mix(c, c * vec3(.50,.56,.54), night);
   o = vec4(mix(c, mist, 1. - exp(-pow(far / 62000., 1.35))), 1.);
 }`;
 const SKYV = `#version 300 es
@@ -52,7 +48,7 @@ class Relief3D {
   /* o: glass and ink (canvases, ink lies on top), terrain, peaks, towns, look() gives { dark, letters, rich(row), sel, colours },
      changed(moving) asks for a new picture, tap(row or null), lost() */
   constructor(o) {
-    Object.assign(this, o); this.ic = this.ink.getContext('2d'); this.names = []; this.before = new Set(); this.tall = 1.5; this.stress = false; this.sharp = 2; this.alive = true; this.turn = 0;
+    Object.assign(this, o); this.ic = this.ink.getContext('2d'); this.names = []; this.before = new Set(); this.tall = 1.5; this.sharp = 2; this.alive = true; this.turn = 0;
     const gl = this.gl = this.glass.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
     if (!gl) throw new Error('no WebGL 2');
     const program = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('3D: ' + gl.getProgramInfoLog(p)); const u = {}; return { p, u: n => u[n] || (u[n] = gl.getUniformLocation(p, n)) }; };
@@ -182,7 +178,7 @@ class Relief3D {
     gl.useProgram(this.air.p); let u = this.air.u; gl.uniform3fv(u('R'), R); gl.uniform3fv(u('U'), U); gl.uniform3fv(u('F'), F); gl.uniform3fv(u('mist'), mist); gl.uniform3fv(u('top'), top); gl.uniform2f(u('open'), TAN * aspect, TAN); gl.uniform1f(u('lift'), c.lift); gl.bindVertexArray(this.none); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.useProgram(this.land.p); u = this.land.u;
     gl.uniform3f(u('shift'), this.mid[0] - ex, -ey, this.mid[1] - ez); gl.uniform3fv(u('R'), R); gl.uniform3fv(u('U'), U); gl.uniform3fv(u('F'), F); gl.uniform4f(u('lens'), 1 / TAN / aspect, 1 / TAN, (deep + near) / (deep - near), -2 * deep * near / (deep - near));
-    gl.uniform1f(u('tall'), tall); gl.uniform1f(u('bend'), E.drop(1)); gl.uniform1f(u('lift'), c.lift); gl.uniform1f(u('night'), L.dark ? 1 : 0); gl.uniform1f(u('stress'), this.stress ? 1 : 0); gl.uniform3fv(u('mist'), mist);
+    gl.uniform1f(u('tall'), tall); gl.uniform1f(u('bend'), E.drop(1)); gl.uniform1f(u('lift'), c.lift); gl.uniform1f(u('night'), L.dark ? 1 : 0); gl.uniform3fv(u('mist'), mist);
     for (const r of this.rings) { gl.bindVertexArray(r.v); gl.drawElements(gl.TRIANGLES, r.n, gl.UNSIGNED_INT, 0); } gl.bindVertexArray(null);
     this.write(L, eye); if (!moving) this.follow();
   }
