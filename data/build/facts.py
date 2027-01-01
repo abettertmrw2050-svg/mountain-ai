@@ -10,7 +10,8 @@ from shapely.geometry import Point
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../site/'); W, N = 9, 45
 NEAR = 60          # a border this close to the summit, m, counts as on it: both municipalities are named
 LOWEST = 500       # only tops at least this high, m, are compared: Riccardo's choice, 2027-01-01
-SHOWN = 100        # a smaller prominence is too uncertain to show, m
+SHOWN = 100        # a smaller prominence is too uncertain to give as a number, m: the card says "less than"
+SAME = 3000        # a higher top is named as part of the same mountain only this close, m
 RELEASE = 'overturemaps-us-west-2/release/2026-12-16.0/'; f = pc.field
 
 def table(kind, where, columns):
@@ -73,7 +74,7 @@ for q in json.load(open(SITE + 'index.json'))['mid']:
     i, j = map(int, q.split('-')); a = np.array(Image.open(f'{SITE}t/m{q}.png')).astype(np.int16); v = M[i * 1200:i * 1200 + a.shape[0], j * 1200:j * 1200 + a.shape[1]]; np.maximum(v, a[:v.shape[0], :v.shape[1]], out=v)
 @njit
 def prominence(M, order):
-    h, w = M.shape; par = np.full(h * w, -1, np.int32); top = np.zeros(h * w, np.int32); prom = np.zeros(h * w, np.int16); f = M.ravel()
+    h, w = M.shape; par = np.full(h * w, -1, np.int32); top = np.zeros(h * w, np.int32); prom = np.zeros(h * w, np.int16); over = np.full(h * w, -1, np.int32); f = M.ravel()
     def find(a):
         while par[a] != a: par[a] = par[par[a]]; a = par[a]
         return a
@@ -89,30 +90,39 @@ def prominence(M, order):
                 a = find(n); b = find(c)
                 if a == b: continue
                 if f[top[a]] < f[top[b]] or (f[top[a]] == f[top[b]] and top[a] > top[b]): a, b = b, a
-                prom[top[b]] = f[top[b]] - f[c]; par[b] = a
-    return prom.reshape(h, w)
-pr = prominence(M, np.argsort(-M.ravel(), kind='stable').astype(np.int32))
+                prom[top[b]] = f[top[b]] - f[c]; over[top[b]] = top[a]; par[b] = a
+    for c in order[1:]:          # the highest top of an island: down to the sea
+        if f[c] <= 0: break
+        if par[c] == c: prom[c] = f[c]
+    return prom.reshape(h, w), over          # and the top of the higher ground each summit joins
+pr, over = prominence(M, np.argsort(-M.ravel(), kind='stable').astype(np.int32))
 def rise(r, c, h):
-    """The top of the terrain at the summit, within 300 m of it and about as high."""
-    y, x = round(r / 3), round(c / 3); best = 0
+    """The top of the terrain at the summit, within 300 m of it and about as high: its prominence, or None where the terrain does not fit, and its cell."""
+    y, x = round(r / 3), round(c / 3); best = None, None
     for a in range(max(0, y - 3), min(6001, y + 4)):
         for b in range(max(0, x - 3), min(9601, x + 4)):
-            if abs(int(M[a, b]) - h) <= 25: best = max(best, int(pr[a, b]))
+            if abs(int(M[a, b]) - h) <= 25 and (best[0] is None or pr[a, b] > best[0]): best = int(pr[a, b]), a * 9601 + b
     return best
 
-peaks = json.load(open(SITE + 'peaks.json')); places = {}; out = {}; check = []; own = collections.Counter()
+peaks = json.load(open(SITE + 'peaks.json')); places = {}; higher = {}; out = {}; check = []; own = collections.Counter()
 mine = {}
 for p in peaks:                                            # one summit, one value: the highest name there gets it
     k = rise(p[1], p[2], p[5]); mine[p[8]] = k
 for p in peaks:
-    i = p[8]; m = at(N - p[1] / 3600, W + p[2] / 3600)
-    if i in tag and mine[i] >= SHOWN: check.append((mine[i] - tag[i], p[0], p[3], mine[i], tag[i]))
+    i = p[8]; m = at(N - p[1] / 3600, W + p[2] / 3600); up, cell = mine[i]
+    if i in tag and (up or 0) >= SHOWN: check.append((up - tag[i], p[0], p[3], up, tag[i]))
     if not m: continue
-    v = tag.get(i) or (mine[i] if not (len(p) > 9) else 0)
-    if any(q is not p and q[3] > p[3] and abs(q[1] - p[1]) < 12 and abs(q[2] - p[2]) < 14 for q in peaks) and i not in tag: v = 0
-    out[i] = [[places.setdefault(x, len(places)) for x in m]] + ([v] if SHOWN <= v < p[3] else [])
+    v = tag.get(i) or up; main = None
+    twin = [q for q in peaks if q is not p and q[3] > p[3] and abs(q[1] - p[1]) < 12 and abs(q[2] - p[2]) < 14]
+    if twin and i not in tag: v = 0; main = max(twin, key=lambda q: q[3])
+    if v is not None and v < SHOWN and not main and cell is not None and over[cell] >= 0:          # the named top of the higher ground it joins
+        y, x = divmod(int(over[cell]), 9601); near = [q for q in peaks if q[3] > p[3] and abs(q[1] - y * 3) < 12 and abs(q[2] - x * 3) < 14 and len(q) < 10]
+        if near: main = max(near, key=lambda q: q[3])
+    if main and math.hypot(main[1] - p[1], (main[2] - p[2]) * .74) * 30.9 > SAME: main = None
+    # Three cases: a number; 0 for less than SHOWN, with the higher top where it has a name; nothing where the terrain does not fit.
+    out[i] = [[places.setdefault(x, len(places)) for x in m]] + ([] if v is None or v > p[3] + 25 else [min(v, p[3])] if v >= SHOWN else [0] + ([higher.setdefault((main[0], main[3]), len(higher))] if main else []))
 check.sort(key=lambda x: -abs(x[0])); print('prominence against the map,', len(check), 'peaks, median', np.median([abs(x[0]) for x in check]), 'over 60 m:', [x for x in check if abs(x[0]) > 60])
 rows = [[L[i][0], province(i), regions[L[i][1]].split('/')[0]] for i in places]
 with open(SITE + 'facts.json', 'w') as o:
-    o.write('{"lowest":%d,\n"tops":%d,\n"scale":%s,\n"places":[\n%s\n],\n"peaks":{\n%s\n}}\n' % (LOWEST, len(tops), json.dumps(scale), ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows), ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in out.items())))
-print(len(out), 'of', len(peaks), 'peaks in Italy;', sum(len(v[0]) > 1 for v in out.values()), 'on a border;', sum(len(v) > 1 for v in out.values()), 'with prominence;', os.path.getsize(SITE + 'facts.json'), 'bytes'); print([r for r in rows if not r[1]][:5], sorted({r[2] for r in rows}))
+    o.write('{"lowest":%d,\n"tops":%d,\n"scale":%s,\n"places":[\n%s\n],\n"higher":[\n%s\n],\n"peaks":{\n%s\n}}\n' % (LOWEST, len(tops), json.dumps(scale), ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows), ',\n'.join(json.dumps(k, ensure_ascii=False) for k in higher), ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in out.items())))
+print(len(out), 'of', len(peaks), 'peaks in Italy;', sum(len(v[0]) > 1 for v in out.values()), 'on a border;', sum(len(v) > 1 and v[1] > 0 for v in out.values()), 'with prominence;', sum(len(v) > 1 and not v[1] for v in out.values()), 'under', SHOWN, 'm;', sum(len(v) > 2 for v in out.values()), 'with a higher top;', sum(len(v) < 2 for v in out.values()), 'not worked out;', os.path.getsize(SITE + 'facts.json'), 'bytes'); print([r for r in rows if not r[1]][:5], sorted({r[2] for r in rows}))
