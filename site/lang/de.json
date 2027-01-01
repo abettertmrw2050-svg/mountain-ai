@@ -88,7 +88,17 @@
 "main": "Der Hauptgipfel, {h}, liegt verdeckt dahinter.",
 "place": "Die Karte nennt für diese Anhöhe keinen Namen. Dies ist der Name des Ortes darauf.",
 "camera": "Berge mit der Kamera erkennen",
-"recheck": "Eine Zugangsbeschränkung muss hier neu geprüft werden. Bitte vor dem Aufbruch beim Park nachfragen."
+"recheck": "Eine Zugangsbeschränkung muss hier neu geprüft werden. Bitte vor dem Aufbruch beim Park nachfragen.",
+"drawn": "Zeichnung",
+"count3": "{n} Gipfel mit Namen in dieser Ansicht. Entfernungen ab dem gewählten Ort.",
+"touch3": "Ein Finger verschiebt das Gelände. Zwei Finger zoomen, drehen und neigen es. Tippe auf einen Namen, um zum Gipfel zu kommen.",
+"mouse3": "Ziehe, um das Gelände zu verschieben, mit der rechten Taste, um es zu drehen. Das Mausrad zoomt. Klicke auf einen Namen, um zum Gipfel zu kommen.",
+"no3d": "Dieser Browser kann kein 3D anzeigen.",
+"a3d": "3D-Ansicht. Pfeiltasten verschieben, Umschalt und Pfeiltasten drehen und neigen, Plus und Minus zoomen. Die Gipfel mit Namen stehen auch in der Liste unten.",
+"aNorth": "Norden nach oben",
+"aLeft": "Nach links drehen",
+"aRight": "Nach rechts drehen",
+"aHome": "Zurück zum gewählten Ort"
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Geführte Gipfeltour ab Pescasseroli: etwa 17 km, 8 bis 9 Stunden, anspruchsvoll.",

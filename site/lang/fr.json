@@ -88,7 +88,17 @@
 "main": "Le sommet principal, {h}, est caché derrière.",
 "place": "La carte ne donne pas de nom à cette hauteur. C’est le nom du lieu qui s’y trouve.",
 "camera": "Reconnaître les montagnes avec la caméra",
-"recheck": "Une restriction d’accès doit être vérifiée à nouveau ici. Renseignez-vous auprès du parc avant de partir."
+"recheck": "Une restriction d’accès doit être vérifiée à nouveau ici. Renseignez-vous auprès du parc avant de partir.",
+"drawn": "Dessin",
+"count3": "{n} sommets nommés dans cette vue. Les distances partent du lieu choisi.",
+"touch3": "Un doigt déplace le terrain. Deux doigts le rapprochent, le tournent et l’inclinent. Touchez un nom pour rejoindre le sommet.",
+"mouse3": "Faites glisser pour déplacer le terrain, avec le bouton droit pour le tourner. La molette zoome. Cliquez sur un nom pour rejoindre le sommet.",
+"no3d": "Ce navigateur ne peut pas afficher la 3D.",
+"a3d": "Vue 3D. Les flèches déplacent, majuscule et flèches tournent et inclinent, plus et moins zooment. Les sommets nommés sont aussi dans la liste ci-dessous.",
+"aNorth": "Remettre le nord en haut",
+"aLeft": "Tourner à gauche",
+"aRight": "Tourner à droite",
+"aHome": "Revenir au lieu choisi"
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Randonnée guidée au sommet depuis Pescasseroli : environ 17 km, 8 à 9 heures, exigeante.",
