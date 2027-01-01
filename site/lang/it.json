@@ -24,7 +24,7 @@
 "count": "{n} di {m} visibili da qui, guardando {p}. Prima le più grandi.",
 "approx": "circa ",
 "find": "Paese, cima o 42.61, 12.55",
-"town": "paese",
+"town": "Comune della cima",
 "peak": "cima",
 "coords": "coordinate",
 "none": "Nessun risultato nelle cinque regioni.",
@@ -88,7 +88,16 @@
 "main": "La vetta principale, {h}, è nascosta dietro.",
 "place": "La mappa non dà un nome a questa altura. Questo è il nome del luogo che vi si trova.",
 "camera": "Riconosci i monti con la fotocamera",
-"recheck": "Un limite di accesso qui va ricontrollato. Prima di partire, verificare con il Parco."
+"recheck": "Un limite di accesso qui va ricontrollato. Prima di partire, verificare con il Parco.",
+"facts2": "Dati",
+"towns": "Comuni, la cima è sul confine",
+"rank": "Percentile di altezza",
+"rankWhy": "Su 100 cime italiane, circa {n} sono più basse. Calcolato su {t} cime con nome e quota su OpenStreetMap.",
+"prominence": "Prominenza",
+"prominenceWhy": "Quanto bisogna scendere, al minimo, per raggiungere un monte più alto.",
+"position": "Coordinate",
+"origin": "Origine del nome",
+"history": "Storia"
 },
 "text": {}
 }

@@ -25,7 +25,7 @@ async function place({ lat, lon, id }) {
   for (const p of E.visible(V, peaks, T)) {
     // Far tops that barely show are left out: the name would seem to belong to the nearer hill beside them.
     if (!p.name || (p.distance > 80000 && p.size < .3) || (p.distance > E.HILL && p.size < .2)) continue;
-    const s = stands(p); list.push({ id: p.id, name: p.name, height: p.height, approx: p.approx, place: p.place, near: p.distance <= E.HILL, distance: p.distance, bearing: p.bearing, angle: p.angle, behind: p.behind, main: p.main && { height: p.main.height, approx: p.main.approx }, ridge: s > 0, size: Math.max(p.size, s) });
+    const s = stands(p); list.push({ id: p.id, lat: p.lat, lon: p.lon, name: p.name, height: p.height, approx: p.approx, place: p.place, near: p.distance <= E.HILL, distance: p.distance, bearing: p.bearing, angle: p.angle, behind: p.behind, main: p.main && { height: p.main.height, approx: p.main.approx }, ridge: s > 0, size: Math.max(p.size, s) });
   }
   postMessage({ step: 'ready', id, a: X.a, d: X.d, peaks: list });
 }
