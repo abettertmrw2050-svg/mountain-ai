@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,'Se
 button,input,select,textarea{font:inherit;color:inherit}button{min-height:40px;padding:0 14px;border:1px solid var(--petrol);border-radius:4px;background:#fff;color:var(--petrol);font-weight:600;cursor:pointer}
 button.main{background:var(--petrol);color:#fff}button.no{border-color:var(--red);color:var(--red)}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--petrol);outline-offset:2px}a{color:var(--petrol)}
-header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 20px;background:var(--petrol);color:#fff}header h1{flex:1;margin:0;font-size:22px}header button{background:none;border-color:#fff;color:#fff}header :focus-visible{outline-color:var(--yellow)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 20px;background:var(--petrol);color:#fff}header h1{flex:1;margin:0;font-size:22px}header button{background:none;border-color:#fff;color:#fff}header a{color:#fff}header :focus-visible{outline-color:var(--yellow)}
 #wrap{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:calc(100vh - 66px)}
 #side{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 66px);position:sticky;top:0}
 #side select,#side input,main input,main select,textarea{width:100%;min-height:40px;padding:7px 10px;border:1px solid #9A9E93;border-radius:4px;background:#fff}
@@ -29,7 +29,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 8px;
 </style>
 </head>
 <body>
-<header><h1>Mountain-AI editor</h1><span id="me"></span><button id="people" hidden>People</button></header>
+<header><h1>Mountain-AI editor</h1><span id="me"></span><button id="people" hidden>People</button><a id="leave" href="/leave">Sign out</a></header>
 <div id="wrap">
   <div id="side">
     <select id="show" aria-label="Show"></select><input id="find" type="search" placeholder="Search" aria-label="Search">
@@ -105,7 +105,7 @@ function open(i, kind, peak) {
   const box = make('div'), srcs = []; const source = s => { const u = make('input', { type: 'url', value: s.url, placeholder: 'https://…', oninput: touch, 'aria-label': 'Source address' }), l = make('select', { oninput: touch, 'aria-label': 'Licence' }, ...LICENCES.map(x => new Option(x, x))); l.value = s.licence; const row = make('div', { className: 'row' }, u, l, s.url && /^https?:/.test(s.url) ? make('a', { href: s.url, target: '_blank', rel: 'noopener', textContent: 'Open' }) : '', make('button', { textContent: 'Remove', onclick: () => { row.remove(); srcs.splice(srcs.indexOf(o), 1); touch(); } })), o = { get: () => ({ url: u.value.trim(), licence: l.value }) }; srcs.push(o); box.append(row); };
   v.sources.forEach(source); if (!v.sources.length) source({ url: '', licence: 'Not checked' });
   add(make('h3', { textContent: 'Sources' }), make('p', {}, make('small', { textContent: 'Nothing can be approved while a source is "Not checked". Choose "Facts only, own words" when the text retells facts and copies nothing.' })), box, make('button', { textContent: 'Add a source', onclick: () => source({ url: '', licence: 'Not checked' }) }));
-  const note = make('input', { id: 'f-note' }); add(make('label', { htmlFor: 'f-note' }, 'Note ', make('small', { textContent: 'saved with your next action; everything here except emails also goes into the public backup' })), note);
+  const note = make('input', { id: 'f-note' }); add(make('label', { htmlFor: 'f-note' }, 'Note ', make('small', { textContent: 'saved with your next action; everything here except GitHub names also goes into the public backup' })), note);
   const body = () => { const o = {}; if (b.text) o.text = Object.fromEntries(Object.keys(LANG).map(l => [l, get[l]()])); for (const k of Object.keys(get)) if (!LANG[k] && k !== 'from' && k !== 'to') o[k] = get[k](); if (get.from) o.last_known = get.from() || get.to() ? { from: get.from(), to: get.to() } : null; return o; };
   const may = D.me.role !== 'editor', review = (decision, id, done) => act(async () => { if (dirty) throw new Error('Save your changes first, or reload to drop them.'); await ask('review', { version: id, decision, note: note.value }); await again(i.id); say(done); });
   add(make('div', { className: 'row', style: 'margin-top:20px' },
@@ -124,10 +124,10 @@ document.querySelectorAll('[data-new]').forEach(b => { b.onclick = () => {
   main.replaceChildren(make('h2', { textContent: `New ${KIND[kind].toLowerCase()}` }), make('label', { htmlFor: 'f-peak', textContent: 'Which peak?' }), q, hits); q.focus();
 }; });
 $('people').onclick = () => {
-  if (!leave()) return; now = null; dirty = false; list(); const email = make('input', { type: 'email', id: 'f-email' }), role = make('select', { id: 'f-role' }, new Option('Editor: writes', 'editor'), new Option('Approver: writes and approves', 'approver'), new Option('Owner: also manages people', 'owner'));
+  if (!leave()) return; now = null; dirty = false; list(); const login = make('input', { id: 'f-login', autocapitalize: 'none', spellcheck: false }), role = make('select', { id: 'f-role' }, new Option('Editor: writes', 'editor'), new Option('Approver: writes and approves', 'approver'), new Option('Owner: also manages people', 'owner'));
   const set = (p, x) => act(async () => { await ask('person', { id: p.id, role: p.role, active: p.active, ...x }); await load(); $('people').onclick(); });
-  main.replaceChildren(make('h2', { textContent: 'People' }), make('p', { textContent: 'Each person must also be allowed to sign in, in the Access settings of Cloudflare. Reviews show the name in the first column, never the email.' }), make('table', {}, ...D.people.map(p => make('tr', {}, make('td', { textContent: p.id }), make('td', { textContent: p.email || 'no email, restored from a backup' }), make('td', { textContent: p.role + (p.active ? '' : ', not active') }), make('td', {}, p.id === D.me.id ? 'you' : make('button', { textContent: p.active ? 'Switch off' : 'Switch on', onclick: set(p, { active: !p.active }) }))))),
-    make('h3', { textContent: 'Add someone' }), make('label', { htmlFor: 'f-email', textContent: 'Email' }), email, make('label', { htmlFor: 'f-role', textContent: 'Role' }), role, make('div', { className: 'row' }, make('button', { className: 'main', textContent: 'Add', onclick: act(async () => { await ask('person', { email: email.value, role: role.value }); await load(); $('people').onclick(); say('Added'); }) })));
+  main.replaceChildren(make('h2', { textContent: 'People' }), make('p', { textContent: 'Each person signs in with their own GitHub account. Reviews and the public backup show the name in the first column, never the GitHub name.' }), make('table', {}, ...D.people.map(p => make('tr', {}, make('td', { textContent: p.id }), make('td', { textContent: p.login || 'no GitHub account, restored from a backup' }), make('td', { textContent: p.role + (p.active ? '' : ', not active') }), make('td', {}, p.id === D.me.id ? 'you' : make('button', { textContent: p.active ? 'Switch off' : 'Switch on', onclick: set(p, { active: !p.active }) }))))),
+    make('h3', { textContent: 'Add someone' }), make('label', { htmlFor: 'f-login', textContent: 'GitHub name' }), login, make('label', { htmlFor: 'f-role', textContent: 'Role' }), role, make('div', { className: 'row' }, make('button', { className: 'main', textContent: 'Add', onclick: act(async () => { await ask('person', { login: login.value.trim(), role: role.value }); await load(); $('people').onclick(); say('Added'); }) })));
 };
 $('show').onchange = $('find').oninput = list; addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 load().then(() => { main.replaceChildren(make('h2', { textContent: 'Choose an item' }), make('p', { textContent: 'Changes are saved as new versions. The app shows a version only after an approver approves it, from the next nightly release.' })); }, e => { main.textContent = e.message; });

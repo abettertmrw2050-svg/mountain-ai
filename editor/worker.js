@@ -1,8 +1,9 @@
-// The editor: people sign in through Cloudflare Access, write, review and approve. Visitors of the app never reach this.
+// The editor: people sign in with GitHub, write, review and approve. Visitors of the app never reach this.
 // The rules for publishing are in the database (migrations/). This file checks who is asking and the shape of what they send.
 import page from './page.html';
 import peaks from './peaks.txt';
 import saysOpen from '../tools/open.js';
+import { ready, account, start, finish, leave, find } from './signin.js';
 
 const LANGS = ['it', 'en', 'fr', 'es', 'de', 'sv'];
 const LICENCES = ['Not checked', 'Facts only, own words', 'ODbL 1.0', 'Creative Commons', 'Written permission'];
@@ -13,16 +14,12 @@ const day = (v, what) => { need(/^\d{4}-\d\d-\d\d$/.test(v || '') && new Date(v)
 const web = (v, what) => { let u; try { u = new URL(v); } catch (e) { u = null; } need(u && /^https?:$/.test(u.protocol) && v.length < 600 && !/[\s;]/.test(v), `${what} is not a web address`); return v; };
 const now = () => new Date().toISOString();
 
-// Who is asking. Cloudflare Access has checked the sign-in; without it nobody gets in, so a missing setting closes the editor instead of opening it.
-async function who(ctx, db) {
-  need(ctx.access, 'This page needs a sign-in, and the sign-in is not set up yet. In Cloudflare, turn on Access for this Worker.', 403);
-  const id = await ctx.access.getIdentity(), email = String(id && id.email || '').toLowerCase(); need(email, 'The sign-in gave no email address', 403);
-  let me = await db.prepare('SELECT id, role, active FROM editor WHERE email = ?').bind(email).first();
-  if (!me) {   // the first person to sign in becomes the owner; after that only the owner adds people
-    await db.prepare("INSERT INTO editor (id, email, role, active) SELECT 'owner', ?1, 'owner', 1 WHERE NOT EXISTS (SELECT 1 FROM editor WHERE email IS NOT NULL) ON CONFLICT (id) DO UPDATE SET email = ?1 WHERE email IS NULL").bind(email).run();
-    me = await db.prepare('SELECT id, role, active FROM editor WHERE email = ?').bind(email).first();
-  }
-  need(me && me.active, 'You are signed in, but the owner has not added you as an editor.', 403); return me;
+// Who is asking. The owner is the GitHub account that owns the repository; the owner adds everybody else. Without the GitHub settings nobody gets in.
+const person = (id, db) => db.prepare('SELECT id, role, active FROM editor WHERE github = ?').bind(id).first();
+async function who(req, env) {
+  need(ready(env), 'The sign-in is not set up yet.', 403);
+  const id = await account(req, env); need(id, 'Your sign-in has ended. Reload the page.', 401);
+  const me = await person(id, env.DB); need(me && me.active, 'The owner has not added you as an editor.', 403); return me;
 }
 
 const TEXT = { text: ['article'], limit: ['type', 'checked', 'review_by', 'park_url', 'confidence', 'last_known', 'applies'], activity: ['type', 'season', 'checked'], note: [] };
@@ -58,7 +55,7 @@ const ASK = {
       db.prepare('SELECT * FROM item'), db.prepare('SELECT id, name, height_m FROM peak'), db.prepare('SELECT * FROM source'),
       db.prepare('SELECT id, item, body, author, at, note FROM version WHERE id IN (SELECT max(id) FROM version GROUP BY item) OR id IN (SELECT id FROM live)'),
       db.prepare('SELECT version, url FROM version_source ORDER BY version, pos'), db.prepare('SELECT id, item, decision FROM live'), db.prepare('SELECT version, decision, lang, reviewer, at, note FROM review ORDER BY id'),
-      db.prepare(me.role === 'owner' ? "SELECT id, email, role, active FROM editor WHERE role <> 'import'" : 'SELECT id, role, active FROM editor WHERE id = ?1').bind(...(me.role === 'owner' ? [] : [me.id]))
+      db.prepare(me.role === 'owner' ? "SELECT id, login, role, active FROM editor WHERE role <> 'import'" : 'SELECT id, role, active FROM editor WHERE id = ?1').bind(...(me.role === 'owner' ? [] : [me.id]))
     ]);
     const [items, peak, sources, versions, version_sources, live, reviews, people] = r.map(x => x.results); return { me, items, peak, sources, versions, version_sources, live, reviews, people };
   },
@@ -92,23 +89,43 @@ const ASK = {
     if (q.decision === 'rejected') need(!await db.prepare('SELECT 1 FROM live WHERE id = ?').bind(q.version).first(), 'This version is in the app. Withdraw it instead.');
     await db.prepare('INSERT INTO review (version, decision, lang, reviewer, at, note) VALUES (?, ?, ?, ?, ?, ?)').bind(q.version, q.decision, q.decision === 'language checked' ? String(q.lang) : null, me.id, now(), short(q.note, 500, 'The note') || null).run(); return { done: true };
   },
-  async 'POST person'(q, db, me) {
+  async 'POST person'(q, db, me, env) {
     need(me.role === 'owner', 'Only the owner manages people', 403); need(['owner', 'approver', 'editor'].includes(q.role), 'Unknown role');
     if (q.id) { need(q.id !== me.id, 'You cannot change your own role'); const r = await db.prepare("UPDATE editor SET role = ?, active = ? WHERE id = ? AND role <> 'import'").bind(q.role, q.active ? 1 : 0, String(q.id)).run(); need(r.meta.changes, 'Unknown person', 404); return { done: true }; }
-    const email = short(q.email, 200, 'The email').toLowerCase(); need(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'This is not an email address');
-    await db.prepare('INSERT INTO editor (id, email, role) VALUES (?, ?, ?)').bind('editor-' + crypto.randomUUID().slice(0, 6), email, q.role).run(); return { done: true };
+    const login = short(q.login, 40, 'The GitHub name').replace(/^@/, ''); need(/^[a-z\d](?:[a-z\d-]*[a-z\d])?$/i.test(login), 'This is not a GitHub name');
+    let u; try { u = await find(login, env); } catch (e) { console.error(e.message); throw new No(503, 'GitHub did not answer. Try again in a few minutes.'); } need(u, 'GitHub has no person with this name', 404);
+    need(!await person(u.id, db), 'This person is already in the list', 409);
+    await db.prepare('INSERT INTO editor (id, github, login, role) VALUES (?, ?, ?, ?)').bind('editor-' + crypto.randomUUID().slice(0, 6), u.id, u.login, q.role).run(); return { done: true };
   }
 };
 const HEAD = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' };
+const html = (t, csp, status = 200) => new Response(t, { status, headers: { ...HEAD, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; ${csp}` } });
+const safe = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const door = (text, link, status) => html(`<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mountain-AI editor</title><link rel="icon" href="data:,"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:start;gap:14px;padding:24px;box-sizing:border-box;color:#2F352C;font:17px/1.45 system-ui,'Segoe UI',sans-serif}h1{margin:0;color:#105A61;font-size:28px}p{margin:0;max-width:34em}a{padding:12px 20px;border-radius:4px;background:#105A61;color:#fff;font-weight:600;text-decoration:none}a:focus-visible{outline:3px solid #105A61;outline-offset:2px}</style><h1>Mountain-AI editor</h1><p>${safe(text)}</p>${link ? `<a href="${link[0]}">${link[1]}</a>` : ''}</html>`, '', status);
+const IN = ['/login', 'Sign in with GitHub'];
+async function visit(req, url, env) {
+  need(req.method === 'GET', 'Not found', 404);
+  if (!ready(env)) return door('The sign-in is not set up yet. Nobody can get in until it is.', null, 403);
+  if (url.pathname === '/login') return start(url, env);
+  if (url.pathname === '/leave') return leave();
+  if (url.pathname === '/callback') {
+    const u = await finish(req, url, env); if (u.error) return door(u.error, IN, 403);
+    if (u.id === +env.OWNER_ID) await env.DB.prepare("INSERT INTO editor (id, github, login, role, active) VALUES ('owner', ?1, ?2, 'owner', 1) ON CONFLICT (id) DO UPDATE SET github = ?1, login = ?2").bind(u.id, u.login).run();
+    const me = await person(u.id, env.DB); return me && me.active ? u.done : door(`You are signed in to GitHub as ${u.login}, but the owner has not added you as an editor.`, ['/login', 'Try again'], 403);
+  }
+  need(url.pathname === '/', 'Not found', 404); const id = await account(req, env), me = id && await person(id, env.DB);
+  if (!me || !me.active) return door('This page is for the people who write and check the texts of the app.', IN, 401);
+  const n = crypto.randomUUID(); return html(page.replace('<script>', `<script nonce="${n}">`), `script-src 'nonce-${n}'; connect-src 'self'`);
+}
 const reply = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...HEAD, 'content-type': 'application/json' } });
 export default {
-  async fetch(req, env, ctx) {
+  async fetch(req, env) {
     const url = new URL(req.url), api = url.pathname.match(/^\/api\/(\w+)$/);
     try {
-      const me = await who(ctx, env.DB);
-      if (!api) { need(url.pathname === '/' && req.method === 'GET', 'Not found', 404); const n = crypto.randomUUID(); return new Response(page.replace('<script>', `<script nonce="${n}">`), { headers: { ...HEAD, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': `default-src 'none'; script-src 'nonce-${n}'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` } }); }
+      if (!api) return await visit(req, url, env);
+      const me = await who(req, env);
       const f = ASK[`${req.method} ${api[1]}`]; need(f, 'Not found', 404);
-      if (req.method === 'POST') { need(req.headers.get('origin') === url.origin && /^application\/json/.test(req.headers.get('content-type') || ''), 'This request did not come from the editor page', 403); const t = await req.text(); need(t.length < 60000, 'Too much text'); let q; try { q = JSON.parse(t); } catch (e) { q = null; } need(q && typeof q === 'object', 'Not readable'); return reply(await f(q, env.DB, me)); }
+      if (req.method === 'POST') { need(req.headers.get('origin') === url.origin && /^application\/json/.test(req.headers.get('content-type') || ''), 'This request did not come from the editor page', 403); const t = await req.text(); need(t.length < 60000, 'Too much text'); let q; try { q = JSON.parse(t); } catch (e) { q = null; } need(q && typeof q === 'object', 'Not readable'); return reply(await f(q, env.DB, me, env)); }
       return reply(await f(Object.fromEntries(url.searchParams), env.DB, me));
     } catch (e) {
       if (e instanceof No) return reply({ error: e.message }, e.status);
