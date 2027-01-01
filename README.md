@@ -36,9 +36,9 @@ Visitors only ever load the released files, so the app keeps working if the data
 
 Versions and reviews are never changed or deleted. After the date to check a limit again, the app hides its text and tells visitors to check with the park. A missing translation shows the Italian text.
 
-The first person to sign in is the owner and adds the others: editors write, approvers also approve. Sign-in is Cloudflare Access; without it the editor refuses everyone. Everything except email addresses is saved in this public repository, notes and drafts included.
+People sign in with GitHub. The owner is the GitHub account that owns this repository, and adds the others by their GitHub name: editors write, approvers also approve. Sign-in needs an OAuth app on GitHub with the callback `https://<editor address>/callback`, and its Client ID and client secret as the repository secrets `EDITOR_GITHUB_ID` and `EDITOR_GITHUB_SECRET`; run the workflow "Editor" after changing them. Without them the editor refuses everyone. Everything except GitHub names is saved in this public repository, notes and drafts included.
 
-**Restore:** Cloudflare keeps 7 days of the database (`npx wrangler d1 time-travel`). If the database is gone or empty, run the workflow "Editor": it creates the database if needed and fills it from `data/backup.json`. The first sign-in is then the owner again, and the owner adds the other people again.
+**Restore:** Cloudflare keeps 7 days of the database (`npx wrangler d1 time-travel`). If the database is gone or empty, run the workflow "Editor": it creates the database if needed and fills it from `data/backup.json`. The owner can sign in at once and adds the other people again.
 
 GitHub stops the nightly job after 60 days without a change in the repository. Switch it on again under Actions.
 

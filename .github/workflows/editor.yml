@@ -32,10 +32,20 @@ jobs:
           echo "Versions in the database: $n"
           if [ "$n" = 0 ]; then node ../tools/database.js restore > /tmp/seed.sql; npx wrangler d1 execute mountain-ai --remote --yes --file /tmp/seed.sql; fi
       - name: Put the editor online and confirm that it is closed without a sign-in
+        env:
+          EDITOR_GITHUB_ID: ${{ secrets.EDITOR_GITHUB_ID }}
+          EDITOR_GITHUB_SECRET: ${{ secrets.EDITOR_GITHUB_SECRET }}
+          OWNER_ID: ${{ github.repository_owner_id }}
         run: |
           set -euo pipefail
           python3 tools/content.py
-          cd editor; npx wrangler deploy | tee /tmp/out.txt
+          cd editor
+          extra=()
+          if [ -n "$EDITOR_GITHUB_ID" ] && [ -n "$EDITOR_GITHUB_SECRET" ]; then
+            node -e 'const t = k => process.env[k].trim(); process.stdout.write(JSON.stringify({ EDITOR_GITHUB_ID: t("EDITOR_GITHUB_ID"), EDITOR_GITHUB_SECRET: t("EDITOR_GITHUB_SECRET") }))' > /tmp/secrets.json
+            extra=(--secrets-file /tmp/secrets.json)
+          else echo "::warning::The editor stays closed to everyone: the secrets EDITOR_GITHUB_ID and EDITOR_GITHUB_SECRET are not both set."; fi
+          npx wrangler deploy --var "OWNER_ID:$OWNER_ID" "${extra[@]}" | tee /tmp/out.txt
           url=$(grep -oE 'https://[^ ]+\.workers\.dev' /tmp/out.txt | head -1)
           # A new address answers 404 for a while.
           for i in $(seq 12); do sleep 10; code=$(curl -s -o /tmp/body -w '%{http_code}' "$url/api/all"); [ "$code" = 404 ] || break; done
