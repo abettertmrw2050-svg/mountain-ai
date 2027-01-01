@@ -10,32 +10,36 @@ const LOW = 2 * RAD, STEEP = 88 * RAD, CLOSE = 500, FARTHEST = 90000, CLEAR = 20
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), turnTo = (a, b) => a + ((b - a + 540) % 360 + 360) % 360 - 180;
 
 const VERT = `#version 300 es
-layout(location=0) in vec3 p; layout(location=1) in vec3 n;
+layout(location=0) in vec3 p; layout(location=1) in vec4 n;
 uniform vec3 shift, R, U, F; uniform vec4 lens; uniform float tall, bend, lift;
-out vec3 norm; out float high, far;
+out vec3 norm; out float high, far, rise;
 void main(){
   vec3 v = p + shift; far = length(v.xz);
   v.y = (p.y - far * far * bend) * tall + shift.y;
-  norm = vec3(n.x * tall, n.y, n.z * tall); high = p.y;
+  norm = vec3(n.x * tall, n.y, n.z * tall); high = p.y; rise = n.w;
   float w = dot(v, F);
   gl_Position = vec4(dot(v, R) * lens.x, dot(v, U) * lens.y + lift * w, w * lens.z + lens.w, w);
 }`;
 // Colours follow height and steepness: fields, woods, high pasture, bare limestone. They are not land cover.
 const FRAG = `#version 300 es
 precision highp float;
-in vec3 norm; in float high, far; out vec4 o; uniform float night; uniform vec3 mist;
+in vec3 norm; in float high, far, rise; out vec4 o; uniform float night, stress; uniform vec3 mist;
 void main(){
   vec3 n = normalize(norm); float flat_ = n.y;
   vec3 c = mix(vec3(.80,.83,.64), vec3(.55,.66,.43), smoothstep(250., 1000., high));
   c = mix(c, vec3(.72,.76,.53), smoothstep(1500., 1850., high));
   c = mix(c, vec3(.90,.88,.81), smoothstep(1950., 2350., high));
   c = mix(c, vec3(.76,.74,.67), (1. - smoothstep(.62, .84, flat_)) * smoothstep(700., 1500., high));
+  // The other set of colours: mountains green, plains and valley floors grey. Rise is the height above the lowest ground within about 3 km.
+  float hill = smoothstep(.16, .55, rise + .35 * smoothstep(.10, .40, 1. - flat_) * smoothstep(.05, .2, rise));
+  vec3 g = mix(vec3(.49,.68,.35), vec3(.31,.56,.25), smoothstep(300., 1100., high)); g = mix(g, vec3(.53,.72,.38), smoothstep(1600., 2400., high));
+  c = mix(c, mix(vec3(.70,.70,.67), g, hill), stress);
   if (high < .5) { c = vec3(.62,.76,.82); n = vec3(0.,1.,0.); }
   float light = .34 + .86 * max(0., dot(n, normalize(vec3(-.66,.50,-.54)))) + .14 * n.y;
   c *= mix(vec3(.80,.92,1.04), vec3(1.), smoothstep(.45, .95, light)) * light;
   float w = fwidth(high / 100.), e = abs(fract(high / 100. - .5) - .5) / max(w, 1e-5);
   c *= 1. - .13 * (1. - smoothstep(.4, 1.5, e)) * (1. - smoothstep(.12, .35, w)) * step(.5, high);
-  c = mix(c, c * vec3(.44,.60,.56), night);
+  c = mix(c, c * mix(vec3(.44,.60,.56), vec3(.50,.56,.54), stress), night);
   o = vec4(mix(c, mist, 1. - exp(-pow(far / 62000., 1.35))), 1.);
 }`;
 const SKYV = `#version 300 es
@@ -48,7 +52,7 @@ class Relief3D {
   /* o: glass and ink (canvases, ink lies on top), terrain, peaks, towns, look() gives { dark, letters, rich(row), sel, colours },
      changed(moving) asks for a new picture, tap(row or null), lost() */
   constructor(o) {
-    Object.assign(this, o); this.ic = this.ink.getContext('2d'); this.names = []; this.before = new Set(); this.tall = 1.5; this.sharp = 2; this.alive = true; this.turn = 0;
+    Object.assign(this, o); this.ic = this.ink.getContext('2d'); this.names = []; this.before = new Set(); this.tall = 1.5; this.stress = false; this.sharp = 2; this.alive = true; this.turn = 0;
     const gl = this.gl = this.glass.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
     if (!gl) throw new Error('no WebGL 2');
     const program = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('3D: ' + gl.getProgramInfoLog(p)); const u = {}; return { p, u: n => u[n] || (u[n] = gl.getUniformLocation(p, n)) }; };
@@ -63,6 +67,15 @@ class Relief3D {
   flat(lat, lon) { return [(lon - this.at.lon) * M * this.kx, (this.at.lat - lat) * M]; }
   place(x, z) { return { lat: this.at.lat - z / M, lon: this.at.lon + x / M / this.kx }; }
   ground(x, z) { const d = Math.max(Math.abs(x - this.mid[0]), Math.abs(z - this.mid[1])); return Math.max(0, this.terrain.at(this.at.lat - z / M, this.at.lon + x / M / this.kx, d < 5000 ? 0 : d < 45000 ? 1 : 2)); }
+
+  // The lowest ground around every point of the coarse terrain, evened out, on cells of about 740 m. Once for the whole area.
+  floors() {
+    if (this.low) return this.low; const F = this.terrain.far, w = F.w >> 1, h = F.h >> 1; let a = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = 2 * y * F.w + 2 * x; a[y * w + x] = Math.max(0, Math.min(F.d[k], F.d[k + 1], F.d[k + F.w], F.d[k + F.w + 1])); }
+    const pass = (reach, step, mean) => { const b = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const at = step === 1 ? x : y, end = step === 1 ? w : h, k = y * w + x; let v = mean ? 0 : 1e9, n = 0; for (let i = Math.max(-reach, -at); i <= reach && at + i < end; i++) { const q = a[k + i * step]; if (mean) { v += q; n++; } else if (q < v) v = q; } b[k] = mean ? v / n : v; } a = b; };
+    pass(4, 1); pass(4, w); pass(3, 1, true); pass(3, w, true); return this.low = { a, w, h };
+  }
+  floor(lat, lon) { const { a, w, h } = this.low, y = clamp((E.NORTH - lat) * 150 - .5, 0, h - 1.001), x = clamp((lon - E.WEST) * 150 - .5, 0, w - 1.001), r = y | 0, c = x | 0, v = y - r, u = x - c, k = r * w + c; return (a[k] * (1 - u) + a[k + 1] * u) * (1 - v) + (a[k + w] * (1 - u) + a[k + w + 1] * u) * v; }
 
   // Starts at a place. The camera begins where the person stands, looking the same way as the drawing, and rises from there.
   async open(at, face, toward) {
@@ -87,21 +100,21 @@ class Relief3D {
       }
       rings.push({ s, h });
     }
-    const made = [];
+    const made = []; this.floors();
     for (let l = 0; l < RINGS; l++) {
       const { s, h } = rings[l], out = new ArrayBuffer(N * N * 16), f = new Float32Array(out), b = new Int8Array(out), next = rings[l + 1];
-      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) for (let i = 0, la = lat - (mz + (j - SIDE) * s) / M; i < N; i++) {
         const k = (j + 1) * W + i + 1, o = (j * N + i) * 4; let y = h[k];
         // The rim lies exactly on the larger cells outside it, so that no gap opens.
         if (next && (!i || !j || i === N - 1 || j === N - 1)) { const u = (i - SIDE) / 3 + SIDE + 1, v = (j - SIDE) / 3 + SIDE + 1, a = Math.floor(u), c = Math.floor(v), p = u - a, q = v - c, g = next.h, m = c * W + a; y = (g[m] * (1 - p) + g[m + 1] * p) * (1 - q) + (q ? (g[m + W] * (1 - p) + g[m + W + 1] * p) * q : 0); }
         f[o] = (i - SIDE) * s; f[o + 1] = y; f[o + 2] = (j - SIDE) * s;
         const nx = h[k - 1] - h[k + 1], nz = h[k - W] - h[k + W], ny = 2 * s, q = 127 / Math.hypot(nx, ny, nz);
-        b[o * 4 + 12] = nx * q; b[o * 4 + 13] = ny * q; b[o * 4 + 14] = nz * q;
+        b[o * 4 + 12] = nx * q; b[o * 4 + 13] = ny * q; b[o * 4 + 14] = nz * q; b[o * 4 + 15] = clamp((y - this.floor(la, lon + (mx + (i - SIDE) * s) / M / kx)) / 500, 0, 1) * 127;
       }
       made.push(out); await new Promise(f => setTimeout(f)); if (me !== this.turn || !this.alive) return false;
     }
     (this.rings || []).forEach(r => { gl.deleteBuffer(r.b); gl.deleteVertexArray(r.v); });
-    this.rings = made.map((a, l) => { const v = gl.createVertexArray(), b = gl.createBuffer(), ix = this.index[l ? 1 : 0]; gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 16, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ix.b); gl.bindVertexArray(null); return { v, b, n: ix.n }; });
+    this.rings = made.map((a, l) => { const v = gl.createVertexArray(), b = gl.createBuffer(), ix = this.index[l ? 1 : 0]; gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 16, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 16, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ix.b); gl.bindVertexArray(null); return { v, b, n: ix.n }; });
     this.mid = [mx, mz]; return true;
   }
   // Fetches finer ground when the view has moved away from it. Until it is there, the coarser ground stays.
@@ -169,7 +182,7 @@ class Relief3D {
     gl.useProgram(this.air.p); let u = this.air.u; gl.uniform3fv(u('R'), R); gl.uniform3fv(u('U'), U); gl.uniform3fv(u('F'), F); gl.uniform3fv(u('mist'), mist); gl.uniform3fv(u('top'), top); gl.uniform2f(u('open'), TAN * aspect, TAN); gl.uniform1f(u('lift'), c.lift); gl.bindVertexArray(this.none); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.useProgram(this.land.p); u = this.land.u;
     gl.uniform3f(u('shift'), this.mid[0] - ex, -ey, this.mid[1] - ez); gl.uniform3fv(u('R'), R); gl.uniform3fv(u('U'), U); gl.uniform3fv(u('F'), F); gl.uniform4f(u('lens'), 1 / TAN / aspect, 1 / TAN, (deep + near) / (deep - near), -2 * deep * near / (deep - near));
-    gl.uniform1f(u('tall'), tall); gl.uniform1f(u('bend'), E.drop(1)); gl.uniform1f(u('lift'), c.lift); gl.uniform1f(u('night'), L.dark ? 1 : 0); gl.uniform3fv(u('mist'), mist);
+    gl.uniform1f(u('tall'), tall); gl.uniform1f(u('bend'), E.drop(1)); gl.uniform1f(u('lift'), c.lift); gl.uniform1f(u('night'), L.dark ? 1 : 0); gl.uniform1f(u('stress'), this.stress ? 1 : 0); gl.uniform3fv(u('mist'), mist);
     for (const r of this.rings) { gl.bindVertexArray(r.v); gl.drawElements(gl.TRIANGLES, r.n, gl.UNSIGNED_INT, 0); } gl.bindVertexArray(null);
     this.write(L, eye); if (!moving) this.follow();
   }

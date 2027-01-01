@@ -108,7 +108,8 @@
 "aNorth": "Rimetti il nord in alto",
 "aLeft": "Gira a sinistra",
 "aRight": "Gira a destra",
-"aHome": "Torna al punto scelto"
+"aHome": "Torna al punto scelto",
+"aGreen": "Montagne in verde, zone non montane in grigio"
 },
 "text": {}
 }

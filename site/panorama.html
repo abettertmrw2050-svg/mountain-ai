@@ -34,7 +34,7 @@ canvas{display:block;width:100%;height:100%}
 #pano{touch-action:pan-y;cursor:grab}
 #tools{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
 #relief,#relief canvas{position:absolute;inset:0}#relief canvas+canvas{touch-action:none;cursor:grab}
-#mode{position:absolute;right:12px;bottom:12px;display:flex}#mode button[aria-pressed=true]{background:var(--fill);color:#fff}
+#mode{position:absolute;right:12px;bottom:12px;display:flex}#mode button[aria-pressed=true],#around button[aria-pressed=true]{background:var(--fill);color:#fff}
 #around{position:absolute;right:12px;top:12px;display:grid;gap:6px}#around svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.2}
 #tools button,#zoom button,#mode button,#around button{min-width:44px;border:0;border-radius:var(--radius);background:var(--bg);color:var(--green);font-weight:700;padding:0 12px}
 #wait{position:absolute;left:0;right:0;bottom:0;padding:12px max(16px,2vw) 14px;background:var(--bg);font-weight:600}
@@ -83,6 +83,7 @@ footer{padding:12px max(16px,2vw) 28px;color:var(--soft);font-size:15px}footer p
     <button id="left" data-a="aLeft"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10A7.5 7.5 0 1 1 5 14"/></svg></button>
     <button id="right" data-a="aRight"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.500 10A7.500 7.500 0 1 0 19 14"/></svg></button>
     <button id="home" data-a="aHome"><svg viewBox="0 0 24 24"><path d="M12 21C8 16 6 13 6 9.500a6 6 0 0 1 12 0C18 13 16 16 12 21Z"/><circle cx="12" cy="9.500" r="1.800" fill="currentColor"/></svg></button>
+    <button id="green" data-a="aGreen" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 19 9 6l4 7 2-3 7 9Z" fill="currentColor"/></svg></button>
   </div>
   <div id="mode" hidden><button id="flat" data-t="drawn" aria-pressed="true"></button><button id="solid" aria-pressed="false">3D</button></div>
   <div id="tools">
