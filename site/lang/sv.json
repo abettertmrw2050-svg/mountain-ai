@@ -99,7 +99,8 @@
 "prominenceWhy": "Så långt måste man minst gå ned för att nå ett högre berg.",
 "position": "Koordinater",
 "origin": "Namnets ursprung",
-"history": "Historia"
+"history": "Historia",
+"noSource": "Saknas: vi har ännu ingen källa."
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Guidad topptur från Pescasseroli: cirka 17 km, 8–9 timmar, krävande.",
@@ -209,6 +210,8 @@
 "In cima c’era un grande villaggio della tarda età del bronzo. Per i Romani la Silva Ciminia, la foresta intorno, era sacra e invalicabile.": "På toppen låg en stor by från yngre bronsåldern. För romarna var Silva Ciminia, skogen runt om, helig och ogenomtränglig.",
 "Restano le grandi mura di un abitato italico del V-IV secolo avanti Cristo, identificato con l’antica Pallanum.": "Kvar finns de stora murarna från en italisk bosättning från 400-300-talet före Kristus, som anses vara det forntida Pallanum.",
 "Da Casinum, la città romana ai piedi del monte.": "Från Casinum, den romerska staden vid bergets fot.",
-"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "Den helige Benedikt grundade sitt kloster här omkring 529. Allierade bomber förstörde det den 15 februari 1944 och det byggdes upp igen efter kriget."
+"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "Den helige Benedikt grundade sitt kloster här omkring 529. Allierade bomber förstörde det den 15 februari 1944 och det byggdes upp igen efter kriget.",
+"Verrebbe da «Tronchillo», per i boschi della zona.": "Det sägs komma från ”Tronchillo”, efter skogarna i trakten.",
+"La prima chiesa-rifugio sotto la cima fu voluta all’inizio del XII secolo da San Berardo, vescovo dei Marsi. La festa è l’ultima domenica di luglio.": "Den första tillflyktskyrkan nedanför toppen byggdes i början av 1100-talet på initiativ av sankt Berardo, marsernas biskop. Festen hålls sista söndagen i juli."
 }
 }

@@ -99,7 +99,8 @@
 "prominenceWhy": "Le minimum à descendre pour atteindre une montagne plus haute.",
 "position": "Coordonnées",
 "origin": "Origine du nom",
-"history": "Histoire"
+"history": "Histoire",
+"noSource": "Non disponible : nous n’avons pas encore de source."
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Randonnée guidée au sommet depuis Pescasseroli : environ 17 km, 8 à 9 heures, exigeante.",
@@ -209,6 +210,8 @@
 "In cima c’era un grande villaggio della tarda età del bronzo. Per i Romani la Silva Ciminia, la foresta intorno, era sacra e invalicabile.": "Un grand village de l’âge du bronze tardif occupait le sommet. Pour les Romains, la Silva Ciminia, la forêt alentour, était sacrée et infranchissable.",
 "Restano le grandi mura di un abitato italico del V-IV secolo avanti Cristo, identificato con l’antica Pallanum.": "Il reste les grandes murailles d’un habitat italique des Ve-IVe siècles avant notre ère, identifié à l’antique Pallanum.",
 "Da Casinum, la città romana ai piedi del monte.": "De Casinum, la ville romaine au pied du mont.",
-"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "Saint Benoît y fonda son monastère vers 529. Les bombes alliées le détruisirent le 15 février 1944 et il fut reconstruit après la guerre."
+"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "Saint Benoît y fonda son monastère vers 529. Les bombes alliées le détruisirent le 15 février 1944 et il fut reconstruit après la guerre.",
+"Verrebbe da «Tronchillo», per i boschi della zona.": "Il viendrait de « Tronchillo », d’après les bois de la région.",
+"La prima chiesa-rifugio sotto la cima fu voluta all’inizio del XII secolo da San Berardo, vescovo dei Marsi. La festa è l’ultima domenica di luglio.": "La première église-refuge sous le sommet fut voulue au début du XIIe siècle par saint Bérard, évêque des Marses. La fête a lieu le dernier dimanche de juillet."
 }
 }

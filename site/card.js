@@ -32,7 +32,8 @@ window.Card = (box, p, { L, text, code, about, trails }) => {
     if (f[1]) row(L.prominence, L.approx + (Math.round(f[1] / 10) * 10).toLocaleString(code) + ' m', L.prominenceWhy);
     row(L.position, p.lat.toFixed(4) + ', ' + p.lon.toFixed(4)); data.append(make('h3', L.facts2), dl);
   });
-  const told = (title, t) => { if (t) { const e = make('p'); e.append(say(t)); box.append(make('h3', title), e); } };
+  // Without a source there is no text, and the card says so.
+  const told = (title, t) => { const e = make('p'); e.append(t ? say(t) : L.noSource); box.append(make('h3', title), e); };
   told(L.origin, a.origin); told(L.history, a.history); if (a.told) box.append(from(a.told));
   const trail = r => { const li = item(r.name || r.ref, r.url, [L.grade[r.difficulty] || r.difficulty, r.length_km && (+r.length_km.toFixed(1)).toLocaleString(code) + ' km', r.ascent_m && Math.round(r.ascent_m) + ' ' + L.up, r.time_forward && r.time_forward.replace(/^0/, '') + '\u00a0h'].filter(Boolean).join(', '), r.ref); (r.restrictions || []).forEach(x => li.lastChild.append(limit(x))); return li; };
   const all = t.trails || [];

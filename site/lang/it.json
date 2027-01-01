@@ -99,7 +99,8 @@
 "prominenceWhy": "Quanto bisogna scendere, al minimo, per raggiungere un monte più alto.",
 "position": "Coordinate",
 "origin": "Origine del nome",
-"history": "Storia"
+"history": "Storia",
+"noSource": "Non presente: non abbiamo ancora una fonte."
 },
 "text": {}
 }

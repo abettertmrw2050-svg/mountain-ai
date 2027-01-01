@@ -99,7 +99,8 @@
 "prominenceWhy": "So weit muss man mindestens absteigen, um einen höheren Berg zu erreichen.",
 "position": "Koordinaten",
 "origin": "Herkunft des Namens",
-"history": "Geschichte"
+"history": "Geschichte",
+"noSource": "Nicht vorhanden: Wir haben noch keine Quelle."
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Geführte Gipfeltour ab Pescasseroli: etwa 17 km, 8 bis 9 Stunden, anspruchsvoll.",
@@ -209,6 +210,8 @@
 "In cima c’era un grande villaggio della tarda età del bronzo. Per i Romani la Silva Ciminia, la foresta intorno, era sacra e invalicabile.": "Auf dem Gipfel lag ein großes Dorf der späten Bronzezeit. Für die Römer war die Silva Ciminia, der Wald ringsum, heilig und undurchdringlich.",
 "Restano le grandi mura di un abitato italico del V-IV secolo avanti Cristo, identificato con l’antica Pallanum.": "Erhalten sind die mächtigen Mauern einer italischen Siedlung des 5.-4. Jahrhunderts vor Christus, die als das antike Pallanum gilt.",
 "Da Casinum, la città romana ai piedi del monte.": "Von Casinum, der römischen Stadt am Fuß des Berges.",
-"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "Der heilige Benedikt gründete hier um 529 sein Kloster. Alliierte Bomben zerstörten es am 15. Februar 1944, nach dem Krieg wurde es wieder aufgebaut."
+"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "Der heilige Benedikt gründete hier um 529 sein Kloster. Alliierte Bomben zerstörten es am 15. Februar 1944, nach dem Krieg wurde es wieder aufgebaut.",
+"Verrebbe da «Tronchillo», per i boschi della zona.": "Er soll von »Tronchillo« kommen, wegen der Wälder der Gegend.",
+"La prima chiesa-rifugio sotto la cima fu voluta all’inizio del XII secolo da San Berardo, vescovo dei Marsi. La festa è l’ultima domenica di luglio.": "Die erste Zufluchtskirche unter dem Gipfel ließ Anfang des 12. Jahrhunderts der heilige Berardus, Bischof der Marser, bauen. Das Fest ist am letzten Sonntag im Juli."
 }
 }

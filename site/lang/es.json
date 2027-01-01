@@ -99,7 +99,8 @@
 "prominenceWhy": "Lo mínimo que hay que bajar para llegar a un monte más alto.",
 "position": "Coordenadas",
 "origin": "Origen del nombre",
-"history": "Historia"
+"history": "Historia",
+"noSource": "No disponible: aún no tenemos una fuente."
 },
 "text": {
 "Escursione guidata in vetta da Pescasseroli: circa 17 km, 8-9 ore, impegnativa.": "Excursión guiada a la cumbre desde Pescasseroli: unos 17 km, 8-9 horas, exigente.",
@@ -209,6 +210,8 @@
 "In cima c’era un grande villaggio della tarda età del bronzo. Per i Romani la Silva Ciminia, la foresta intorno, era sacra e invalicabile.": "En la cima había un gran poblado de finales de la Edad del Bronce. Para los romanos la Silva Ciminia, el bosque que lo rodea, era sagrada e infranqueable.",
 "Restano le grandi mura di un abitato italico del V-IV secolo avanti Cristo, identificato con l’antica Pallanum.": "Quedan las grandes murallas de un poblado itálico de los siglos V-IV antes de Cristo, identificado con la antigua Pallanum.",
 "Da Casinum, la città romana ai piedi del monte.": "De Casinum, la ciudad romana al pie del monte.",
-"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "San Benito fundó aquí su monasterio hacia el año 529. Las bombas aliadas lo destruyeron el 15 de febrero de 1944 y se reconstruyó tras la guerra."
+"San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.": "San Benito fundó aquí su monasterio hacia el año 529. Las bombas aliadas lo destruyeron el 15 de febrero de 1944 y se reconstruyó tras la guerra.",
+"Verrebbe da «Tronchillo», per i boschi della zona.": "Vendría de «Tronchillo», por los bosques de la zona.",
+"La prima chiesa-rifugio sotto la cima fu voluta all’inizio del XII secolo da San Berardo, vescovo dei Marsi. La festa è l’ultima domenica di luglio.": "La primera iglesia refugio bajo la cima la mandó levantar a principios del siglo XII San Berardo, obispo de los marsos. La fiesta es el último domingo de julio."
 }
 }

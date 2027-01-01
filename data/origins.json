@@ -714,5 +714,30 @@
     "licence": "Facts only, own words"
    }
   ]
+ },
+ "n6609116005": {
+  "name": "Monte Tranquillo",
+  "origin": {
+   "it": "Verrebbe da «Tronchillo», per i boschi della zona.",
+   "en": "It is said to come from “Tronchillo”, after the woods in the area.",
+   "fr": "Il viendrait de « Tronchillo », d’après les bois de la région.",
+   "es": "Vendría de «Tronchillo», por los bosques de la zona.",
+   "de": "Er soll von »Tronchillo« kommen, wegen der Wälder der Gegend.",
+   "sv": "Det sägs komma från ”Tronchillo”, efter skogarna i trakten."
+  },
+  "history": {
+   "it": "La prima chiesa-rifugio sotto la cima fu voluta all’inizio del XII secolo da San Berardo, vescovo dei Marsi. La festa è l’ultima domenica di luglio.",
+   "en": "The first refuge church below the summit was founded in the early 12th century by Saint Berardo, bishop of the Marsi. Its feast is on the last Sunday of July.",
+   "fr": "La première église-refuge sous le sommet fut voulue au début du XIIe siècle par saint Bérard, évêque des Marses. La fête a lieu le dernier dimanche de juillet.",
+   "es": "La primera iglesia refugio bajo la cima la mandó levantar a principios del siglo XII San Berardo, obispo de los marsos. La fiesta es el último domingo de julio.",
+   "de": "Die erste Zufluchtskirche unter dem Gipfel ließ Anfang des 12. Jahrhunderts der heilige Berardus, Bischof der Marser, bauen. Das Fest ist am letzten Sonntag im Juli.",
+   "sv": "Den första tillflyktskyrkan nedanför toppen byggdes i början av 1100-talet på initiativ av sankt Berardo, marsernas biskop. Festen hålls sista söndagen i juli."
+  },
+  "sources": [
+   {
+    "url": "https://www.montagna.tv/266903/al-santuario-di-monte-tranquillo-nel-parco-nazionale-dabruzzo-lazio-e-molise/",
+    "licence": "Facts only, own words"
+   }
+  ]
  }
 }
