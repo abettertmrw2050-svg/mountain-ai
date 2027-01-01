@@ -118,8 +118,12 @@ function labels(r, W, H, ppd, up, y0, C) {
     const x = at(p, W, ppd); if (x < 8 * r || x > W - 26 * r) continue;
     const n = short(p.name), y = y0 - p.angle * up; if (y > H - 64 * r) continue;      // below the picture or behind the buttons
     pc.font = `700 ${15 * r}px 'Monte Sans','Segoe UI',sans-serif`; if (p !== sel && x + (pc.measureText(n + ' 0000 m').width + 6 * r) * .53 > W) continue;
-    if (shown.some(s => Math.abs(s.x - x) < gap) || (names.has(n) && p !== sel)) continue;
-    names.add(n); shown.push({ p, x, y, n });
+    if (names.has(n) && p !== sel) continue;
+    // A hill nearby that stands in line with a far mountain gets its name a little to the side, with a slanting line, as long as that crosses no other line.
+    const top = Math.max(158 * r, Math.min(y, ...shown.map(s => s.y)) - 22 * r), line = (s, h) => s.l + (s.x - s.l) * (h - top) / (s.y - top || 1);
+    const free = l => l > 8 * r && l < W - 26 * r && !shown.some(s => { const h = Math.min(y, s.y) + 3 * r; return Math.abs(s.l - l) < gap || (s.l - l) * (line(s, h) - line({ x, l, y }, h)) <= 0; }), l = [0, ...(p.distance <= E.HILL ? [1, -1, 1.5, -1.5, 2, -2] : [])].map(k => x + k * gap).find(free);
+    if (l == null) continue;
+    names.add(n); shown.push({ p, x, l, y, n });
   }
   if (!shown.length) return;
   const base = Math.max(158 * r, Math.min(...shown.map(s => s.y)) - 22 * r), A = -58 * E.RAD;
@@ -127,9 +131,9 @@ function labels(r, W, H, ppd, up, y0, C) {
     const on = s.p === sel, plate = on || rich(s.p), hs = (s.p.approx ? '~' : '') + s.p.height + ' m';
     pc.strokeStyle = pc.fillStyle = on ? YELLOW : C.ink; pc.lineWidth = (on ? 3 : 1) * r;
     if (on) { pc.shadowColor = GREEN; pc.shadowBlur = 5 * r; }
-    pc.beginPath(); pc.moveTo(s.x, base); pc.lineTo(s.x, s.y - 3 * r); pc.stroke();
+    pc.beginPath(); pc.moveTo(s.l, base); pc.lineTo(s.x, s.y - 3 * r); pc.stroke();
     pc.beginPath(); pc.moveTo(s.x, s.y + r); pc.lineTo(s.x - 5 * r, s.y - 7 * r); pc.lineTo(s.x + 5 * r, s.y - 7 * r); pc.fill(); pc.shadowBlur = 0;
-    pc.save(); pc.translate(s.x + 3 * r, base - 5 * r); pc.rotate(A);
+    pc.save(); pc.translate(s.l + 3 * r, base - 5 * r); pc.rotate(A);
     pc.font = NAME(r); const w = pc.measureText(s.n + ' ').width; pc.font = NUM(r); const all = w + 2 * r + pc.measureText(hs).width;
     if (plate) { pc.fillStyle = YELLOW; pc.fillRect(-6 * r, -16 * r, all + 12 * r, 22 * r); }
     pc.font = NAME(r); pc.fillStyle = plate ? BLACK : C.ink; pc.fillText(s.n, 0, 0);
@@ -341,7 +345,7 @@ const zoomPano = k => { if (three) { if (three.ready) three.zoom(k, 300); return
 const turn = d => { face = ((face + d) % 360 + 360) % 360; refresh(); };
 hands(pano, dx => { rough = true; turn(-dx * fov / pano.clientWidth); }, (x, y) => {
   const r = pano.width / pano.clientWidth; let b = null, m = 26 * r; x *= r; y *= r;
-  for (const s of shown) { const lx = y < s.base ? s.x + (s.base - y) / Math.tan(58 * E.RAD) : s.x, d = Math.abs(lx - x); if (d < m) { m = d; b = s.p; } }
+  for (const s of shown) { const lx = y < s.base ? s.l + (s.base - y) / Math.tan(58 * E.RAD) : s.x + (s.l - s.x) * Math.max(0, Math.min(1, (s.y - y) / (s.y - s.base || 1))), d = Math.abs(lx - x); if (d < m) { m = d; b = s.p; } }
   if (!b) for (const p of vis) { const q = Math.hypot(at(p, pano.width, pano.width / fov) - x, horizon - p.angle * pano.width / fov * stretch - y); if (q < m) { m = q; b = p; } }
   choose(b);
 }, zoomPano);
