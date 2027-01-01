@@ -20,7 +20,7 @@ const E = window.Engine, KX = Math.cos(42.7 * E.RAD), clamp = (x, a, b) => Math.
 const FINE = 1500;               // px per degree of latitude from which the 30 m terrain is drawn
 class PlaceMap {
   constructor(canvas, load, index, peaks, towns) {
-    this.c = canvas; this.g = canvas.getContext('2d'); this.towns = towns; this.at = { lat: 42.1, lon: 13.2, z: 130 }; this.wanted = ''; this.from = null;
+    this.c = canvas; this.g = canvas.getContext('2d'); this.towns = towns; this.at = { lat: 42.1, lon: 13.2, z: 130 }; this.wanted = '';
     this.tops = peaks.filter(p => !p[9]).map(p => ({ name: p[0], lat: E.NORTH - p[1] / 3600, lon: E.WEST + p[2] / 3600, height: p[3], rank: p[6] || 0 })).filter(p => p.name).sort((a, b) => b.rank - a.rank);
     this.T = new E.Terrain(load, { near: index.near, mid: [] }); this.fine = false; this.ways = new window.Ways(load, index.ways, KX, () => this.draw()); this.hands();
     new ResizeObserver(() => this.draw()).observe(canvas);
@@ -63,7 +63,7 @@ class PlaceMap {
     if (z >= FINE && this.fine) this.ground(g, w, h);
     const near = this.ways.view(this.at, w, h); this.ways.draw(g, r, near, this.at, w, h);
     const used = [[w / 2 - 26, h / 2 - 26, w / 2 + 26, h / 2 + 26], [0, h - 34, 130, h], [w - 62, 0, w, 112]];      // the cross, the scale and the zoom buttons
-    g.lineJoin = 'round'; if (this.from) this.sight(g, X(this.from.lon), Y(this.from.lat), w, h);
+    g.lineJoin = 'round';
     const text = (s, x, y, font) => { g.font = font + " 14px 'Monte Sans','Segoe UI',sans-serif"; const b = [x - 10, y - 14, x + g.measureText(s).width + 4, y + 6]; if (b[2] > w || b[1] < 0 || used.some(u => u[0] < b[2] && b[0] < u[2] && u[1] < b[3] && b[1] < u[3])) return false; used.push(b); g.lineWidth = 3; g.strokeStyle = '#fff'; g.strokeText(s, x, y); g.fillStyle = '#2F352C'; g.fillText(s, x, y); return true; };
     const some = (list, most, pos, mark, name, font) => { let n = 0; for (const p of list) { if (n >= most) break; const [la, lo] = pos(p), x = X(lo), y = Y(la); if (x < 4 || y < 8 || x > w || y > h - 4) continue; if (text(name(p), x + 9, y + 5, font)) { mark(x, y); n++; } } };
     some(this.towns, 12, t => [t[1], t[2]], (x, y) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }, t => t[0], '700');
@@ -80,12 +80,6 @@ class PlaceMap {
     const m = z / 111000, d = [20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20].find(q => q * m < 110) || 20, L = d * m; g.font = "600 13px 'Monte Sans','Segoe UI',sans-serif";
     for (const [col, wide] of [['#fff', 5], ['#2F352C', 2]]) { g.strokeStyle = col; g.lineWidth = wide; g.beginPath(); g.moveTo(12, h - 16); g.lineTo(12, h - 10); g.lineTo(12 + L, h - 10); g.lineTo(12 + L, h - 16); g.stroke(); g.lineWidth = 3; }
     const t = d < 1000 ? d + ' m' : d / 1000 + ' km'; g.strokeStyle = '#fff'; g.strokeText(t, 18, h - 16); g.fillStyle = '#2F352C'; g.fillText(t, 18, h - 16);
-  }
-  // From the place of the photo to the cross: the stretch of land the photo may show.
-  sight(g, x, y, w, h) {
-    const a = Math.atan2(h / 2 - y, w / 2 - x), R = Math.hypot(w / 2 - x, h / 2 - y) + w + h; g.fillStyle = 'rgba(16,90,97,.2)'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, R, a - .5, a + .5); g.fill();
-    for (const [col, wide] of [['#fff', 6], ['#105A61', 3]]) { g.strokeStyle = col; g.lineWidth = wide; g.beginPath(); g.moveTo(x, y); g.lineTo(w / 2, h / 2); g.stroke(); }
-    g.fillStyle = '#1967D2'; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#2F352C';
   }
   hands() {
     const c = this.c, P = new Map(); let gap = 0;

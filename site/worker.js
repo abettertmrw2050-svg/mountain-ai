@@ -50,6 +50,11 @@ function frame(q) {
   postMessage({ step: 'result', id: q.id, kind: q.points ? 'sketch' : q.expect ? 'check' : 'search', verdict, points, line: !q.expect && !q.points && J ? J.S.line : null, pose: J && J.pose, guided: !!(J && J.guided), why: green || q.expect ? null : reason(J), read: q.points && J && !green ? { line: J.S.line, from: J.S.from, to: J.S.to, W: J.S.W } : null,
     numbers: J && { cost: +J.cost.toFixed(3), fits: +J.fits.toFixed(2), rms: +J.allRms.toFixed(2), relief: +J.allRelief.toFixed(1), strength: +J.allStrength.toFixed(1) }, checks: J && J.checks, ms: Math.round(performance.now() - t0) });
 }
+// The best fit close to where the person has put the line. Only a proposal: the page never turns green because of it.
+function near(q) {
+  if (!X || q.place !== job) return; const J = M.recognise(new Uint8ClampedArray(q.px), q.w, q.h, X, { fov: q.fov, yaw: [q.yaw, 8] });
+  postMessage({ step: 'near', id: q.id, turn: q.turn, pose: J && J.pose, numbers: J && { cost: J.cost, fits: J.fits } });
+}
 onmessage = ({ data: q }) => {
-  queue = queue.then(() => q.type === 'place' ? place(q) : frame(q)).catch(e => postMessage({ step: 'error', type: q.type, id: q.id, text: String(e && e.message || e) }));
+  queue = queue.then(() => q.type === 'place' ? place(q) : q.type === 'near' ? near(q) : frame(q)).catch(e => postMessage({ step: 'error', type: q.type, id: q.id, text: String(e && e.message || e) }));
 };
