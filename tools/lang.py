@@ -16,7 +16,7 @@ UI = {
 }
 CAMERA = {'it': 'Riconosci i monti con la fotocamera', 'en': 'Recognise mountains with the camera', 'fr': 'Reconnaître les montagnes avec la caméra', 'es': 'Reconocer montañas con la cámara', 'de': 'Berge mit der Kamera erkennen', 'sv': 'Känn igen berg med kameran'}
 RECHECK = {'it': 'Un limite di accesso qui va ricontrollato. Prima di partire, verificare con il Parco.', 'en': 'An access limit here needs to be checked again. Check with the park before you set out.', 'fr': 'Une restriction d’accès doit être vérifiée à nouveau ici. Renseignez-vous auprès du parc avant de partir.', 'es': 'Hay que volver a comprobar una restricción de acceso aquí. Consulte con el parque antes de salir.', 'de': 'Eine Zugangsbeschränkung muss hier neu geprüft werden. Bitte vor dem Aufbruch beim Park nachfragen.', 'sv': 'En begränsning av tillträdet här behöver kontrolleras igen. Fråga parken innan du ger dig av.'}
-CARD = {c: dict(zip(['facts2', 'town', 'towns', 'rank', 'rankWhy', 'prominence', 'prominenceWhy', 'position', 'origin', 'history'], row)) for c, row in {
+CARD = {c: dict(zip(['facts2', 'municipality', 'municipalities', 'rank', 'rankWhy', 'prominence', 'prominenceWhy', 'position', 'origin', 'history'], row)) for c, row in {
     'it': ['Dati', 'Comune della cima', 'Comuni, la cima è sul confine', 'Percentile di altezza', 'Su 100 cime italiane, circa {n} sono più basse. Calcolato su {t} cime con nome e quota su OpenStreetMap.', 'Prominenza', 'Quanto bisogna scendere, al minimo, per raggiungere un monte più alto.', 'Coordinate', 'Origine del nome', 'Storia'],
     'en': ['Facts', 'Municipality of the summit', 'Municipalities, the summit is on the border', 'Height percentile', 'Of 100 Italian peaks, about {n} are lower. Worked out from {t} peaks with a name and a height on OpenStreetMap.', 'Prominence', 'The least you have to descend to reach a higher mountain.', 'Coordinates', 'Origin of the name', 'History'],
     'fr': ['Données', 'Commune du sommet', 'Communes, le sommet est sur la limite', 'Percentile d’altitude', 'Sur 100 sommets italiens, environ {n} sont plus bas. Calculé sur {t} sommets ayant un nom et une altitude sur OpenStreetMap.', 'Proéminence', 'Le minimum à descendre pour atteindre une montagne plus haute.', 'Coordonnées', 'Origine du nom', 'Histoire'],
@@ -25,6 +25,7 @@ CARD = {c: dict(zip(['facts2', 'town', 'towns', 'rank', 'rankWhy', 'prominence',
     'sv': ['Fakta', 'Kommun vid toppen', 'Kommuner, toppen ligger på gränsen', 'Höjdpercentil', 'Av 100 italienska toppar är ungefär {n} lägre. Beräknat på {t} toppar med namn och höjd i OpenStreetMap.', 'Primärfaktor', 'Så långt måste man minst gå ned för att nå ett högre berg.', 'Koordinater', 'Namnets ursprung', 'Historia'],
 }.items()}
 num = lambda s: sorted(re.findall(r'\d+', re.sub(r'(?<=\d),(?=\d{3})', '', s)))
+for c in CARD: assert not set(CARD[c]) & set(K), 'a word of the card would replace another word'
 for c, row in UI.items():
     assert len(row) == len(K), (c, len(row), len(K))
     ui = dict(zip(K, row)); ui['grade'] = dict(zip(G, ui['grade'])); ui['camera'] = CAMERA[c]; ui['recheck'] = RECHECK[c]; ui.update(CARD[c])
