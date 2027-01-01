@@ -34,9 +34,21 @@
    "de": "Den Passo dei Monaci am Fuß des Berges nutzten schon Samniten und Römer. Auf der Abruzzen-Seite stehen die Ruinen eines Blockhauses aus dem 19. Jahrhundert, das gegen Räuberbanden gebaut wurde.",
    "sv": "Passet Passo dei Monaci vid bergets fot användes redan av samniter och romare. På Abruzzosidan finns ruinerna av ett litet fort från 1800-talet, byggt mot rövarband."
   },
+  "origin": {
+   "it": "Nel Medioevo il monte era detto «Aze». Il nome «Meta» compare solo tra Cinquecento e Seicento; il suo significato non è indicato dalla fonte.",
+   "en": "In the Middle Ages the mountain was called “Aze”. The name “Meta” appears only between the 16th and 17th centuries; our source does not give its meaning.",
+   "fr": "Au Moyen Âge, la montagne s’appelait « Aze ». Le nom « Meta » n’apparaît qu’entre le XVIe et le XVIIe siècle ; notre source n’en donne pas le sens.",
+   "es": "En la Edad Media el monte se llamaba «Aze». El nombre «Meta» aparece solo entre los siglos XVI y XVII; nuestra fuente no indica su significado.",
+   "de": "Im Mittelalter hieß der Berg »Aze«. Der Name »Meta« taucht erst zwischen dem 16. und 17. Jahrhundert auf; seine Bedeutung nennt unsere Quelle nicht.",
+   "sv": "Under medeltiden kallades berget ”Aze”. Namnet ”Meta” dyker upp först mellan 1500- och 1600-talet; vår källa anger inte vad det betyder."
+  },
   "sources": [
    {
     "url": "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/",
+    "licence": "Facts only, own words"
+   },
+   {
+    "url": "https://www.francescoraffaele.com/web-y2016/Camosciara-Canneto_NOTE.htm",
     "licence": "Facts only, own words"
    }
   ]
@@ -711,6 +723,234 @@
   "sources": [
    {
     "url": "https://en.wikipedia.org/wiki/Monte_Cassino",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n6609116005": {
+  "name": "Monte Tranquillo",
+  "origin": {
+   "it": "Verrebbe da «Tronchillo», per i boschi della zona.",
+   "en": "It is said to come from “Tronchillo”, after the woods in the area.",
+   "fr": "Il viendrait de « Tronchillo », d’après les bois de la région.",
+   "es": "Vendría de «Tronchillo», por los bosques de la zona.",
+   "de": "Er soll von »Tronchillo« kommen, wegen der Wälder der Gegend.",
+   "sv": "Det sägs komma från ”Tronchillo”, efter skogarna i trakten."
+  },
+  "history": {
+   "it": "La prima chiesa-rifugio sotto la cima fu voluta all’inizio del XII secolo da San Berardo, vescovo dei Marsi. La festa è l’ultima domenica di luglio.",
+   "en": "The first refuge church below the summit was founded in the early 12th century by Saint Berardo, bishop of the Marsi. Its feast is on the last Sunday of July.",
+   "fr": "La première église-refuge sous le sommet fut voulue au début du XIIe siècle par saint Bérard, évêque des Marses. La fête a lieu le dernier dimanche de juillet.",
+   "es": "La primera iglesia refugio bajo la cima la mandó levantar a principios del siglo XII San Berardo, obispo de los marsos. La fiesta es el último domingo de julio.",
+   "de": "Die erste Zufluchtskirche unter dem Gipfel ließ Anfang des 12. Jahrhunderts der heilige Berardus, Bischof der Marser, bauen. Das Fest ist am letzten Sonntag im Juli.",
+   "sv": "Den första tillflyktskyrkan nedanför toppen byggdes i början av 1100-talet på initiativ av sankt Berardo, marsernas biskop. Festen hålls sista söndagen i juli."
+  },
+  "sources": [
+   {
+    "url": "https://www.montagna.tv/266903/al-santuario-di-monte-tranquillo-nel-parco-nazionale-dabruzzo-lazio-e-molise/",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1323033863": {
+  "name": "Monte Amaro di Opi",
+  "origin": {
+   "it": "Nel Medioevo era chiamato «Monte Malo» o «Maro», da cui verrebbe il nome di oggi.",
+   "en": "In the Middle Ages it was called “Monte Malo” or “Maro”, from which today’s name is thought to come.",
+   "fr": "Au Moyen Âge, il s’appelait « Monte Malo » ou « Maro », d’où viendrait le nom actuel.",
+   "es": "En la Edad Media se llamaba «Monte Malo» o «Maro», de donde vendría el nombre actual.",
+   "de": "Im Mittelalter hieß er »Monte Malo« oder »Maro«; daraus soll der heutige Name entstanden sein.",
+   "sv": "Under medeltiden kallades det ”Monte Malo” eller ”Maro”, som dagens namn tros komma från."
+  },
+  "sources": [
+   {
+    "url": "https://www.francescoraffaele.com/web-y2016/Camosciara-Canneto_NOTE.htm",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1327344943": {
+  "name": "Monte Sterpi d'Alto",
+  "origin": {
+   "it": "Vuol dire «sterpi alti». L’idea che venga dal latino «stirps avita», ceppo degli antenati, è ritenuta fantasiosa.",
+   "en": "It means “high scrub”. The idea that it comes from the Latin “stirps avita”, ancestral stock, is considered fanciful.",
+   "fr": "Il signifie « broussailles hautes ». L’idée qu’il viendrait du latin « stirps avita », souche des ancêtres, est jugée fantaisiste.",
+   "es": "Significa «matorrales altos». La idea de que venga del latín «stirps avita», estirpe de los antepasados, se considera fantasiosa.",
+   "de": "Er bedeutet »hohes Gestrüpp«. Die Herleitung vom lateinischen »stirps avita«, Stamm der Ahnen, gilt als Fantasie.",
+   "sv": "Det betyder ”högt snår”. Tanken att det kommer från latinets ”stirps avita”, förfädernas stam, anses vara påhittad."
+  },
+  "sources": [
+   {
+    "url": "https://www.pescasseroliew.it/pillole-di-toponomastica-fantasiosa-i-casi-di-monte-sterpi-dalto-e-degli-zappineti-civitella-alfedena/",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1327345091": {
+  "name": "Monte Capraro",
+  "origin": {
+   "it": "Viene dalle capre: perché qui si portavano al pascolo, o perché solo loro riescono a passare su un terreno così aspro.",
+   "en": "It comes from goats: because they were grazed here, or because only they can cross such rough ground.",
+   "fr": "Il vient des chèvres : on les menait paître ici, ou elles seules peuvent franchir un terrain aussi rude.",
+   "es": "Viene de las cabras: porque pastaban aquí, o porque solo ellas logran cruzar un terreno tan áspero.",
+   "de": "Er kommt von den Ziegen: weil sie hier weideten oder weil nur sie in so rauem Gelände vorankommen.",
+   "sv": "Det kommer från getterna: för att de betade här, eller för att bara de tar sig fram i så svår terräng."
+  },
+  "sources": [
+   {
+    "url": "https://www.pescasseroliew.it/pillole-di-toponomastica-mucche-capre-orsi-e-camosci-nei-nomi-di-luogo-dellalta-val-di-sangro/",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n2924714804": {
+  "name": "Monte di Valle Caprara",
+  "origin": {
+   "it": "Prende il nome dalla Valle Caprara, la valle delle capre.",
+   "en": "It is named after the Valle Caprara, the valley of the goats.",
+   "fr": "Il doit son nom à la Valle Caprara, la vallée des chèvres.",
+   "es": "Toma el nombre de la Valle Caprara, el valle de las cabras.",
+   "de": "Er ist nach der Valle Caprara benannt, dem Tal der Ziegen.",
+   "sv": "Det har fått sitt namn efter Valle Caprara, getternas dal."
+  },
+  "sources": [
+   {
+    "url": "https://www.pescasseroliew.it/pillole-di-toponomastica-mucche-capre-orsi-e-camosci-nei-nomi-di-luogo-dellalta-val-di-sangro/",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n7172784685": {
+  "name": "Cima di Coppo dell'Orso",
+  "origin": {
+   "it": "Un «coppo» è una conca: il nome vuol dire conca dell’orso.",
+   "en": "A “coppo” is a hollow: the name means the bear’s hollow.",
+   "fr": "Un « coppo » est une cuvette : le nom signifie la cuvette de l’ours.",
+   "es": "Un «coppo» es una hondonada: el nombre significa hondonada del oso.",
+   "de": "Ein »coppo« ist eine Mulde: Der Name bedeutet Bärenmulde.",
+   "sv": "En ”coppo” är en sänka: namnet betyder björnens sänka."
+  },
+  "sources": [
+   {
+    "url": "https://www.pescasseroliew.it/pillole-di-toponomastica-mucche-capre-orsi-e-camosci-nei-nomi-di-luogo-dellalta-val-di-sangro/",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1325281787": {
+  "name": "Monte Palombo",
+  "origin": {
+   "it": "Uno studioso lo ha collegato all’antica Palumbinum, ma è solo un’ipotesi.",
+   "en": "One scholar has linked it to ancient Palumbinum, but this is only a hypothesis.",
+   "fr": "Un chercheur l’a rapproché de l’antique Palumbinum, mais ce n’est qu’une hypothèse.",
+   "es": "Un estudioso lo ha relacionado con la antigua Palumbinum, pero es solo una hipótesis.",
+   "de": "Ein Forscher hat ihn mit dem antiken Palumbinum verbunden, doch das ist nur eine Vermutung.",
+   "sv": "En forskare har kopplat det till det antika Palumbinum, men det är bara en hypotes."
+  },
+  "history": {
+   "it": "Nell’antichità qui passava il confine tra Marsi, Sanniti e Peligni. Palumbinum fu presa dal console Spurio Carvilio nel 293 a.C.",
+   "en": "In antiquity the border between Marsi, Samnites and Paeligni ran here. Palumbinum was taken by the consul Spurius Carvilius in 293 BC.",
+   "fr": "Dans l’Antiquité, la frontière entre Marses, Samnites et Péligniens passait ici. Palumbinum fut prise par le consul Spurius Carvilius en 293 av. J.-C.",
+   "es": "En la Antigüedad pasaba por aquí la frontera entre marsos, samnitas y pelignos. Palumbinum fue tomada por el cónsul Espurio Carvilio en 293 a. C.",
+   "de": "In der Antike verlief hier die Grenze zwischen Marsern, Samniten und Paelignern. Palumbinum wurde 293 v. Chr. vom Konsul Spurius Carvilius erobert.",
+   "sv": "Under antiken gick gränsen mellan marser, samniter och peligner här. Palumbinum intogs av konsuln Spurius Carvilius år 293 f.Kr."
+  },
+  "sources": [
+   {
+    "url": "https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1325310595": {
+  "name": "Monte Godi",
+  "origin": {
+   "it": "«Godi» verrebbe forse da un nome di persona longobardo, Gôdo.",
+   "en": "“Godi” may come from a Lombard personal name, Gôdo.",
+   "fr": "« Godi » viendrait peut-être d’un nom de personne lombard, Gôdo.",
+   "es": "«Godi» vendría quizá de un nombre de persona longobardo, Gôdo.",
+   "de": "»Godi« kommt vielleicht von einem langobardischen Personennamen, Gôdo.",
+   "sv": "”Godi” kommer kanske från ett langobardiskt personnamn, Gôdo."
+  },
+  "sources": [
+   {
+    "url": "https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n7519628612": {
+  "name": "Montagna di Godi",
+  "origin": {
+   "it": "«Godi» verrebbe forse da un nome di persona longobardo, Gôdo.",
+   "en": "“Godi” may come from a Lombard personal name, Gôdo.",
+   "fr": "« Godi » viendrait peut-être d’un nom de personne lombard, Gôdo.",
+   "es": "«Godi» vendría quizá de un nombre de persona longobardo, Gôdo.",
+   "de": "»Godi« kommt vielleicht von einem langobardischen Personennamen, Gôdo.",
+   "sv": "”Godi” kommer kanske från ett langobardiskt personnamn, Gôdo."
+  },
+  "sources": [
+   {
+    "url": "https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1326915538": {
+  "name": "Serra Rocca Chiarano",
+  "history": {
+   "it": "Il luogo è ricordato già nel Medioevo, con il nome di «Claranum».",
+   "en": "The place is already recorded in the Middle Ages, under the name “Claranum”.",
+   "fr": "Le lieu est déjà mentionné au Moyen Âge sous le nom de « Claranum ».",
+   "es": "El lugar ya se menciona en la Edad Media con el nombre de «Claranum».",
+   "de": "Der Ort ist schon im Mittelalter unter dem Namen »Claranum« belegt.",
+   "sv": "Platsen nämns redan under medeltiden, med namnet ”Claranum”."
+  },
+  "sources": [
+   {
+    "url": "https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n1317847029": {
+  "name": "Monte Leuci",
+  "history": {
+   "it": "Nel maggio 1944 era parte della linea Hitler. I francesi lo presero, lo persero il 21 maggio e attaccarono altre quattro volte quel giorno, fino a sfondare verso Pico. Nella chiesetta in cima un museo ricorda la battaglia.",
+   "en": "In May 1944 it was part of the Hitler Line. The French took it, lost it on 21 May and attacked four more times that day, until they broke through towards Pico. A museum in the small church on top recalls the battle.",
+   "fr": "En mai 1944, il faisait partie de la ligne Hitler. Les Français le prirent, le perdirent le 21 mai et attaquèrent encore quatre fois ce jour-là, jusqu’à percer vers Pico. Dans la petite église du sommet, un musée rappelle la bataille.",
+   "es": "En mayo de 1944 formaba parte de la línea Hitler. Los franceses lo tomaron, lo perdieron el 21 de mayo y atacaron otras cuatro veces ese día, hasta abrirse paso hacia Pico. En la pequeña iglesia de la cima, un museo recuerda la batalla.",
+   "de": "Im Mai 1944 gehörte er zur Hitler-Linie. Die Franzosen nahmen ihn ein, verloren ihn am 21. Mai und griffen an diesem Tag noch viermal an, bis sie Richtung Pico durchbrachen. In der kleinen Kirche auf dem Gipfel erinnert ein Museum an die Schlacht.",
+   "sv": "I maj 1944 var det en del av Hitlerlinjen. Fransmännen tog det, förlorade det den 21 maj och anföll fyra gånger till samma dag, tills de bröt igenom mot Pico. I den lilla kyrkan på toppen minner ett museum om slaget."
+  },
+  "sources": [
+   {
+    "url": "https://www.montecassinowartours.com/monte-leuci-battle-museum-in-pontecorvo/",
+    "licence": "Facts only, own words"
+   }
+  ]
+ },
+ "n4868594018": {
+  "name": "Monte Castrocielo",
+  "origin": {
+   "it": "Dal castello di Castrum Coeli, «fortezza del cielo», così detto per la sua posizione alta.",
+   "en": "From the castle of Castrum Coeli, “fortress of the sky”, so called for its high position.",
+   "fr": "Du château de Castrum Coeli, « forteresse du ciel », ainsi nommé pour sa position élevée.",
+   "es": "Del castillo de Castrum Coeli, «fortaleza del cielo», llamado así por su posición elevada.",
+   "de": "Von der Burg Castrum Coeli, »Festung des Himmels«, so genannt wegen ihrer hohen Lage.",
+   "sv": "Från borgen Castrum Coeli, ”himlens fästning”, som fick namnet för sitt höga läge."
+  },
+  "history": {
+   "it": "Nel VI secolo vi si rifugiarono famiglie di Aquino. L’abate Mansone di Montecassino vi fondò il castello alla fine del X secolo. Dal Cinquecento gli abitanti scesero a valle.",
+   "en": "Families from Aquino took refuge here in the 6th century. Abbot Mansone of Montecassino founded the castle at the end of the 10th century. From the 16th century the inhabitants moved down to the valley.",
+   "fr": "Des familles d’Aquino s’y réfugièrent au VIe siècle. L’abbé Mansone du Mont-Cassin y fonda le château à la fin du Xe siècle. À partir du XVIe siècle, les habitants descendirent dans la vallée.",
+   "es": "En el siglo VI se refugiaron aquí familias de Aquino. El abad Mansone de Montecassino fundó el castillo a finales del siglo X. Desde el siglo XVI los habitantes bajaron al valle.",
+   "de": "Im 6. Jahrhundert suchten hier Familien aus Aquino Zuflucht. Abt Mansone von Montecassino gründete die Burg Ende des 10. Jahrhunderts. Ab dem 16. Jahrhundert zogen die Bewohner ins Tal.",
+   "sv": "På 500-talet tog familjer från Aquino sin tillflykt hit. Abboten Mansone av Montecassino grundade borgen i slutet av 900-talet. Från 1500-talet flyttade invånarna ner i dalen."
+  },
+  "sources": [
+   {
+    "url": "https://www.italia.it/it/lazio/castrocielo/castello-di-castrum-coeli",
     "licence": "Facts only, own words"
    }
   ]

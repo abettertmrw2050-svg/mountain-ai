@@ -18,8 +18,9 @@ Position and pictures are processed on the phone and are not sent. The host can 
 
 - `site/` is the app, exactly as released.
 - `data/content.json` and `data/backup.json` come from the database. Texts, trails, access limits and their sources are changed in the editor, not in these files.
-- `data/origins.json` holds the origin of the name and the history of a peak, with sources, in six languages. It is not in the database: a change is approved with its pull request. Run `npm run build` after it.
-- `site/facts.json` gives each Italian peak its municipality, its prominence and its place among the named Italian peaks. `data/build/facts.py` makes it from open data.
+- `data/origins.json` holds the origin of the name and the history of a peak, with sources, in six languages. It is not in the database: a change is approved with its pull request. Without an entry the card says that there is no source yet. Run `npm run build` after it.
+- `data/activities.json` holds routes from official park sites, approved with the pull request. "Cosa fare" shows only activities whose source is a park site listed in `tools/content.py`; the others stay in the database, hidden. Every notice and activity names its source.
+- `site/facts.json` gives each Italian peak its municipality, its prominence and its place among the named Italian peaks of at least 500 m. `data/build/facts.py` makes it from open data.
 - `editor/` is the editor, a separate Cloudflare Worker with a D1 database. The rules for publishing are in `editor/migrations/`.
 - After a change to the page wording in `tools/lang.py`, run `npm run build`. Never edit the built files in `site/`.
 - The skyline on the start page is the real one seen from Barrea. `node tools/start-picture.js` draws it again from the terrain.

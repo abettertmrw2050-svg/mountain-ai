@@ -9,6 +9,7 @@ from shapely import STRtree, wkb
 from shapely.geometry import Point
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../site/'); W, N = 9, 45
 NEAR = 60          # a border this close to the summit, m, counts as on it: both municipalities are named
+LOWEST = 500       # only tops at least this high, m, are compared: Riccardo's choice, 2027-01-01
 SHOWN = 100        # a smaller prominence is too uncertain to show, m
 RELEASE = 'overturemaps-us-west-2/release/2026-12-16.0/'; f = pc.field
 
@@ -49,21 +50,22 @@ def province(i):
         p = L[i][2].representative_point(); c = [C[j][0] for j in ctree.query(p) if C[j][2].covers(p)]; county[i] = c[0] if c else None
     return county[i]
 
-# 1. The scale: every named top in Italy whose height is on the map, once.
+# 1. The scale: every named top in Italy of at least LOWEST metres on the map, once.
 def metres(t):
-    m = re.match(r'^\s*(\d{1,4})(?:[.,]\d+)?\s*(m|mt|metri)?\.?\s*$', t or ''); return int(m[1]) if m else None
+    t = re.sub(r'^(\d)\.(\d{3})(?=\D|$)', r'\1\2', re.sub(r'^m\.?\s*', '', (t or '').strip()))          # "m. 1347" and "1.658 m." are heights too
+    m = re.match(r'^(\d{1,4})(?:[.,]\d+)?\s*(m|mt|metri|m\.?\s*slm)?\.?$', t); return int(m[1]) if m else None
 italy = [g for *_, g in shape['region']]; itree = STRtree(italy); tops = []; seen = set(); tag = {}
 for x in land:
     t = dict(x['source_tags'] or []); i = x['sources'][0]['record_id'].split('@')[0]; g = wkb.loads(x['geometry']).representative_point(); h = metres(t.get('ele'))
     if metres(t.get('prominence')): tag[i] = metres(t['prominence'])
     n = (x['names'] or {}).get('primary')
-    if not n or not h or h > 4810: continue
+    if not n or not h or not LOWEST <= h <= 4810: continue
     key = (n.lower(), round(g.y * 200), round(g.x * 150))
     if key in seen or not any(italy[j].covers(g) for j in itree.query(g)): continue
     seen.add(key); tops.append(h)
 tops = np.sort(tops); print(len(tops), 'named tops in Italy, median', np.median(tops), 'highest', tops[-3:])
-# scale[p] is the lowest height that is higher than p % of them.
-scale = [int(next(h for h in range(0, 4900) if np.searchsorted(tops, h) >= len(tops) * p / 100)) for p in range(1, 100)]
+# The lowest height that is higher than p % of them, to the nearest whole number, for p from 1 to 99.
+scale = [int(next(h for h in range(0, 4900) if np.searchsorted(tops, h) >= len(tops) * (p - .5) / 100)) for p in range(1, 100)]
 
 # 2. Prominence, from the 90 m terrain: how far down the best way to a higher top goes.
 M = np.zeros((6001, 9601), np.int16)
@@ -112,5 +114,5 @@ for p in peaks:
 check.sort(key=lambda x: -abs(x[0])); print('prominence against the map,', len(check), 'peaks, median', np.median([abs(x[0]) for x in check]), 'over 60 m:', [x for x in check if abs(x[0]) > 60])
 rows = [[L[i][0], province(i), regions[L[i][1]].split('/')[0]] for i in places]
 with open(SITE + 'facts.json', 'w') as o:
-    o.write('{"tops":%d,\n"scale":%s,\n"places":[\n%s\n],\n"peaks":{\n%s\n}}\n' % (len(tops), json.dumps(scale), ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows), ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in out.items())))
+    o.write('{"lowest":%d,\n"tops":%d,\n"scale":%s,\n"places":[\n%s\n],\n"peaks":{\n%s\n}}\n' % (LOWEST, len(tops), json.dumps(scale), ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows), ',\n'.join(f'"{i}":{json.dumps(v, separators=(",", ":"))}' for i, v in out.items())))
 print(len(out), 'of', len(peaks), 'peaks in Italy;', sum(len(v[0]) > 1 for v in out.values()), 'on a border;', sum(len(v) > 1 for v in out.values()), 'with prominence;', os.path.getsize(SITE + 'facts.json'), 'bytes'); print([r for r in rows if not r[1]][:5], sorted({r[2] for r in rows}))
