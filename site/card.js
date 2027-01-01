@@ -38,7 +38,8 @@ window.Card = (box, p, { L, text, code, about, trails }) => {
   });
   // Without a source there is no text, and the card says so.
   const told = (title, t) => { const e = make('p'); e.append(t ? say(t) : L.noSource); box.append(make('h3', title), e); };
-  told(L.origin, a.origin); told(L.history, a.history); if (a.told) box.append(from(a.told));
+  // A minor top with the same name shows the texts of the one that has them, and says which.
+  told(L.origin, a.origin); told(L.history, a.history); if (a.toldOf) box.append(make('small', fill(L.toldOf, { t: a.toldOf[0], h: a.toldOf[1] }))); if (a.told) box.append(from(a.told));
   const trail = r => { const li = item(r.name || r.ref, r.url, [L.grade[r.difficulty] || r.difficulty, r.length_km && (+r.length_km.toFixed(1)).toLocaleString(code) + ' km', r.ascent_m && Math.round(r.ascent_m) + ' ' + L.up, r.time_forward && r.time_forward.replace(/^0/, '') + '\u00a0h'].filter(Boolean).join(', '), r.ref); (r.restrictions || []).forEach(x => li.lastChild.append(limit(x))); return li; };
   const all = t.trails || [];
   if (t.no_summit_trail) { const e = make('p'); e.append(say(t.no_summit_trail.it)); e.style.marginTop = '12px'; box.append(e); }

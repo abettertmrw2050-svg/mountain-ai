@@ -104,6 +104,7 @@
 "prominenceLow": "moins de 100 m",
 "prominenceTop": "Le sommet plus haut tout près est {t}, {h} m.",
 "prominenceNone": "Non calculée : les données du terrain ne suffisent pas ici.",
+"toldOf": "Ces textes concernent {t}, {h} m, sur la même montagne.",
 "drawn": "Dessin",
 "count3": "{n} sommets nommés dans cette vue. Les distances partent du lieu choisi.",
 "touch3": "Un doigt déplace le terrain. Deux doigts le rapprochent, le tournent et l’inclinent. Touchez un nom pour rejoindre le sommet.",

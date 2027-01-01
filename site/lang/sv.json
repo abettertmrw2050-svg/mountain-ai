@@ -104,6 +104,7 @@
 "prominenceLow": "mindre än 100 m",
 "prominenceTop": "Den högre toppen i närheten är {t}, {h} m.",
 "prominenceNone": "Inte beräknat: terrängdata räcker inte till här.",
+"toldOf": "Texterna gäller {t}, {h} m, på samma berg.",
 "drawn": "Teckning",
 "count3": "{n} namngivna toppar i den här vyn. Avstånden räknas från den valda platsen.",
 "touch3": "Ett finger flyttar terrängen. Två fingrar zoomar, vrider och lutar den. Tryck på ett namn för att komma till toppen.",
