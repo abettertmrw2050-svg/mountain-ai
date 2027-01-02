@@ -19,6 +19,8 @@ const origins = Object.entries(json('data/origins.json')), told = origins.flatMa
 rule('every name and history belongs to a known peak and has https sources with a recorded licence', origins.filter(([p, o]) => !ids.has(p) || !(o.origin || o.history) || !o.sources.length || !o.sources.every(s => https(s.url) && s.licence && s.licence !== 'Not checked')).map(([p, o]) => o.name));
 rule('every name and history is written in six languages', told.filter(([n, t]) => !LANGS.every(l => (t[l] || '').trim())).map(x => x[0]));
 rule('no name or history says that a trail is open', told.filter(([n, t]) => Object.values(t).some(saysOpen)).map(x => x[0]));
+const wiki = Object.entries(json('data/wikipedia.json'));
+rule('every Wikipedia link belongs to a known peak, and none to two', wiki.filter(([p, u], i) => !ids.has(p) || !/^https:\/\/it\.wikipedia\.org\/wiki\/[^\s"<>]+$/.test(u) || wiki.findIndex(x => x[1] === u) !== i).map(x => x[1]));
 const shared = Object.entries(json('site/descriptions.json')).filter(([p, d]) => d.toldOf).map(([p, d]) => [p, d.toldOf[0]]);
 rule('only tops with the same name share the name and history of the main one', [['n9813215206', 'Monte Cairo'], ['n2942145669', 'Monte Marsicano']].filter(([p, t]) => !shared.some(x => x[0] === p && x[1] === t)).map(x => x[1]).concat(['n2285409844', 'n2925606138', 'n11251315510'].filter(p => shared.some(x => x[0] === p))));
 const routes = Object.entries(json('data/activities.json')), shown = Object.entries(json('site/trails.json')), PARKS = ['parcoabruzzo.it', 'parcomajella.it', 'gransassolagapark.it', 'sibillini.net', 'parcosirentevelino.it', 'parcomontisimbruini.it', 'parcoaurunci.it'];
