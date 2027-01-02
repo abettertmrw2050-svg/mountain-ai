@@ -9,7 +9,7 @@ let code = 'it', L, text = {};
 const fill = (s, v) => s.replace(/\{(\w)\}/g, (m, k) => v[k]);
 const facing = a => L.points[Math.round(((a % 360) + 360) % 360 / 45) % 8];
 const START = { name: 'Pescasseroli', lat: 41.8081, lon: 13.7894 };
-const PLACES = [['Pescasseroli'], ['Arce'], ['Sora'], ['Roccasecca', 98]];   // quick starts, and which way to face first: Roccasecca looks at Monte Cairo
+const FACE = { Roccasecca: 98 };                         // which way a town looks first, if not at its largest peaks: Roccasecca looks at Monte Cairo
 const KX = Math.cos(42.7 * E.RAD);                       // width of a degree of longitude against latitude
 let T, peaks = [], towns = [], index, V = null, vis = [], spot = null, sel = null, shown = [];
 let face = 0, fov = 60, stretch = 2, job = 0;
@@ -329,6 +329,33 @@ function search() {
 }
 function take(i) { const h = hits[i]; if (!h) return; $('hits').hidden = true; $('q').value = ''; $('q').blur(); mapView = { lat: h.lat, lon: h.lon, z: Math.max(mapView.z, 220) }; go(h); }
 
+/* ---------- menu of the municipalities, from A to Z ---------- */
+function cities() {
+  const all = towns.filter(t => t[4]).map(t => ({ name: t[4] === 1 ? t[0] : t[4], lat: t[1], lon: t[2] })).sort((a, b) => a.name.localeCompare(b.name, 'it')), heads = {};
+  for (const c of all) {
+    const k = plain(c.name)[0].toUpperCase();
+    if (!heads[k]) { const h = heads[k] = make('h3', k), b = make('button', k); b.onclick = () => { const n = h.nextSibling; $('names').scrollTop += n.getBoundingClientRect().top - $('names').getBoundingClientRect().top - h.offsetHeight; n.focus({ preventScroll: true }); }; $('names').append(h); $('letters').append(b); }
+    const b = c.button = make('button', c.name); b.tabIndex = -1; b.onclick = () => { open(false); mapView = { lat: c.lat, lon: c.lon, z: Math.max(mapView.z, 420) }; go({ name: c.name, lat: c.lat, lon: c.lon, face: FACE[c.name] }); }; $('names').append(b);
+  }
+  const buttons = all.map(c => c.button), open = on => {
+    if (!on && $('cities').contains(document.activeElement)) $('pick').focus({ preventScroll: true });
+    $('cities').hidden = !on; $('pick').setAttribute('aria-expanded', on); if (!on) return;
+    // It opens at the town on screen, or at the top.
+    const now = spot && !spot.near && all.find(c => c.name === spot.name && E.toward(c.lat, c.lon, spot.lat, spot.lon).distance < 2000); buttons.forEach(b => b.removeAttribute('aria-current')); $('names').scrollTop = 0;
+    const b = now ? now.button : buttons[0]; if (now) { b.setAttribute('aria-current', 'true'); $('names').scrollTop = b.offsetTop - $('names').clientHeight / 2; }
+    b.focus({ preventScroll: true });
+  };
+  $('pick').onclick = () => open($('cities').hidden); $('pick').disabled = false;
+  document.addEventListener('pointerdown', e => { if (!$('city').contains(e.target)) open(false); });
+  $('city').addEventListener('focusout', e => { if (e.relatedTarget && !$('city').contains(e.relatedTarget)) open(false); });
+  $('cities').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); return open(false); }
+    const i = buttons.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+    if (to != null) { e.preventDefault(); buttons[clamp(to, 0, buttons.length - 1)].focus(); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && heads[e.key.toUpperCase()]) { heads[e.key.toUpperCase()].nextSibling.focus(); }
+  });
+}
+
 /* ---------- hands ---------- */
 function hands(c, move, tap, zoom) {
   const P = new Map(); let far = 0, gap = 0;
@@ -393,7 +420,7 @@ $('mine').onclick = () => locate(false);
     if (innerWidth < 600) fov = 45;
     index = await json('index.json'); T = new E.Terrain(load, index);
     [, peaks, towns, about, trails] = await Promise.all([T.start(), json('peaks.json'), json('towns.json'), extra('descriptions.json'), extra('trails.json')]);
-    $('places').append(...PLACES.map(([n, face]) => { const t = towns.find(t => t[0] === n), b = make('button', n); b.onclick = () => { mapView = { lat: t[1], lon: t[2], z: Math.max(mapView.z, 420) }; go({ name: n, lat: t[1], lon: t[2], face }); }; return b; }));
+    cities();
     $('mine').hidden = !canLocate; $('mode').hidden = false;
     // A link that ends in #3d opens the 3D view.
     if (location.hash === '#3d') solid();

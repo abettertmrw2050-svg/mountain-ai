@@ -87,6 +87,7 @@
 "near": "Près de {t}",
 "main": "Le sommet principal, {h}, est caché derrière.",
 "place": "La carte ne donne pas de nom à cette hauteur. C’est le nom du lieu qui s’y trouve.",
+"city": "Choisir une ville",
 "camera": "Reconnaître les montagnes avec la caméra",
 "recheck": "Une restriction d’accès doit être vérifiée à nouveau ici. Renseignez-vous auprès du parc avant de partir.",
 "facts2": "Données",
