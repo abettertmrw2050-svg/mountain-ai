@@ -18,7 +18,8 @@ const wrap = a => ((a + 540) % 360) - 180, clamp = (x, a, b) => Math.max(a, Math
 const km = m => m < 10000 ? (m / 1000).toLocaleString(code, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km' : Math.round(m / 1000) + ' km';
 const height = p => (p.approx ? L.approx : '') + p.height + ' m';
 let about = {}, trails = {};                             // pop-up texts and trails, by OpenStreetMap id
-const rich = p => !!(about[p.id] || trails[p.id]);
+// A link to Wikipedia alone does not count: only peaks with a text or a trail of their own stand out.
+const richId = id => { const a = about[id]; return !!(trails[id] || (a && Object.keys(a).some(k => k !== 'article'))); }, rich = p => richId(p.id);
 const dark = () => getComputedStyle(document.body).colorScheme === 'dark' || document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 const load = async n => { const r = await fetch(n); if (!r.ok) throw new Error(n + ' ' + r.status); return r.arrayBuffer(); };
 
@@ -252,7 +253,7 @@ function solid() {
       let chosen = null, row = null;
       scene = new window.Relief3D({
         glass, ink, terrain: T, peaks, towns,
-        look: () => { if (chosen !== sel) { chosen = sel; row = rowOf(sel); } return { dark: dark(), sel: row, short, rich: q => !!(about[q[8]] || trails[q[8]]), colours: { yellow: YELLOW, green: GREEN, black: BLACK } }; },
+        look: () => { if (chosen !== sel) { chosen = sel; row = rowOf(sel); } return { dark: dark(), sel: row, short, rich: q => richId(q[8]), colours: { yellow: YELLOW, green: GREEN, black: BLACK } }; },
         keep: () => [$('tools'), $('mode'), $('around')].map(e => [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight]),
         // On a phone the card lies over the lower part of the picture: the peak moves up into the part left free.
         lift: () => { const v = $('view').getBoundingClientRect(), c = $('peak').getBoundingClientRect(); return sel && c.width > v.width * .8 ? clamp((v.bottom - c.top) / v.height, 0, .7) : 0; },

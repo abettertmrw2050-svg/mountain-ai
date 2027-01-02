@@ -95,7 +95,8 @@
 "told": [
 "https://www.montagna.tv/237907/alla-conquista-dei-giganti-del-parco/",
 "https://www.francescoraffaele.com/web-y2016/Camosciara-Canneto_NOTE.htm"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Meta"
 },
 "n1327345091": {
 "it": "Una delle cime sopra la Camosciara, l’anfiteatro di calcare e dolomia che prende il nome dai camosci.",
@@ -127,7 +128,8 @@
 "origin": "«Godi» verrebbe forse da un nome di persona longobardo, Gôdo.",
 "told": [
 "https://caiscuola.cai.it/wp-content/uploads/2021/04/boccia.pdf"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Godi"
 },
 "n7519628612": {
 "it": "È cosparsa di doline: l’acqua scioglie il calcare e lascia un campo di conche nel terreno.",
@@ -170,7 +172,8 @@
 },
 "n3847041364": {
 "it": "Cima rocciosa e solitaria al confine tra Abruzzo e Lazio, la più alta del comune di Villavallelonga. Guarda sulla Val Roveto e sul Pizzo Deta.",
-"source": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/ ; https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/154278/1_relazione_generale_paf_villavallelonga_2019.pdf ; https://en.wikipedia.org/wiki/Monte_Cornacchia_(Abruzzi_Apennines)"
+"source": "https://www.montagna.tv/256366/al-rifugio-di-coppo-dellorso-dove-il-parco-dabruzzo-lazio-e-molise-e-piu-selvaggio/ ; https://regione.abruzzo.it/system/files/ambiente/tutela-territorio/vinca/154278/1_relazione_generale_paf_villavallelonga_2019.pdf ; https://en.wikipedia.org/wiki/Monte_Cornacchia_(Abruzzi_Apennines)",
+"article": "https://it.wikipedia.org/wiki/Monte_Cornacchia_(Appennino_abruzzese)"
 },
 "n7175103684": {
 "it": "Sulla cresta che porta al Monte Cornacchia, sopra i ghiaioni del Macerone e della Brecciosa.",
@@ -230,7 +233,13 @@
 },
 "n1930903441": {
 "it": "Cima esterna delle Mainarde, sopra Castel San Vincenzo. Conserva circhi glaciali.",
-"source": "https://it.wikipedia.org/wiki/Mainarde ; https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf"
+"source": "https://it.wikipedia.org/wiki/Mainarde ; https://regione.lazio.it/sites/default/files/PIANO_PNALM_2022/ALLEGATI_RELAZIONE_PIANO/PNALM_Piano%20del%20Parco%20-%20Relazione%20-%20All.%204%20-%20I%20geositi%20del%20PNALM.pdf",
+"origin": "Perché nelle giornate limpide dalla cima si possono vedere sia il Tirreno sia l’Adriatico.",
+"history": "Qui si combatté una battaglia importante della seconda guerra mondiale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Mare"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Mare"
 },
 "n1792964162": {
 "it": "Una delle cime esterne delle Mainarde, che da qui scendono verso le valli del Rapido e del Volturno.",
@@ -254,7 +263,8 @@
 },
 "n3114739228": {
 "it": "Una delle cime delle Mainarde, con una cresta rocciosa in vetta. Si trova sul versante laziale, sopra Picinisco e San Biagio Saracinisco.",
-"source": "https://it.wikipedia.org/wiki/Mainarde ; https://www.caifrosinone.it/D7/news/monte-forcellone-mainarde"
+"source": "https://it.wikipedia.org/wiki/Mainarde ; https://www.caifrosinone.it/D7/news/monte-forcellone-mainarde",
+"article": "https://it.wikipedia.org/wiki/Monte_Forcellone"
 },
 "n3377735593": {
 "it": "È un balcone sulla conca del Fucino, con il Velino e il Gran Sasso sullo sfondo.",
@@ -265,7 +275,8 @@
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Cairo",
 "https://en.wikipedia.org/wiki/Monte_Cairo"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cairo"
 },
 "n9922548051": {
 "origin": "I Romani chiamavano il massiccio Fiscellus, nel Medioevo era Monte Corno. «Gran Sasso d’Italia» compare su una carta del Settecento.",
@@ -285,14 +296,16 @@
 "history": "La prima salita è attribuita a Enrico Abbate e alla guida Giovanni Acitelli, l’8 settembre 1887. Forse il geologo Antonio Orsini ci arrivò già nel 1840, ma mancano prove certe.",
 "told": [
 "https://www.montagna.tv/132972/il-mistero-del-corno-piccolo-di-stefano-ardito/amp/"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Corno_Piccolo"
 },
 "n1321728571": {
 "history": "La parete nord, detta «l’Eiger dell’Appennino», fu salita per la prima volta il 20 settembre 1934 da Bruno Marsilii e Antonio Panza, di Pietracamela.",
 "told": [
 "https://www.montagna.tv/241139/storia-dellalpinismo-anno-1934/amp/",
 "https://www.montagna.tv/183343/gran-sasso-ditalia/amp/"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Camicia"
 },
 "n26863786": {
 "origin": "In una bolla papale del XIII secolo è «Mons Malus», monte cattivo, per la sua asprezza. Da lì il nome di oggi.",
@@ -300,29 +313,33 @@
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Amaro_(Maiella)",
 "https://en.wikipedia.org/wiki/Monte_Amaro"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Amaro"
 },
 "n26863998": {
-"origin": "Incerta. Un’ipotesi lo lega a due parole dei Marsi, «vel» e «inu», per sorgenti, fiumi o laghi.",
+"origin": "Incerta: secondo un’ipotesi viene da parole dei Marsi legate all’acqua, e ricorderebbe l’antico lago Fucino ai suoi piedi.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Velino",
 "https://pescararacconta.it/monte-velino-storia-natura-e-sentieri-della-grande-vetta-della-marsica/"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Velino"
 },
 "n26864002": {
 "origin": "Dal latino «victor», vincitore: supera tutti gli altri Monti Sibillini.",
 "history": "Una leggenda dice che il corpo di Ponzio Pilato finì nel lago di Pilato, sotto la cima.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Vettore"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Vettore"
 },
 "n26863987": {
-"origin": "Da «termine», confine: qui passava quello tra Stato Pontificio e Regno di Napoli. Il nome si impose sugli atlanti solo nell’Ottocento.",
-"history": "Il primo rifugio del massiccio arrivò nel 1901: era stato esposto a Parigi l’anno prima. La strada del 1933-1935 aprì la montagna al turismo.",
+"origin": "Da «termine», confine: qui finiva lo Stato Pontificio e cominciava il Regno di Napoli. Prima era «monte Gurgure».",
+"history": "Gli antichi lo conoscevano come «Mons Tetricus». Gli abitanti dei due versanti si incontravano quassù per fare mercato. Oggi è detto «la montagna di Roma».",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Terminillo",
 "https://csc.cai.it/wp-content/uploads/2018/01/rinaldi_1.pdf"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Terminillo"
 },
 "n6135166710": {
 "origin": "Discussa. Forse dal latino «ad meata», alle sorgenti, oppure da Tinia, dio degli Etruschi.",
@@ -333,12 +350,13 @@
 },
 "n1340939255": {
 "origin": "Probabilmente da Soranus, il dio a cui i Falisci avevano consacrato il monte.",
-"history": "Nel 1937 iniziò lo scavo di gallerie per proteggere il governo. Nella guerra le usò il comando tedesco di Kesselring, nella Guerra fredda una parte diventò un rifugio antiatomico.",
+"history": "Fu un luogo sacro per Falisci, Capenati e Sabini, poi per i Romani, che vi veneravano Apollo Sorano. In cima c’è l’eremo di San Silvestro, del VI secolo, sui resti del tempio di Apollo. Molti eremiti vissero sul monte.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Soratte",
 "https://en.wikipedia.org/wiki/Monte_Soratte",
 "https://www.geopop.it/alle-porte-di-roma-il-tunnel-antiatomico-usato-fino-alla-guerra-fredda-storia-del-bunker-del-monte-soratte/"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Soratte"
 },
 "n519870345": {
 "origin": "I Romani lo chiamavano Mons Circeius. La tradizione lo lega a Circe, la maga dell’Odissea.",
@@ -355,80 +373,92 @@
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Cavo",
 "https://www.italia.it/it/lazio/rocca-di-papa/via-sacra"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cavo"
 },
 "n830265233": {
 "origin": "L’ipotesi più diffusa è il greco «kòmaros», corbezzolo: il monte dei corbezzoli.",
 "history": "Ci vivevano già cacciatori del Paleolitico. Nel Medioevo arrivarono eremiti e benedettini, e dal 1561 al 1864 i camaldolesi.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Conero"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Conero"
 },
 "n1079805588": {
 "history": "Secondo alcuni è il «Cacume» che Dante nomina nel quarto canto del Purgatorio. Altri leggono il verso in modo diverso.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Cacume"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cacume"
 },
 "n26863979": {
-"history": "San Francesco si ritirava a pregare con i compagni nell’Eremo delle Carceri, sulle sue pendici. Anche Dante ricorda il monte nella Commedia.",
+"history": "Sul versante di Assisi, a 791 metri, c’è l’Eremo delle Carceri: nelle sue grotte san Francesco si ritirava a meditare con i compagni.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Subasio"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Subasio"
 },
 "n650171997": {
 "origin": "Da una chiesa che stava in cima, «Sancti Ianuarii in cima montis». Resta il dubbio se ricordi San Gennaro o il dio Giano.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Gennaro"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Gennaro"
 },
 "n26863815": {
 "history": "Ai suoi piedi c’è l’eremo di Fonte Avellana, del X secolo, ricordato da Dante. La croce in vetta è del 1901: il vento l’ha abbattuta e fu rialzata l’ultima volta nel 1963.",
 "told": [
 "https://www.montagna.tv/258624/sullappennino-marchigiano-dalleremo-di-fonte-avellana-al-monte-catria/",
 "https://it.wikipedia.org/wiki/Monte_Catria"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Catria"
 },
 "n818766664": {
-"origin": "Dalla Sibilla Appenninica, la profetessa che la leggenda fa vivere in una grotta vicino alla cima. Da qui il nome di tutti i Monti Sibillini.",
-"history": "Nel 1420 il francese Antoine de la Sale salì in cima e descrisse la grotta. L’ingresso è crollato per l’uso di esplosivi e non è più accessibile.",
+"origin": "Dalla Sibilla Appenninica, la maga che secondo la leggenda viveva nella grotta vicino alla cima.",
+"history": "Nel maggio 1420 Antoine de la Sale salì in cima da Montemonaco e raccontò la leggenda in un libro. Nell’Ottocento la riprese Richard Wagner nel «Tannhäuser».",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Sibilla",
 "https://www.montagna.tv/226364/sibilla-e-priora-le-regine-dei-monti-sibillini/amp/"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sibilla"
 },
 "n479302330": {
 "history": "Nel 1838 una donna al pascolo trovò per caso una statuetta di bronzo vicino al Lago degli Idoli. Gli scavi portarono alla luce molti reperti etruschi, oggi in parte al Louvre e al British Museum.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Falterona"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Falterona"
 },
 "n26863910": {
 "origin": "Probabilmente dalle nubi nere che spesso coprono la cima. Una tradizione lo lega invece al console Claudio Nerone, che combatté sul Metauro.",
 "history": "Nella Grotta delle Nottole gli scavi hanno trovato tracce umane tra il 2300 e il 1200 avanti Cristo.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Nerone"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Nerone"
 },
 "n1129651346": {
 "origin": "Sembra derivare da Quinto Fabio Labeone, generale e console romano.",
 "history": "La torre in vetta è legata a Davide Lazzaretti, il predicatore dell’Amiata dell’Ottocento.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Labbro"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Labbro"
 },
 "n26863936": {
-"origin": "La leggenda parla di un principe pisano fuggito in Garfagnana, morto e sepolto qui. Un nome più antico sarebbe Pizzo della Caranca.",
+"origin": "Una leggenda racconta di un giovane principe di Pisa fuggito in Garfagnana. Il nome più antico sarebbe «Pizzo della Caranca».",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Pisanino"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pisanino"
 },
 "n3140315349": {
-"origin": "Da «Pietrapana», cioè «Petrae Apuanae», i monti degli Apuani, antico popolo ligure.",
-"history": "Dante la nomina nell’Inferno come «Pietrapana». La ricordano anche Boccaccio, Ariosto, Pascoli e D’Annunzio.",
+"origin": "«Pania» viene da «Pietrapana», le «Petrae Apuanae»: i monti degli Apuani, antico popolo ligure.",
+"history": "Ludovico Ariosto, governatore della Garfagnana dal 1522 al 1525, la ricorda nei suoi versi come «la nuda Pania».",
 "told": [
 "https://it.wikipedia.org/wiki/Pania_della_Croce"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Pania_della_Croce"
 },
 "n665658985": {
 "origin": "Dall’oratorio costruito in cima nel Medioevo da Meco del Sacco. Prima si chiamava Monte Nero, forse per i boschi fitti, e poi Polesio.",
@@ -440,20 +470,24 @@
 "history": "In cima c’era un grande villaggio della tarda età del bronzo. Per i Romani la Silva Ciminia, la foresta intorno, era sacra e invalicabile.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Cimino"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cimino"
 },
 "n4993231784": {
-"history": "Restano le grandi mura di un abitato italico del V-IV secolo avanti Cristo, identificato con l’antica Pallanum.",
+"origin": "È legato a Pallanum, l’antica città sannita che stava sulla cima.",
+"history": "Della città, del V-IV secolo a.C., resta soprattutto la possente muraglia difensiva.",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Pallano"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pallano"
 },
 "n4311950317": {
 "origin": "Da Casinum, la città romana ai piedi del monte.",
 "history": "San Benedetto vi fondò il suo monastero intorno al 529. Fu distrutto dalle bombe alleate il 15 febbraio 1944 e ricostruito dopo la guerra.",
 "told": [
 "https://en.wikipedia.org/wiki/Monte_Cassino"
-]
+],
+"article": "https://it.wikipedia.org/wiki/Montecassino"
 },
 "n2924714804": {
 "origin": "Prende il nome dalla Valle Caprara, la valle delle capre.",
@@ -472,6 +506,2613 @@
 "history": "Nel VI secolo vi si rifugiarono famiglie di Aquino. L’abate Mansone di Montecassino vi fondò il castello alla fine del X secolo. Dal Cinquecento gli abitanti scesero a valle.",
 "told": [
 "https://www.italia.it/it/lazio/castrocielo/castello-di-castrum-coeli"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Castrocielo"
+},
+"Q97649592": {
+"history": "In cima c’era un abitato fortificato preromano, detto «Castellaccio». Il 27 e 28 maggio 1944, dopo lo sfondamento di Cassino, le Welsh Guards britanniche attaccarono questo colle e le Coldstream Guards il vicino Monte Piccolo. Poi gli Alleati avanzarono sulla Casilina ed entrarono ad Arce.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Grande_(Arce)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Grande_(Arce)"
+},
+"Q142867489": {
+"origin": "È il più basso dei due colli vicini: l’altro è Monte Grande. La località fra i due si chiama Tramonti, cioè «tra i monti».",
+"history": "Il 27 e 28 maggio 1944, dopo lo sfondamento di Cassino, le Coldstream Guards britanniche attaccarono questo colle e le Welsh Guards Monte Grande. La battaglia aprì agli Alleati la strada per Arce.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Piccolo_(Arce)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Piccolo_(Arce)"
+},
+"n1148876920": {
+"origin": "Le «tre potenze» erano i tre stati che qui confinavano: il Granducato di Toscana, il Ducato di Modena e il Ducato di Lucca.",
+"history": "Il vicino Passo di Annibale deve il nome alla tradizione secondo cui il condottiero cartaginese passò di qui marciando verso Roma.",
+"told": [
+"https://it.wikipedia.org/wiki/Alpe_Tre_Potenze"
+],
+"article": "https://it.wikipedia.org/wiki/Alpe_Tre_Potenze"
+},
+"n1253989071": {
+"history": "Tra VI e VII secolo fece parte della linea difensiva bizantina contro i Longobardi. Il 14 luglio 1944, a San Severo sul versante sud-ovest, i nazisti rastrellarono 20 abitanti e ne uccisero 17: un monumento li ricorda.",
+"told": [
+"https://it.wikipedia.org/wiki/Alpe_di_Poti"
+],
+"article": "https://it.wikipedia.org/wiki/Alpe_di_Poti"
+},
+"n1730919899": {
+"origin": "Un tempo la cima era coperta di rododendri, che in fiore le davano un colore rosa-rosso.",
+"history": "Sul suo fianco passa la Via Ducale, costruita fra il 1819 e il 1823 per unire i ducati di Modena e di Lucca senza attraversare la Toscana.",
+"told": [
+"https://it.wikipedia.org/wiki/Balzo_delle_Rose"
+],
+"article": "https://it.wikipedia.org/wiki/Balzo_delle_Rose"
+},
+"n1814857090": {
+"origin": "«Blockhaus» è una parola tedesca che indica una costruzione fortificata di tronchi: qui ce n’era una.",
+"history": "Il fortino di legno fu costruito intorno al 1863 per contrastare i briganti e restò in uso fino al 1867. Ne rimane la base in pietra. Poco lontano, sulla Tavola dei Briganti, si leggono ancora le scritte incise dalla «Banda della Maiella».",
+"told": [
+"https://it.wikipedia.org/wiki/Cima_Blockhaus"
+],
+"article": "https://it.wikipedia.org/wiki/Cima_Blockhaus"
+},
+"n1814857087": {
+"origin": "Viene da un diminutivo dialettale di «morra», cresta rocciosa: descrive il lato occidentale, il più aspro.",
+"history": "Fu scalata per la prima volta nel 1937 da Ciro Manzini, alpinista di Fara San Martino.",
+"told": [
+"https://it.wikipedia.org/wiki/Cima_delle_Murelle"
+],
+"article": "https://it.wikipedia.org/wiki/Cima_delle_Murelle"
+},
+"n11763237645": {
+"origin": "Viene da un errore: dal XVI al XIX secolo si credette che Montefiascone fosse l’antica Falerii, capitale dei Falisci, che era invece dove oggi c’è Civita Castellana.",
+"told": [
+"https://it.wikipedia.org/wiki/Colle_Falisco"
+],
+"article": "https://it.wikipedia.org/wiki/Colle_Falisco"
+},
+"n4623449235": {
+"origin": "Prende il nome dalla croce che sta sulla cima.",
+"told": [
+"https://it.wikipedia.org/wiki/Colle_La_Croce"
+],
+"article": "https://it.wikipedia.org/wiki/Colle_La_Croce"
+},
+"n5161882639": {
+"origin": "Le gatte non c’entrano: è una storpiatura di «Colle alla Guata», dal verbo antico «guatare», osservare. Era un punto di avvistamento.",
+"told": [
+"https://it.wikipedia.org/wiki/Colle_alla_Gatta"
+],
+"article": "https://it.wikipedia.org/wiki/Colle_alla_Gatta"
+},
+"n3437325076": {
+"origin": "Nel 1840 era «Colle ai Dutti», dal latino «ductus», corso d’acqua. La forma «Colle di Tutti», colle di tutti, appare solo nel Novecento.",
+"history": "Sul colle restano i ruderi di un recinto per capre. Più in basso, la Grotta della Leccia fu riparo di pastori e poi rifugio durante la seconda guerra mondiale.",
+"told": [
+"https://it.wikipedia.org/wiki/Colle_di_Tutti"
+],
+"article": "https://it.wikipedia.org/wiki/Colle_di_Tutti"
+},
+"n11342451152": {
+"origin": "Prende il nome dall’Eremo dei Camaldoli, fondato nel 1585 nel punto più alto.",
+"told": [
+"https://it.wikipedia.org/wiki/Collina_dei_Camaldoli"
+],
+"article": "https://it.wikipedia.org/wiki/Collina_dei_Camaldoli"
+},
+"n535301158": {
+"origin": "Deriva dalla forma della parete nord: una serie di balze di roccia che sembrano gradini.",
+"told": [
+"https://it.wikipedia.org/wiki/Corno_alle_Scale"
+],
+"article": "https://it.wikipedia.org/wiki/Corno_alle_Scale"
+},
+"n12532792437": {
+"origin": "Probabilmente dal latino «insula», isola: il promontorio è unito all’Elba solo da un istmo basso. Un’altra ipotesi lo lega al latino «infera», luogo basso.",
+"told": [
+"https://it.wikipedia.org/wiki/Enfola"
+],
+"article": "https://it.wikipedia.org/wiki/Enfola"
+},
+"n2555526801": {
+"origin": "Dal latino «phalesia» o, più probabilmente, dal francone «falisa», parete a strapiombo: il lato ovest è tutto costoni di roccia.",
+"history": "Ogni 8 maggio i fedeli di Forino e Contrada salgono al piccolo santuario di San Michele. Una grotta con acqua sorgiva è detta rifugio dei soldati longobardi di Romualdo.",
+"told": [
+"https://it.wikipedia.org/wiki/Faliesi"
+],
+"article": "https://it.wikipedia.org/wiki/Faliesi"
+},
+"n2720735588": {
+"origin": "Da una roccia che somiglia a un «tròppolo», il blocco squadrato di legno usato un tempo per spremere l’uva.",
+"history": "Vi restano i ruderi della chiesetta di San Frediano e due recinti per capre.",
+"told": [
+"https://it.wikipedia.org/wiki/Il_Troppolo"
+],
+"article": "https://it.wikipedia.org/wiki/Il_Troppolo"
+},
+"n726380966": {
+"origin": "«Galera» vuol dire prigione: forse perché i recinti per capre, visti da lontano, sembravano luoghi di reclusione. Il nome appare su una carta del 1780.",
+"told": [
+"https://it.wikipedia.org/wiki/La_Galera_(Elba)"
+],
+"article": "https://it.wikipedia.org/wiki/La_Galera_(Elba)"
+},
+"n2772914485": {
+"origin": "Forse dal latino «tabella», tavoletta, per la grande roccia squadrata in cima; o nel senso di pianoro, per la sommità piatta.",
+"history": "Sul versante sud-est cadde l’aereo del volo Itavia Roma-Genova.",
+"told": [
+"https://it.wikipedia.org/wiki/La_Tabella"
+],
+"article": "https://it.wikipedia.org/wiki/La_Tabella"
+},
+"n2772914486": {
+"origin": "Dalla grande roccia squadrata sulla vetta, simile a una tavola. Il nome è documentato dal 1840.",
+"told": [
+"https://it.wikipedia.org/wiki/La_Tavola"
+],
+"article": "https://it.wikipedia.org/wiki/La_Tavola"
+},
+"n726380941": {
+"origin": "Da tre basse cinte di mura, costruite qui nel II millennio a.C.",
+"history": "Era un villaggio dell’età del bronzo, abitato fino al tempo degli Etruschi. I reperti, tra cui vasi, proiettili da fionda e una moneta di Siracusa, sono esposti al museo archeologico di Marciana.",
+"told": [
+"https://it.wikipedia.org/wiki/Le_Mure"
+],
+"article": "https://it.wikipedia.org/wiki/Le_Mure"
+},
+"n2469227851": {
+"history": "Per secoli segnò il confine tra il Regno di Napoli e lo Stato della Chiesa.",
+"told": [
+"https://it.wikipedia.org/wiki/Macera_della_Morte"
+],
+"article": "https://it.wikipedia.org/wiki/Macera_della_Morte"
+},
+"n1819080054": {
+"history": "Qui passava il confine tra due province del Regno di Napoli, il Principato Ulteriore e il Principato Citeriore.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Accellica"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Accellica"
+},
+"n4851088194": {
+"history": "La vetta è cinta da circa tre chilometri di mura megalitiche: era una fortezza dei Sanniti, del VI secolo a.C. La statua del Redentore è del 1902, una delle venti volute da papa Leone XIII. La prima domenica di agosto vi sale un pellegrinaggio da Cerreto Sannita.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Acero"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Acero"
+},
+"n482024117": {
+"history": "Ai piedi del monte sta la Torre di Acquapuzza, posto di guardia sulla strada da Roma a Napoli.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Acquapuzza"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Acquapuzza"
+},
+"n1814857088": {
+"origin": "Un tempo non aveva nome. A fine Ottocento l’Istituto Geografico Militare gli diede quello di una sorgente che i pastori chiamavano così, sul versante orientale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Acquaviva"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Acquaviva"
+},
+"n970729615": {
+"history": "In vetta ci sono i resti di un santuario del VI-V secolo a.C., dove si venerava una divinità dei pastori.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Acuto_(Umbria)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Acuto_(Umbria)"
+},
+"n10793074436": {
+"history": "Ai suoi piedi, intorno al VI secolo a.C., tribù osche fondarono i villaggi da cui nacque la romana Nuceria. Dall’VIII secolo i benedettini vi costruirono l’abbazia di Santa Maria Maddalena in Armillis.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Albino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Albino"
+},
+"n1295156239": {
+"history": "Sulla spalla sud, a 1.252 metri, c’è la statua del Redentore, voluta da papa Leone XIII per il Giubileo del 1900: per questo la cima è detta anche «del Redentore».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Altino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Altino"
+},
+"n2523463709": {
+"history": "Sul versante ovest un sentiero segue un’antica via di lizza: qui i cavatori facevano scivolare a valle blocchi di marmo anche di 10 tonnellate.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Alto_di_Sella"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Alto_di_Sella"
+},
+"n2474940650": {
+"origin": "Era una cima senza nome. Il 28 agosto 1926 il Club Alpino Italiano dell’Aquila la battezzò in onore della città.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Aquila_(Gran_Sasso)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Aquila_(Gran_Sasso)"
+},
+"n3481530695": {
+"origin": "Di origine incerta: forse dalla forma del rilievo, forse dal latino «arx», fortezza in alto.",
+"history": "Già nel 1576 si scriveva che qui si cavavano marmi e che ai piedi del monte c’erano miniere di zolfo e di vetriolo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Arco"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Arco"
+},
+"n9823931269": {
+"history": "Sul versante sud-ovest, a circa 1.337 metri sotto una parete a strapiombo, c’è il santuario della Santissima Trinità di Vallepietra, meta di pellegrini.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Autore"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Autore"
+},
+"n4760691872": {
+"origin": "Dal castello di Vezzano, che nell’alto Medioevo stava sulla cima: «a Vezzano» è diventato «Avezzano».",
+"history": "Il castello apparteneva alla famiglia bolognese dei Galluzzi. Poco a sud sono state trovate tombe villanoviane dell’età del ferro.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Avezzano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Avezzano"
+},
+"n3342782737": {
+"origin": "Probabilmente da «barba», nel senso botanico: una pianta o la sua radice.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Barbatoia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Barbatoia"
+},
+"n387490780": {
+"origin": "Incerta: forse da una grande battaglia tra Goti e Bizantini nel VI secolo, forse dall’epoca longobarda. Nel Medioevo era «Monte de Batalla».",
+"history": "La rocca in cima è ricordata dal 1154 e fu contesa per secoli. Nel settembre 1944, sulla Linea Gotica, il monte fu tenuto da partigiani e soldati americani e poi britannici: le cannonate distrussero quasi tutta la rocca. Un monumento ricorda i caduti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Battaglia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Battaglia"
+},
+"n3025050852": {
+"history": "Nella seconda guerra mondiale fu un punto strategico e teatro della battaglia che porta il suo nome. Poco a nord c’è il santuario di Ronchidoso.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Belvedere_(Appennino_tosco-emiliano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Belvedere_(Appennino_tosco-emiliano)"
+},
+"n571432740": {
+"history": "Poco sotto la vetta ci sono i resti di una rocca degli Ubaldini, che avrebbe dovuto controllare la via antica tra il Mugello e Monghidoro.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Beni"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Beni"
+},
+"n4311973989": {
+"history": "In cima ci sono ruderi detti «le tre cornette», forse di una torre medievale di avvistamento. Le leggende parlano di tesori nascosti dai briganti. Il «castrum di Bertona» è citato nel 1231 in un elenco di fortezze da riparare di Federico II.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Bertona"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Bertona"
+},
+"n1285923842": {
+"origin": "Probabilmente dal latino «bibo», bere: il monte era ricco di sorgenti. Nel Medioevo era «monte de Bibula».",
+"history": "Qui vissero insieme Etruschi e Celti, dal V al II secolo a.C. Gli scavi hanno trovato un villaggio, 170 tombe e un deposito di offerte. I reperti sono nel museo Fantini di Monterenzio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Bibele"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Bibele"
+},
+"n2149417474": {
+"origin": "Dal latino volgare «brusiare», bruciare. Forse per i fuochi di segnalazione sulla cima, o perché i pastori bruciavano le erbe per avere pascoli migliori.",
+"history": "Su alcuni massi ci sono figure umane e croci incise, di epoca protostorica e medievale. Nella Resistenza fu la base di due formazioni partigiane, ricordate dal Parco della Resistenza sulle sue pendici.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Brugiana"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Brugiana"
+},
+"n546959841": {
+"origin": "Da «calamita», la magnetite: il minerale di ferro di cui sono ricche le miniere del posto. Il nome è documentato dal XVI secolo.",
+"history": "Il ferro si estraeva già al tempo degli Etruschi. In cima c’è una stazione dell’Aeronautica Militare, costruita nel 1958.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calamita"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calamita"
+},
+"n3475058356": {
+"origin": "Incerta: forse da «cala», come forma del terreno, forse dal nome di persona latino Calendius.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calendozio"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calendozio"
+},
+"n26863806": {
+"origin": "«Calvo» perché la cima è del tutto brulla, mentre intorno ci sono foreste fitte.",
+"history": "Asce e selci trovate sugli altopiani vicini mostrano che l’uomo viveva qui già nel Neolitico.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calvo_(Gargano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_(Gargano)"
+},
+"n1372018089": {
+"history": "I suoi giacimenti di pirite sono stati sfruttati da miniere.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calvo_(Gavorrano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_(Gavorrano)"
+},
+"n2558772543": {
+"history": "Sui suoi contrafforti restano i ruderi del castello Gerione, a sud, e del monastero di San Cataldo, a est.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calvo_(Picentini)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_(Picentini)"
+},
+"n4966772398": {
+"history": "Sul versante ovest c’è il convento della Santissima Trinità, che dà il nome alla riserva naturale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calvo_(Santa_Fiora)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_(Santa_Fiora)"
+},
+"n2333429901": {
+"history": "Sul percorso da Vignola di Subiaco si trovano i resti del monastero di Santa Chelidonia.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Calvo_(Simbruini)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_(Simbruini)"
+},
+"n4729690324": {
+"history": "Faceva parte della linea difensiva tedesca Bernhardt. Dal 6 novembre al 9 dicembre 1943 qui e sulle cime vicine, come monte La Defensa, si combatté duramente fra Alleati e tedeschi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Camino_(Appennino_sannita)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Camino_(Appennino_sannita)"
+},
+"n5669364389": {
+"origin": "Discussa: due studiosi hanno proposto un’origine etrusca o ligure, ma non è certa. Su una carta francese del 1791 è «Mont le Cabanne».",
+"history": "Una leggenda del Settecento dice che le sue sorgenti arrivano dalla Corsica, passando sotto il mare. Nel 1851 un geologo propose di chiamare la sua roccia «granito ilvaico», da Ilva, nome latino dell’Elba.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Capanne"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Capanne"
+},
+"n828751307": {
+"history": "In cima c’è uno dei venti monumenti al Redentore voluti da papa Leone XIII, nato ai suoi piedi, a Carpineto Romano. La croce fu inaugurata il 29 agosto 1901.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Capreo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Capreo"
+},
+"n813782768": {
+"origin": "Dai cardi, che qui crescono numerosi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cardosa"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cardosa"
+},
+"n2437004128": {
+"history": "In cima c’è il santuario di Santa Maria del Carmine.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Carmine"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Carmine"
+},
+"n2351945195": {
+"history": "Sulla montagna, nel comune di Montecopiolo, c’è l’Eremo del Monte Carpegna, santuario e luogo di culto.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Carpegna"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Carpegna"
+},
+"n8224724392": {
+"origin": "Dai «carusi»: qui sarebbero i giovani puledri che pascolano sul monte.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Caruso"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Caruso"
+},
+"n607948260": {
+"history": "Qui c’era un abitato etrusco del III secolo a.C.: ne restano due cinte di mura. Nella vicina Pian dei Lupi è stata trovata la sua probabile necropoli.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Carvoli"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Carvoli"
+},
+"n2464105170": {
+"origin": "Verrebbe da un castello del conte Mainardo di Siffredo, che nel 977 ebbe queste terre dal vescovo di Fermo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Castel_Manardo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Castel_Manardo"
+},
+"n5245929042": {
+"origin": "Dal castello che il comune di Bologna costruì qui nel 1226. Prima si chiamava Monte Leone.",
+"history": "Nella seconda guerra mondiale la Forza di spedizione brasiliana lo conquistò dopo una lunga battaglia sulla Linea Gotica. In Brasile molte città e quartieri portano il nome «Monte Castelo».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Castello_(Appennino_tosco-emiliano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Castello_(Appennino_tosco-emiliano)"
+},
+"n1444430084": {
+"history": "Nel settembre e ottobre 1944 qui si combatté tra Alleati e tedeschi, negli stessi giorni di Monte Battaglia. Dal 2004 una targa in vetta ricorda i caduti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cece"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cece"
+},
+"n5640119091": {
+"origin": "Ci sono più teorie. Una lo fa venire da «Mons Cecilii», dalla famiglia romana dei Cecili, arrivata qui con i coloni di Silla.",
+"history": "Dagli Etruschi ai primi del Novecento vi si cavò la pietra serena per Fiesole e Firenze. Secondo la leggenda, Leonardo da Vinci provò da qui, nel 1506, una delle sue macchine volanti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Ceceri"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Ceceri"
+},
+"n1295128167": {
+"origin": "Secondo una tradizione di marinai, la cima affusolata somiglia al profilo di un cefalo, il pesce.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cefalo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cefalo"
+},
+"n3437328670": {
+"origin": "Probabilmente dai «cenni» di fumo: segnali usati nel Medioevo per avvertire di pericoli e incursioni di pirati.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cenno"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cenno"
+},
+"n3721974712": {
+"history": "Antichi sentieri univano i tanti borghi della zona. Grotte e ricoveri per il bestiame ricordano una vita fatta di pastorizia e di bosco.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Ceresa"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Ceresa"
+},
+"n2286421800": {
+"history": "Un documento del X secolo ricorda la donazione di una parte del monte alla chiesa di San Trifone di Ravello.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cerreto"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cerreto"
+},
+"n1712376217": {
+"history": "Le grotte di Belverde, a nord della cima, furono frequentate già nella preistoria. La grande croce in vetta è del 1967: papa Paolo VI ne accese le luci a distanza il 29 giugno 1968.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cetona"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cetona"
+},
+"n26863826": {
+"history": "Tra la cima e Capizzo, incastonata nella roccia, c’è la cappella medievale di San Mauro, patrono del borgo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Chianiello"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Chianiello"
+},
+"n8490367152": {
+"history": "In cima ci sono i resti di un vecchio osservatorio della Marina militare.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cicoli"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cicoli"
+},
+"n26863828": {
+"history": "Anticamente era detto «Alpe de Nona». In vetta ci sono tracce di presenza romana, e una salita è ricordata già nel 1569. Dal 1937 c’è una base dell’Aeronautica e dal 1946 la stazione meteo funziona giorno e notte.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cimone_(Appennino)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cimone_(Appennino)"
+},
+"n1895225875": {
+"history": "I suoi giacimenti di cinabro, da cui si ricava il mercurio, furono sfruttati già nel Medioevo dagli Aldobrandeschi. Quasi tutte le miniere sono oggi dismesse.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Civitella_(Toscana)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Civitella_(Toscana)"
+},
+"n1687700660": {
+"history": "L’Antro del Corchia, grande grotta nel cuore del monte, fu scoperto nel 1840 da Emilio Simi, naturalista di Levigliani. Lo chiamò «buca di Eolo» per il vento fresco che ne usciva.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Corchia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Corchia"
+},
+"n576115708": {
+"history": "Un valico vicino era detto «dei Tre Termini»: lì si toccavano il Granducato di Toscana, il Ducato di Modena e lo Stato della Chiesa. Secondo alcuni archeologi, nel 217 a.C. Annibale passò dal vicino Passo dello Strofinatoio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cornaccio"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cornaccio"
+},
+"n807151576": {
+"origin": "È uno sperone di roccia che ricorda un corno: da qui il nome.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cornaccione"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cornaccione"
+},
+"n726381012": {
+"history": "Il nome è documentato dal 1820. Nei pressi c’è uno degli antichi recinti per capre meglio conservati dell’Elba.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Corto"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Corto"
+},
+"n2343897186": {
+"history": "In vetta ci sono i resti di una fortificazione sannita del I millennio a.C., da cui si controllava tutta la piana di Bojano. Poco lontano c’è l’eremo di Sant’Egidio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Crocella"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Crocella"
+},
+"n26863845": {
+"origin": "Forse da «kukka», parola italica per un’altura tondeggiante, usata come luogo di culto. Altre ipotesi pensano alla grande grotta dentro il monte o alla cima a cupola.",
+"history": "Dal 1291 la parte centrale del massiccio è proprietà collettiva degli «Uomini Originari» di Costacciaro, tramandata ai discendenti delle famiglie di allora. Ai piedi c’è l’eremo di San Girolamo, nato intorno all’anno Mille.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cucco_(Umbria)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cucco_(Umbria)"
+},
+"n535301159": {
+"origin": "Ha l’aspetto di una cupola erbosa e regolare: da qui il nome.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Cupolino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Cupolino"
+},
+"n4966772416": {
+"origin": "Verrebbe da Caffaro, nome di persona ligure.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Càfferi"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Càfferi"
+},
+"n3763370337": {
+"history": "Nel 217 a.C. Annibale sarebbe passato con l’esercito dal vicino Passo della Vecchia. Per quasi due secoli di lì passarono i tronchi di abete e faggio destinati ai cantieri navali.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Dente_della_Vecchia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Dente_della_Vecchia"
+},
+"n1295135997": {
+"origin": "Probabilmente dalla profonda insenatura sul lato sud, che ricorda la bocca di un drago.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Dragone_(Aurunci)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Dragone_(Aurunci)"
+},
+"n3465967210": {
+"origin": "Anticamente era «Euple», da cui «Ecla» e poi «Echia». Altri lo fanno venire da Ercole o dalla ninfa Egle.",
+"history": "Qui, nell’VIII secolo a.C., i Cumani fondarono Partenope, la prima Napoli. Restano tracce della grande villa romana di Lucullo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Echia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Echia"
+},
+"n868481692": {
+"origin": "Dalla sua forma, che ricorda un elefante.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Elefante"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Elefante"
+},
+"n26863248": {
+"history": "Vicino alla cima c’è una chiesetta del 1459 scavata nel tufo, dedicata a San Nicola di Bari: un tempo era un eremo. L’ultima eruzione dell’isola conosciuta è del 1302.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Epomeo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Epomeo"
+},
+"n746496324": {
+"history": "Ai suoi piedi, al passo del Paretaio, arriva ogni anno a inizio giugno la camminata da Imola sui sentieri dei partigiani della 36ª Brigata Garibaldi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Faggiola"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Faggiola"
+},
+"n3426491609": {
+"origin": "Dalle faggete che crescono sulle sue pendici: alcuni faggi hanno più di quattrocento anni.",
+"history": "Il suo legname servì al cantiere navale di Castellammare di Stabia, voluto dal re Ferdinando nel 1783. Il santuario di San Michele di oggi fu finito nel 1950.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Faito"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Faito"
+},
+"n2193831536": {
+"history": "Tra la cima e Magliano Vetere c’è la cappella rupestre medievale di Santa Lucia, patrona del borgo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Faito_(Cilento)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Faito_(Cilento)"
+},
+"n3475111428": {
+"origin": "Dagli alberi di fico che crescono qui. Nel 1840 era scritto «Il Fico».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Fico"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Fico"
+},
+"n1663578372": {
+"origin": "Dalla fessura nella roccia della cima, che sembra una finestra. Il nome antico, Monte Pertuso, voleva dire monte bucato.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Finestra"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Finestra"
+},
+"n2996179885": {
+"origin": "Verrebbe dal latino «faux», gola: significherebbe «grande gola», per la forra rocciosa che scende dalla cima.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Focalone"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Focalone"
+},
+"n2414449615": {
+"history": "Nella faggeta c’è l’eremo di San Girolamo, scavato in una roccia vulcanica: dal 1525 vi abitò per alcuni anni Girolamo Gabrielli, nobile di Siena. Il convento del monte nacque da un oratorio longobardo del VII secolo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Fogliano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Fogliano"
+},
+"n1743183800": {
+"history": "Nel 1944 di qui passava la Linea Gotica: in cima ci sono ancora trincee e gallerie. Gli Alleati salirono da un vecchio sentiero che i tedeschi non conoscevano e vinsero la battaglia in due giorni.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Folgorito"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Folgorito"
+},
+"n1557663227": {
+"history": "Da qui nasce il Tevere. Alla sorgente c’è dal 1934 una colonna di epoca romana con un’aquila e tre teste di lupa. Nel Medioevo la zona era piena di castelli e rocche.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Fumaiolo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Fumaiolo"
+},
+"n735987458": {
+"history": "È noto per il santuario della Madonna della Civita, meta di pellegrinaggi: per questo è detto anche «monte della Civita».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Fusco"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Fusco"
+},
+"n571817970": {
+"origin": "Secondo la tradizione popolare, perché la neve lo copre per tutto l’inverno e fino ad aprile. «Gennaio» è il primo mese dell’anno.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Gennaio"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Gennaio"
+},
+"n6896185163": {
+"origin": "Dai ginepri che crescono nel grande pianoro erboso.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Ginepro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Ginepro"
+},
+"n2713862411": {
+"history": "Qui c’era il mare: nel 1831 vi fu scoperto lo scheletro di un rinoceronte e nel 1842 la colonna vertebrale di un delfino.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Giogo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Giogo"
+},
+"n4760440202": {
+"history": "Tra il IV e il I secolo a.C. c’era un santuario italico. Fra le offerte ritrovate c’è una statuetta in bronzo di Veiove, un dio giovane simile a Giove. Sulle pendici ci sono decine di tombe a tumulo del VII-IV secolo a.C.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Giove_(Abruzzo)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Giove_(Abruzzo)"
+},
+"n772444380": {
+"origin": "Non da Giove, il dio, ma dal latino «iugum», giogo montano.",
+"history": "Tra le due punte c’era un villaggio dell’età del bronzo, il primo dell’Elba a essere scavato, nel 1959. A mezza costa sono state trovate due tombe nella roccia, del VII-VI secolo a.C.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Giove_(Elba)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Giove_(Elba)"
+},
+"n26863870": {
+"history": "Fu uno dei rifugi dei partigiani: a metà agosto del 1944 i tedeschi tentarono di accerchiarli. Oggi il monte è un «Parco culturale della Memoria» e a luglio vi si tiene la Festa dei partigiani e dei giovani.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Giovi"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Giovi"
+},
+"n5963795134": {
+"origin": "Forse dal latino «giovio», cioè «di Giove»: una dedica al dio, che si potrebbe collegare al Lago Santo, ai suoi piedi.",
+"history": "La croce in cima fu posta dagli scout nel 1963 e restaurata nel 1998.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Giovo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Giovo"
+},
+"n13468960688": {
+"history": "In cima e sul lato di Pagliara dei Marsi ci sono i resti del castello medievale di Girifalco. Ai piedi del vicino monte Arunzo c’è un acquedotto romano, del tempo dell’imperatore Claudio (I secolo).",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Girifalco"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Girifalco"
+},
+"n3475065356": {
+"origin": "Dal latino «gurges», qui nel senso di ruscello. Nel 1840 era scritto «Górgoli».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Gorgoli"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Gorgoli"
+},
+"n26863873": {
+"history": "Fino al 1927 era tutto in Abruzzo, come l’intero massiccio della Laga. In passato era detto anche «Monte di Roseto», dal nome antico della zona di Cortino e Crognaleto.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Gorzano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Gorzano"
+},
+"n26863874": {
+"history": "In cima un cippo ricorda la battaglia del Gottero, combattuta nel 1944 tra partigiani e nazifascisti. La croce di ferro fu posta dagli abitanti di Albareto per l’anno santo 1933.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Gottero"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Gottero"
+},
+"n669266132": {
+"history": "Nella seconda guerra mondiale da qui gli Alleati tentarono più volte, invano, di sfondare le difese dei paracadutisti tedeschi, i «Diavoli Verdi». Quei mesi sono raccontati nel museo della Linea Gotica al Villaggio della Salute.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Grande_(Castel_San_Pietro_Terme)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Grande_(Castel_San_Pietro_Terme)"
+},
+"n963091502": {
+"history": "Qui sono stati trovati strumenti di pietra del Neolitico. Dai primi dell’Ottocento in cima c’era un telegrafo ottico, poi un semaforo della Marina, abbandonato dal 1960.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Grosso_(Elba)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Grosso_(Elba)"
+},
+"n1929534886": {
+"origin": "«Nuda» perché la parte più alta è del tutto priva di alberi e arbusti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_La_Nuda_(Appennino_bolognese)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_La_Nuda_(Appennino_bolognese)"
+},
+"n1780176158": {
+"history": "In passato, dal lato emiliano, era detto «Alpe delle Pielle» per i tanti abeti bianchi dei versanti nord. Negli anni Venti del Novecento in vetta fu costruita una stazione radio per la Marina della Spezia.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_La_Nuda_(Appennino_reggiano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_La_Nuda_(Appennino_reggiano)"
+},
+"n4948436192": {
+"history": "Nel 1867, durante il Risorgimento, qui si scontrarono i garibaldini e le truppe pontificie.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Landro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Landro"
+},
+"n2393148616": {
+"history": "Nella seconda guerra mondiale gli Alleati paracadutarono qui armi per la Resistenza: mentre le recuperavano, i partigiani si scontrarono con i tedeschi. Poco sotto la cima c’è il bivacco «Capanna del Partigiano».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Lavane"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Lavane"
+},
+"n3452775201": {
+"origin": "Da «luculus», piccolo bosco sacro: nell’antichità qui ce n’era uno.",
+"history": "Da L’Aquila sale la via Mariana, con quindici edicole, fino al santuario di Poggio di Roio. Una leggenda attribuisce ai Templari le tre croci dell’ultimo tratto.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Luco_(Appennino_abruzzese)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Luco_(Appennino_abruzzese)"
+},
+"n8222495703": {
+"origin": "Da «macello»: il monte è così ripido che gli animali rischiano di precipitare.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Macellaro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Macellaro"
+},
+"n1633067763": {
+"history": "Dalla vicina Colognole parte l’Acquedotto Lorenese, costruito a fine Settecento per portare acqua a Livorno.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Maggiore_(Colline_Livornesi)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Maggiore_(Colline_Livornesi)"
+},
+"n2854548595": {
+"history": "L’acquedotto romano di Alba Fucens prendeva acqua dalla sorgente di Sant’Eugenia, a 1.120 metri, con un canale sotterraneo di circa 10 chilometri. La stazione sciistica di Ovindoli fu progettata nel 1959.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Magnola"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Magnola"
+},
+"n3342782740": {
+"origin": "Dal latino «maior», maggiore, forse per la cima larga. Nel 1738 era scritto «Monte Maiólo».",
+"history": "Vicino alla cima c’è l’Acchiappacavalli, un recinto naturale di rocce dove fino a metà Novecento si radunavano i cavalli al pascolo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Maolo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Maolo"
+},
+"n279303167": {
+"origin": "Forse dal latino «Mater Magna», grande madre, in ricordo di antichi culti di montagna.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Marmagna"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Marmagna"
+},
+"n535301154": {
+"history": "Nel 1910 si poteva salire fin sotto il monte, alla Foce del Pallone, con una «funicolare aerostatica»: un pallone che partiva dalla Grotta all’Onda.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Matanna"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Matanna"
+},
+"n504149944": {
+"origin": "Da «Mons Maior», monte maggiore, diventato «Maore» e poi «Mauro».",
+"history": "In cima ci sono i ruderi di un castello: Maghinardo Pagani lo conquistò il 1º gennaio 1293, e nel 1506 fu dismesso.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Mauro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Mauro"
+},
+"n1730325360": {
+"history": "Gli abitanti chiamavano «Muntruan» tutto il gruppo formato da questo monte e dal Monte Erbano: per questo in passato i due erano spesso confusi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Monaco_di_Gioia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Monaco_di_Gioia"
+},
+"n1299330914": {
+"origin": "Probabilmente da «monda», sbucciata: la cima è senza vegetazione. Nel dialetto locale la frutta sbucciata è «monnata».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Monna"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Monna"
+},
+"n324633562": {
+"origin": "Ci sono due ipotesi: dal greco, «monte delle pecore», per i pascoli; o dal latino «mons equus», monte piano, per la cima poco pronunciata.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Montiego"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Montiego"
+},
+"n2486610501": {
+"origin": "«Morrone» compare solo nelle carte militari del 1876. Per la gente del posto il monte è «La Torricella»; sulle carte del Regno di Napoli era «Monte Nibbio».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Morrone_(Montagne_della_Duchessa)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Morrone_(Montagne_della_Duchessa)"
+},
+"n2123741539": {
+"history": "Era forse un luogo di culto: sulle pendici è stato trovato un altare dedicato a Giove Tonante ed Ercole Musino. In cima ci sono i resti di una fortificazione medievale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Musino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Musino"
+},
+"n7968771214": {
+"history": "Gli antichi Sanniti lo consideravano un luogo sacro.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Mutria"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Mutria"
+},
+"n603601999": {
+"origin": "«Nuda» perché la cima non ha alberi: è un grande prato, anche se la quota non è alta.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Nuda"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Nuda"
+},
+"n10945338810": {
+"origin": "È davvero nuovo: nacque in pochi giorni, con un’eruzione, nel 1538.",
+"history": "L’eruzione, tra il 29 settembre e il 6 ottobre 1538, distrusse il villaggio medievale di Tripergole e mise in fuga gli abitanti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Nuovo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Nuovo"
+},
+"n4868594122": {
+"history": "Sul sentiero da Colle San Magno si incontra un’antica miniera di asfalto.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Obachelle"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Obachelle"
+},
+"n922852071": {
+"origin": "Dal latino «laurus», alloro. Sulle carte antiche era «Lorello».",
+"history": "Sulle pendici nel 1975 furono trovate tombe etrusche. Da qui arrivava l’acqua della villa romana delle Grotte. Ai primi dell’Ottocento in cima c’era un telegrafo ottico.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Orello"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Orello"
+},
+"n3437329196": {
+"origin": "Incerta: forse da «oltano», ontano, l’albero; forse dal latino «orulus», margine.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Orlano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Orlano"
+},
+"n4254283121": {
+"origin": "Sembra venire dagli orsi, che vivevano qui fino al Seicento. Secondo le cronache locali l’ultimo fu ucciso alla fine di quel secolo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Orsaro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Orsaro"
+},
+"n1139220066": {
+"history": "Dal 1º al 3 dicembre 1944 in questa zona si combatté la battaglia del Cerro, tra partigiani e forze nazifasciste. In cima sono stati trovati i resti di un aereo americano A-20 della seconda guerra mondiale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Osero"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Osero"
+},
+"n910542675": {
+"origin": "Forse dalla paglia, che la gente della zona veniva a raccogliere qui.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pagliano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pagliano"
+},
+"n1134209511": {
+"history": "Dal 1º novembre 1953 in cima c’è un centro trasmittente della Rai. Qui si trovano fossili preistorici e, vicino a San Venanzo, tre vulcani spenti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Peglia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Peglia"
+},
+"n607967534": {
+"origin": "«Pelato» perché la cima non ha alberi. La gente del posto lo chiama «Poggio Pelato».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pelato_(Colline_Livornesi)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pelato_(Colline_Livornesi)"
+},
+"n568823447": {
+"history": "Le sue acque erano ritenute curative già nel Seicento. Nella seconda guerra mondiale qui erano attivi i partigiani, e i nazisti compirono stragi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pelpi"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pelpi"
+},
+"n1255050624": {
+"history": "Sul versante sud, a 1.128 metri, c’è il santuario francescano della Verna. Anche sant’Antonio da Padova frequentò il monte: una cappella lo ricorda.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Penna_(provincia_di_Arezzo)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Penna_(provincia_di_Arezzo)"
+},
+"n3475082015": {
+"origin": "Nel Trecento era «Poggio di Gondo», da un nome di persona medievale. Col tempo è diventato «Piè di Bondo» e poi «Peritondo».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Peritondo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Peritondo"
+},
+"n4585974086": {
+"history": "Dall’autunno del 1944 i tedeschi lo fortificarono con trincee e rifugi: fu uno dei capisaldi dell’ultima difesa sulla Linea Gotica, a sud di Bologna.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pero"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pero"
+},
+"n920080542": {
+"origin": "Probabilmente da «serrone», dal latino «serra», cresta. Nel 1632 era «Serra di Perone».",
+"history": "Vicino alla cima c’è una miniera scavata tra il 1925 e il 1928, nel posto di una cava forse etrusca. In una nevaia d’inverno si pressava la neve per farne ghiaccio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Perone"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Perone"
+},
+"n9510461778": {
+"history": "In cima sorgeva la rocca medievale di Montis Dragonis. Sotto i suoi resti c’era un villaggio di capanne dell’età del ferro: ne sono state individuate circa 80. I reperti sono nel museo di Mondragone.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Petrino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Petrino"
+},
+"n920078698": {
+"origin": "Dalla forma, che ricorda un seno. Nel 1840 era «Poggio delle Poppe».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Poppe"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Poppe"
+},
+"n1930745042": {
+"history": "In epoca romana si chiamava «Palleno», da cui il nome di Palena. Qui vennero a pregare tre santi: Celestino V, prima di diventare papa, san Falco e san Nicolò da Forca Palena.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Porrara"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Porrara"
+},
+"n1430324569": {
+"origin": "È un nome antico, probabilmente legato al valico vicino, la «portella» tra Campo Imperatore e Campo Pericoli.",
+"history": "Sulla cresta c’è il rifugio Duca degli Abruzzi, del 1908: il secondo costruito sul Gran Sasso.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Portella"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Portella"
+},
+"n807087312": {
+"origin": "Sui documenti antichi è «Monte del Priore»: il priore dell’eremo camaldolese di San Leonardo, ai suoi piedi. Una leggenda lo chiama invece «Monte Regina».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Priora"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Priora"
+},
+"n852063208": {
+"history": "Qui nel 1893 fu inaugurata la prima via ferrata d’Italia, voluta dall’ingegnere milanese Aristide Bruni. Già Ludovico Ariosto, governatore della Garfagnana dal 1522, aveva scritto versi sul monte.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Procinto"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Procinto"
+},
+"n4815928005": {
+"history": "Sul pianoro in cima c’era un grande abitato di Enotri e poi di Lucani, dal VII al III secolo a.C. Nel 1938 fu scoperta la tomba di un principe, con una corona d’argento e un carro da guerra: è nel museo archeologico di Salerno.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Pruno"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Pruno"
+},
+"n2558759841": {
+"history": "Nella sua grotta ci sono cinque piccole cappelle bizantine del IX-X secolo, collegate da scale. Ai primi del Novecento fu il rifugio del brigante Nardantuono, di cui porta il nome.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Raione"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Raione"
+},
+"n1081743303": {
+"history": "È detto anche monte Sant’Elmo, dall’eremo di Sant’Erasmo in una grotta del versante sud. Sul lato nord c’è la Grotta dei briganti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Ripalta"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Ripalta"
+},
+"n1327950211": {
+"origin": "Dal vicino abitato di Roccapelago, sopra il monte.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rocca"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Rocca"
+},
+"n2003545237": {
+"history": "Da alcune cave, ancora riconoscibili, si prendeva il marmo «rosso Levanto». Verso Bonassola, a metà Ottocento, era attiva una miniera di rame.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rossola"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Rossola"
+},
+"n2493097131": {
+"history": "Ci visse l’uomo già nell’età della pietra.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rotondo_(Livorno)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Rotondo_(Livorno)"
+},
+"n823659864": {
+"history": "Nella valle del Rio Sacro c’era un’antica abbazia. Nel Cinquecento gli abati ne sperperarono i beni e i monaci si trasferirono vicino a Fiastra: nel bosco ne restano poche tracce.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rotondo_(Monti_Sibillini)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Rotondo_(Monti_Sibillini)"
+},
+"n6795459730": {
+"history": "Su un versante, a circa 1.900 metri, l’8 settembre 2001 fu innalzata la Madonna della Neve, statua di marmo alta sette metri dello scultore Silvio Amelio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rotondo_(Sirente-Velino)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Rotondo_(Sirente-Velino)"
+},
+"n8658836089": {
+"history": "In cima c’era un villaggio dell’età del bronzo, abitato dal 1450 a.C. circa. Lo individuò nel 1885 l’ingegnere minerario Adolfo Klitsche de la Grange.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Rovello"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Rovello"
+},
+"n10936869711": {
+"history": "Nel dicembre 1944 qui i nazifascisti uccisero un gruppo di partigiani. Un monumento li ricorda, e ogni anno vi si tiene una commemorazione.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sabbiuno"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sabbiuno"
+},
+"n816103345": {
+"history": "Nel IV secolo era ancora «Monte Dodoneo», consacrato a Giove. Prese il nome di oggi quando fu dedicato alla Santissima Trinità, a cui è intitolata anche l’abbazia sul monte.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sacro_(Gargano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sacro_(Gargano)"
+},
+"n765900099": {
+"origin": "Vuol dire «monte sacro»: era un luogo sacro per gli antichi Liguri, come il Monte Beigua, che da qui si vede.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sagro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sagro"
+},
+"n2601003884": {
+"history": "Nell’ottobre 1944 fu teatro di aspri combattimenti: il 24 la cima fu conquistata da un reggimento sudafricano.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Salvaro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Salvaro"
+},
+"n6066324643": {
+"history": "In cima c’è il santuario della Madonna di Pietraquaria. Dentro il monte passano i cunicoli di Claudio, opera romana che nell’Ottocento servì a prosciugare del tutto il lago Fucino. La pineta fu piantata nel 1916 dai prigionieri del campo di Avezzano.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Salviano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Salviano"
+},
+"n1359524709": {
+"origin": "Da san Franco di Assergi, eremita che visse in questi luoghi.",
+"history": "Dalle sue pendici nasce il fiume Vomano. Lungo la strada del Vasto c’è la chiesa di San Franco della Ienca.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_San_Franco"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_San_Franco"
+},
+"n1667294602": {
+"origin": "Dall’eremo sulla cima, dedicato a san Liberatore martire.",
+"history": "La chiesetta è ricordata già nel 980, quando il vescovo di Salerno la affidò alla monaca Susanna. Fu un eremo di monache fino al 1300.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_San_Liberatore"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_San_Liberatore"
+},
+"n3342782738": {
+"origin": "Dalla località San Martino, dove si trova la villa di Napoleone.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_San_Martino_(Elba)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_San_Martino_(Elba)"
+},
+"n836516964": {
+"origin": "Forse legata a Giano, il dio romano detto «vicilinus», che vigila: il monte stava sul confine tra Piceni e Umbri.",
+"history": "Per secoli i marinai dell’Adriatico lo usarono per orientarsi: si vede bene dal largo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_San_Vicino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_San_Vicino"
+},
+"n11240526794": {
+"history": "Il poeta latino Orazio lo chiamava «Mons Matinus». Qui c’è un importante sito dei Dauni, del IX secolo a.C.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Saraceno_(Gargano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Saraceno_(Gargano)"
+},
+"n3475065357": {
+"origin": "Dal latino «saxum», masso, attraverso la forma popolare «saxula».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sassera"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sassera"
+},
+"n1301762521": {
+"history": "Sulle pendici ci sono cinque santuari, tra cui l’eremo di San Michele e il convento di San Lorenzo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Scalambra"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Scalambra"
+},
+"n3437329386": {
+"origin": "Dal latino «scopulus», rupe, per le rocce scoscese della vetta.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Schiappone"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Schiappone"
+},
+"n2546648259": {
+"origin": "Verrebbe da «scendorelle» o «centorelle», nel dialetto aquilano il centonchio, una piantina diffusa qui.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Scindarella"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Scindarella"
+},
+"n528120025": {
+"origin": "Dal latino «serra», cresta di monte. Nel 1840 era «Serra alla Croce».",
+"history": "Qui sono stati trovati strumenti di pietra del Paleolitico e del Neolitico. Alcuni ruderi sono forse etruschi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Serra_(Elba)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Serra_(Elba)"
+},
+"n1474276095": {
+"history": "In cima ci sono i resti del «Fortino di Bruto», costruito al tempo delle guerre napoleoniche. Poco sotto c’è l’eremo di Santa Maria a Cetrella.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Solaro"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Solaro"
+},
+"n1295202706": {
+"origin": "Da una sorgente in quota, che alimenta l’acquedotto di Capodacqua, per Formia e Gaeta.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sorgenze"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sorgenze"
+},
+"n4585974088": {
+"origin": "Dal vicino abitato di Savignano, frazione di Grizzana Morandi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Spiagge_di_Savignano"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Spiagge_di_Savignano"
+},
+"n1297266926": {
+"history": "Il nome appare per la prima volta nel 1746, sulla carta disegnata dall’abate Domenico Vandelli.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Spigolino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Spigolino"
+},
+"n530671010": {
+"history": "In cima c’è un monumento agli alpini, eretto nel 1953 e ricostruito nel 1987.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Sporno"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Sporno"
+},
+"n2558292970": {
+"history": "In cima c’è un santuario che domina Salerno. Si racconta che Garioponto, maestro della Scuola medica salernitana, consigliasse di raccogliere qui le erbe per le cure.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Stella_(Salerno)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Stella_(Salerno)"
+},
+"n3257222544": {
+"history": "Su una cima vicina, appena più bassa, c’è una croce di metallo alta circa 8 metri, eretta nel 1928.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Strega"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Strega"
+},
+"n3323035023": {
+"origin": "Dalla parola locale «tompa», conca del terreno. Nel 1840 era «Ombrìa del Tambone».",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tambone"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tambone"
+},
+"n26863985": {
+"history": "Qui c’era un villaggio dell’età del bronzo, uno dei più alti della sua epoca. Nella grotta di San Michele, oggi santuario, papa Silvestro avrebbe visto l’arcangelo scacciare il drago. Gli affreschi sono del Quattrocento.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tancia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tancia"
+},
+"n2574141951": {
+"history": "È conosciuto per il santuario di Bocca di Rio, sulle sue pendici a nord.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tavianella"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tavianella"
+},
+"n11128801593": {
+"history": "Qui arriva la funivia costruita negli anni Trenta, quando nacque la stazione invernale del Terminillo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Terminilluccio"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Terminilluccio"
+},
+"n26863990": {
+"history": "Nella seconda guerra mondiale due aerei, uno tedesco e uno americano, si schiantarono vicino alla cima. A 917 metri ci sono i ruderi delle «neviere», dove si conservava la neve: le ultime notizie del loro uso sono del 1864.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tezio"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tezio"
+},
+"n7781690624": {
+"history": "Qui, sul colle San Vittorino, c’era la prima Celano, con circa 1.500 abitanti: Federico II la distrusse nel 1223. La pineta fu piantata dai prigionieri austro-ungarici della prima guerra mondiale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tino"
+},
+"n5161882645": {
+"origin": "Da un «tiratoio», la struttura di legno dove si stendevano ad asciugare pelli e tessuti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tiratoio"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tiratoio"
+},
+"n26863993": {
+"origin": "Un tempo era «Ara Major», altare maggiore: ricorda l’antico tempio che stava in cima.",
+"history": "In cima ci sono i resti di un tempio italico, frequentato dal V secolo a.C. Un monumento ricorda Germinal Cimarelli, partigiano e medaglia d’oro, che morì qui.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Torre_Maggiore"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Torre_Maggiore"
+},
+"n13056314090": {
+"origin": "Da «turato», cioè chiuso. Il nome è documentato nel 1885.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Turato"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Turato"
+},
+"n920780549": {
+"history": "Qui sorgeva Tusculum, città preromana, poi romana e medievale: se ne vedono gli scavi.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tuscolo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tuscolo"
+},
+"n4966772417": {
+"origin": "Verrebbe da un nome di persona: il latino Avarius o il longobardo Tautpert.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tàbari"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Tàbari"
+},
+"n1401607702": {
+"history": "Nella zona ci sono i ruderi dell’abbazia di San Salvatore di Rio Sacro.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Val_di_Fibbia"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Val_di_Fibbia"
+},
+"n1762944800": {
+"history": "In cima ci sono due piccoli oratori medievali, dedicati a Santa Maria Maddalena e a San Michele.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Valestra"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Valestra"
+},
+"n1738570001": {
+"history": "Già nel 780 c’era una fortificazione. Nel Medioevo vi sorse un borgo con due cinte di mura, di cui restano poche tracce. Nella Seconda guerra mondiale tedeschi e americani si scontrarono sulla cima.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Vaso"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Vaso"
+},
+"n735986745": {
+"origin": "La cima, quasi un cono, ricorda la vela di una nave.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Vele"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Vele"
+},
+"n498756307": {
+"history": "Un tempo era quasi un’isola nel lago di Vico: diventò terraferma quando in antico fu scavato un tunnel per abbassare le acque. Nella grotta in cima è stato trovato un importante sito del Neolitico. Una leggenda lega il monte a Ercole e alla sua forza.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Venere"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Venere"
+},
+"n770561165": {
+"history": "Il monte dà il nome al comune di Ventasso. Il suo oratorio era forse un eremo di donne, meta di pellegrinaggio a fine luglio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Ventasso"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Ventasso"
+},
+"n1855578245": {
+"history": "Nel 1944 in cima c’era un distaccamento di partigiani. Dal 13 al 17 settembre la Quinta armata americana combatté qui e sui monti vicini, aprendo un varco nella Linea Gotica al passo del Giogo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Verruca"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Verruca"
+},
+"n4585975993": {
+"origin": "Da Vigo, il paese sulle sue pendici, che viene dal latino «vicus», borgo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Vigese"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Vigese"
+},
+"n26864005": {
+"origin": "Dal latino «vultur», avvoltoio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Volturino"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Volturino"
+},
+"n4585975992": {
+"origin": "Dalla grande croce bianca vicino alla cima.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_della_Croce_(Gaggio_Montano)"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_della_Croce_(Gaggio_Montano)"
+},
+"n2474855759": {
+"origin": "Dal vicino paese di Perticara, nel comune di Novafeltria.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_della_Perticara"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_della_Perticara"
+},
+"n963660833": {
+"origin": "Ogni anno, intorno all’8 settembre, sciami di formiche con le ali arrivano in cima e vi muoiono.",
+"history": "L’8 settembre è anche la festa della Madonna del santuario in cima. Nel Cinquecento in una grotta vicina viveva un eremita, Barberius.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_delle_Formiche"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_delle_Formiche"
+},
+"n2772914487": {
+"origin": "Dalle «cote», i grandi massi di granito della cima.",
+"history": "Sul versante sud c’è un antico quartiere di pastori, il Caprile di Cella, documentato dal 1840.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_di_Cote"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_di_Cote"
+},
+"n1416546350": {
+"history": "Vicino alla cima c’è il sito archeologico del castello di Rontana. La grande croce fu inaugurata il 29 settembre 1901.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_di_Rontana"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_di_Rontana"
+},
+"n1288764005": {
+"history": "Sulle pendici gli archeologi hanno trovato un villaggio etrusco. In cima restano le rovine di un’antica torre di guardia. Durante la Resistenza qui furono uccisi 19 giovani partigiani.",
+"told": [
+"https://it.wikipedia.org/wiki/Montemaggio"
+],
+"article": "https://it.wikipedia.org/wiki/Montemaggio"
+},
+"n366594210": {
+"origin": "Molto probabilmente dalla forma rotonda e massiccia, che ricorda un uovo.",
+"told": [
+"https://it.wikipedia.org/wiki/Montovolo"
+],
+"article": "https://it.wikipedia.org/wiki/Montovolo"
+},
+"n5962117875": {
+"history": "Qui c’è la Masseria Viglione, sull’antica via Appia.",
+"told": [
+"https://it.wikipedia.org/wiki/Murgia_Sgolgore"
+],
+"article": "https://it.wikipedia.org/wiki/Murgia_Sgolgore"
+},
+"n1489034439": {
+"origin": "«Pania» viene da «Pietrapana», le «Petrae Apuanae»: i monti degli Apuani, antico popolo ligure.",
+"told": [
+"https://it.wikipedia.org/wiki/Pania_Secca"
+],
+"article": "https://it.wikipedia.org/wiki/Pania_Secca"
+},
+"n3437328557": {
+"history": "Fu abitata dall’età del bronzo fino agli Etruschi: su alcuni vasi ci sono lettere etrusche incise. Nel Medioevo in cima c’era un posto di vedetta.",
+"told": [
+"https://it.wikipedia.org/wiki/Pietra_Murata"
+],
+"article": "https://it.wikipedia.org/wiki/Pietra_Murata"
+},
+"n727646824": {
+"origin": "Discussa. Un’ipotesi la fa venire da parole etrusche per «pietra scolpita» e «altare»; un’altra da parole celtiche per «vischio» e «luna», in ricordo di un culto antico.",
+"history": "I Bizantini vi costruirono una fortezza, il «Castrum Bismantum».",
+"told": [
+"https://it.wikipedia.org/wiki/Pietra_di_Bismantova"
+],
+"article": "https://it.wikipedia.org/wiki/Pietra_di_Bismantova"
+},
+"n1962033525": {
+"origin": "Dal santuario di San Michele Arcangelo, che sta sulla cima.",
+"told": [
+"https://it.wikipedia.org/wiki/Pizzo_San_Michele"
+],
+"article": "https://it.wikipedia.org/wiki/Pizzo_San_Michele"
+},
+"n807151582": {
+"origin": "Qui si toccavano i territori di tre vescovi: Fermo, Camerino e Norcia, fino al 1984.",
+"told": [
+"https://it.wikipedia.org/wiki/Pizzo_Tre_Vescovi"
+],
+"article": "https://it.wikipedia.org/wiki/Pizzo_Tre_Vescovi"
+},
+"n279139321": {
+"history": "Fino alla prima metà dell’Ottocento stava sul confine tra il Ducato di Lucca e il Granducato di Toscana.",
+"told": [
+"https://it.wikipedia.org/wiki/Pizzo_d%27Uccello"
+],
+"article": "https://it.wikipedia.org/wiki/Pizzo_d%27Uccello"
+},
+"n280078221": {
+"history": "Una cappellina a Piglionico ricorda lo scontro del 28 agosto 1944 tra i partigiani del gruppo «Valanga» e i tedeschi.",
+"told": [
+"https://it.wikipedia.org/wiki/Pizzo_delle_Saette"
+],
+"article": "https://it.wikipedia.org/wiki/Pizzo_delle_Saette"
+},
+"n2464057490": {
+"origin": "Forse dalla forma a piramide del lato est: in latino «meta» era un cono. Oppure dai segni di confine dei campi romani, detti anch’essi «mete».",
+"told": [
+"https://it.wikipedia.org/wiki/Pizzo_di_Meta"
+],
+"article": "https://it.wikipedia.org/wiki/Pizzo_di_Meta"
+},
+"n2278397924": {
+"history": "Si sale per il Tracciolino di Annibale: secondo la tradizione il condottiero cartaginese passò di qui verso l’Adriatico, dopo la battaglia del Trasimeno.",
+"told": [
+"https://it.wikipedia.org/wiki/Pizzo_di_Sevo"
+],
+"article": "https://it.wikipedia.org/wiki/Pizzo_di_Sevo"
+},
+"n1543424427": {
+"origin": "Dal villaggio etrusco che sorgeva qui, poi sepolto sotto le mura di una fortezza.",
+"history": "Nel 1951 furono trovati vasi etruschi di bucchero. Dal 1993 gli scavi dell’Università di Firenze hanno riportato alla luce la fortezza.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_Civitella"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_Civitella"
+},
+"n1756286508": {
+"history": "Sulle pendici ci sono i resti di una grande chiesa romanica, la pieve di Santa Maria: fu forse la cattedrale di Roselle, abbandonata quando nel 1138 il vescovo passò a Grosseto.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_Mosconcino"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_Mosconcino"
+},
+"n1323374632": {
+"history": "Poco sotto la cima, a est, ci sono le rovine dell’eremo di Malavalle, dedicato a san Guglielmo.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_Petriccio"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_Petriccio"
+},
+"n3481564146": {
+"origin": "Da un posto di guardia del Cinquecento, che avvisava degli assalti turchi.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_Turco"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_Turco"
+},
+"n1738570013": {
+"history": "Vicino alla cima, a Collemontanino, ci sono le rovine della Rocca di Montanino, fortezza medievale.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_alla_Nebbia"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_alla_Nebbia"
+},
+"n2432495731": {
+"origin": "Perché qui si incontrano tre diocesi: San Marino-Montefeltro, Cesena-Sarsina e Arezzo.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_dei_Tre_Vescovi"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_dei_Tre_Vescovi"
+},
+"n4678485883": {
+"history": "La zona intorno è ricca di ritrovamenti etruschi.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_del_Torrone"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_del_Torrone"
+},
+"n540660268": {
+"history": "Le sue miniere furono sfruttate già dagli Etruschi.",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_di_Montieri"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_di_Montieri"
+},
+"n1756286512": {
+"history": "In cima ci sono i resti di un grande edificio rotondo di pietra, il «Tino di Moscona».",
+"told": [
+"https://it.wikipedia.org/wiki/Poggio_di_Moscona"
+],
+"article": "https://it.wikipedia.org/wiki/Poggio_di_Moscona"
+},
+"n13462152945": {
+"history": "Qui nel 1933 cadde e morì l’aviatore australiano Bert Hinkler, che tentava il volo dall’Inghilterra all’Australia. La grande croce crollò in parte nel novembre 1966 e fu rialzata nel 1969.",
+"told": [
+"https://it.wikipedia.org/wiki/Pratomagno"
+],
+"article": "https://it.wikipedia.org/wiki/Pratomagno"
+},
+"n909575070": {
+"origin": "Prende il nome dalla valle sottostante.",
+"told": [
+"https://it.wikipedia.org/wiki/Punta_di_Valloprare"
+],
+"article": "https://it.wikipedia.org/wiki/Punta_di_Valloprare"
+},
+"n1737165371": {
+"origin": "Dall’aspetto: «tignoso» qui vuol dire duro, tosto, come le sue rocce.",
+"history": "Nel Medioevo in cima c’era una piccola fortezza: i modenesi la distrussero nel 1235.",
+"told": [
+"https://it.wikipedia.org/wiki/Sasso_Tignoso"
+],
+"article": "https://it.wikipedia.org/wiki/Sasso_Tignoso"
+},
+"n1254292789": {
+"origin": "Sembra venire da Simone, un eremita arrivato dall’Oriente che visse qui.",
+"history": "Nel 1565 Cosimo I de’ Medici scelse questo altopiano per costruirvi una città-fortezza, la «Città del Sole». L’uomo lo frequentava già nell’età del bronzo.",
+"told": [
+"https://it.wikipedia.org/wiki/Sasso_di_Simone"
+],
+"article": "https://it.wikipedia.org/wiki/Sasso_di_Simone"
+},
+"n446749886": {
+"origin": "Dal latino «serra», cresta di monte. Su alcune carte dell’Ottocento era storpiato in «Le Scimmie».",
+"history": "È uno dei principali siti preistorici dell’Elba: vi sono stati trovati 28 strumenti di pietra del Paleolitico.",
+"told": [
+"https://it.wikipedia.org/wiki/Serrone_delle_Cime"
+],
+"article": "https://it.wikipedia.org/wiki/Serrone_delle_Cime"
+},
+"n1254292758": {
+"origin": "È il diminutivo del vicino Sasso Simone, anche se il Simoncello è più alto.",
+"told": [
+"https://it.wikipedia.org/wiki/Simoncello"
+],
+"article": "https://it.wikipedia.org/wiki/Simoncello"
+},
+"n1777039024": {
+"origin": "Dal paese di Gualdo, che sta proprio sotto.",
+"told": [
+"https://it.wikipedia.org/wiki/Spina_di_Gualdo"
+],
+"article": "https://it.wikipedia.org/wiki/Spina_di_Gualdo"
+},
+"n4684201902": {
+"origin": "In osco, l’antica lingua del posto, «tifata» vuol dire leccio: il monte ne era ricco.",
+"told": [
+"https://it.wikipedia.org/wiki/Tifata"
+],
+"article": "https://it.wikipedia.org/wiki/Tifata"
+},
+"n1319822826": {
+"history": "Qui c’era il paese medievale di Tulfa Nova, di cui restano i ruderi. Prima ancora vi sorsero due villaggi della fine dell’età del bronzo.",
+"told": [
+"https://it.wikipedia.org/wiki/Tolfaccia"
+],
+"article": "https://it.wikipedia.org/wiki/Tolfaccia"
+},
+"n13448501254": {
+"history": "L’acquedotto romano detto dell’Arunzo, un canale sotterraneo, fu ideato dal console Lucio Arrunzio e costruito tra il 41 e il 54 d.C., negli stessi anni dei cunicoli di Claudio.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Arunzo"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Arunzo"
+},
+"n13446692948": {
+"origin": "Dalla vicina città di Avezzano, ai piedi del massiccio.",
+"history": "Vicino alla cima una targa del Club Alpino Italiano di Avezzano ricorda il centenario del terremoto della Marsica del 1915.",
+"told": [
+"https://it.wikipedia.org/wiki/Cima_Avezzano"
+],
+"article": "https://it.wikipedia.org/wiki/Cima_Avezzano"
+},
+"n259647197": {
+"history": "Qui sono state trovate tracce di un villaggio fortificato dell’VIII-VI secolo a.C., con grandi fossati e tombe scavate nel tufo.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Mario"
+],
+"article": "https://it.wikipedia.org/wiki/Monte_Mario"
+},
+"n1450687030": {
+"article": "https://it.wikipedia.org/wiki/Monte_Aia_dei_Diavoli"
+},
+"n26862480": {
+"article": "https://it.wikipedia.org/wiki/Alpe_di_Succiso"
+},
+"n1323009414": {
+"article": "https://it.wikipedia.org/wiki/Alpesigola"
+},
+"n1738905708": {
+"article": "https://it.wikipedia.org/wiki/Cagapicchio"
+},
+"n2469752068": {
+"article": "https://it.wikipedia.org/wiki/Capo_Pirillo"
+},
+"n2560364267": {
+"article": "https://it.wikipedia.org/wiki/Monte_Capo_la_Serra"
+},
+"n388397832": {
+"article": "https://it.wikipedia.org/wiki/Cima_Canuti"
+},
+"n838587187": {
+"article": "https://it.wikipedia.org/wiki/Cima_Casarene"
+},
+"n2469253932": {
+"article": "https://it.wikipedia.org/wiki/Cima_Lepri"
+},
+"n2134001134": {
+"article": "https://it.wikipedia.org/wiki/Cima_Tauffi"
+},
+"n2528101173": {
+"article": "https://it.wikipedia.org/wiki/Cima_d%27Arme"
+},
+"n2357607917": {
+"article": "https://it.wikipedia.org/wiki/Cima_del_Lago_(Monti_Sibillini)"
+},
+"n1327224488": {
+"article": "https://it.wikipedia.org/wiki/Cima_del_Nibbio"
+},
+"n603606508": {
+"article": "https://it.wikipedia.org/wiki/Cima_dell%27Omo"
+},
+"n4177516605": {
+"article": "https://it.wikipedia.org/wiki/Cima_della_Cioccola"
+},
+"n534148901": {
+"article": "https://it.wikipedia.org/wiki/Cima_della_Laghetta"
+},
+"n2485376631": {
+"article": "https://it.wikipedia.org/wiki/Cimata_di_Castello"
+},
+"Q3682722": {
+"article": "https://it.wikipedia.org/wiki/Colle_Abate"
+},
+"n3081408518": {
+"article": "https://it.wikipedia.org/wiki/Colle_Aquilone"
+},
+"n9747458404": {
+"article": "https://it.wikipedia.org/wiki/Colle_Calvello"
+},
+"n2510357293": {
+"article": "https://it.wikipedia.org/wiki/Colle_Capoduro"
+},
+"Q31620890": {
+"article": "https://it.wikipedia.org/wiki/Colle_Illirio"
+},
+"n2511672368": {
+"article": "https://it.wikipedia.org/wiki/Colle_Leporino"
+},
+"n2528110108": {
+"article": "https://it.wikipedia.org/wiki/Colle_Leprino"
+},
+"n1330024616": {
+"article": "https://it.wikipedia.org/wiki/Colle_Nero"
+},
+"n7934555244": {
+"article": "https://it.wikipedia.org/wiki/Colle_Pozzoneve"
+},
+"n2485383282": {
+"article": "https://it.wikipedia.org/wiki/Colle_Prato"
+},
+"n2528138920": {
+"article": "https://it.wikipedia.org/wiki/Colle_Prato_Pecoraro"
+},
+"n2528284887": {
+"article": "https://it.wikipedia.org/wiki/Colle_Puzzillo"
+},
+"n8426959132": {
+"article": "https://it.wikipedia.org/wiki/Colle_Renose"
+},
+"n7810451814": {
+"article": "https://it.wikipedia.org/wiki/Colle_Riai"
+},
+"n7169231886": {
+"article": "https://it.wikipedia.org/wiki/Colle_Roseti"
+},
+"Q97276702": {
+"article": "https://it.wikipedia.org/wiki/Colle_Santo"
+},
+"n8405836213": {
+"article": "https://it.wikipedia.org/wiki/Colle_Soppo"
+},
+"n2528103869": {
+"article": "https://it.wikipedia.org/wiki/Colle_Tavola"
+},
+"Q97276712": {
+"article": "https://it.wikipedia.org/wiki/Colle_Zappetella"
+},
+"n2528285533": {
+"article": "https://it.wikipedia.org/wiki/Colle_dei_Frassi"
+},
+"n2485390218": {
+"article": "https://it.wikipedia.org/wiki/Colle_dei_Merchi"
+},
+"n2485585432": {
+"article": "https://it.wikipedia.org/wiki/Colle_del_Termine"
+},
+"n2536723862": {
+"article": "https://it.wikipedia.org/wiki/Colle_della_Fungara"
+},
+"n5738482905": {
+"article": "https://it.wikipedia.org/wiki/Colle_della_Tagliata"
+},
+"n2511632973": {
+"article": "https://it.wikipedia.org/wiki/Colle_delle_Porrare"
+},
+"n2528290830": {
+"article": "https://it.wikipedia.org/wiki/Colle_delle_Salere"
+},
+"n2528259906": {
+"article": "https://it.wikipedia.org/wiki/Colle_delle_Scangive"
+},
+"n805011253": {
+"article": "https://it.wikipedia.org/wiki/Colle_Cima_di_Coppi"
+},
+"n2536836102": {
+"article": "https://it.wikipedia.org/wiki/Colle_di_Mezzo"
+},
+"n2485486263": {
+"article": "https://it.wikipedia.org/wiki/Colle_di_Pratoguerra"
+},
+"Q97276722": {
+"article": "https://it.wikipedia.org/wiki/Colle_la_Costa"
+},
+"n2529038446": {
+"article": "https://it.wikipedia.org/wiki/Colle_le_Cese"
+},
+"n2510351437": {
+"article": "https://it.wikipedia.org/wiki/Collelungo_(Posta)"
+},
+"n2528129743": {
+"article": "https://it.wikipedia.org/wiki/Collelungo_(Rivodutri)"
+},
+"n2536819464": {
+"article": "https://it.wikipedia.org/wiki/Coppo_Chiappino"
+},
+"n2486152237": {
+"article": "https://it.wikipedia.org/wiki/Costa_Castelluccia"
+},
+"n2486145359": {
+"article": "https://it.wikipedia.org/wiki/Costa_Cavallo"
+},
+"Q97276777": {
+"article": "https://it.wikipedia.org/wiki/Costa_Pecci"
+},
+"n3481016920": {
+"article": "https://it.wikipedia.org/wiki/Costa_della_Tavola"
+},
+"n807087297": {
+"article": "https://it.wikipedia.org/wiki/Croce_di_Monte_Bove"
+},
+"n11148037260": {
+"article": "https://it.wikipedia.org/wiki/Dosso_dell%27Ospedale"
+},
+"n1148875137": {
+"article": "https://it.wikipedia.org/wiki/Femminamorta_(Appennino_tosco-emiliano)"
+},
+"n2908951345": {
+"article": "https://it.wikipedia.org/wiki/Iaccio_dei_Montoni"
+},
+"n2448504109": {
+"article": "https://it.wikipedia.org/wiki/Il_Forcaccio"
+},
+"n2448109983": {
+"article": "https://it.wikipedia.org/wiki/L%27Alpe_(monte)"
+},
+"n2467672408": {
+"article": "https://it.wikipedia.org/wiki/La_Civita"
+},
+"n3437323284": {
+"article": "https://it.wikipedia.org/wiki/La_Stretta"
+},
+"n2536755656": {
+"article": "https://it.wikipedia.org/wiki/Maglia_Cupa"
+},
+"n1981683599": {
+"article": "https://it.wikipedia.org/wiki/Maschio_delle_Faete"
+},
+"n10088659405": {
+"article": "https://it.wikipedia.org/wiki/Monte_Montagnone"
+},
+"n4585974085": {
+"article": "https://it.wikipedia.org/wiki/Monte_Abelle"
+},
+"n4585975991": {
+"article": "https://it.wikipedia.org/wiki/Monte_Acidola"
+},
+"n573651715": {
+"article": "https://it.wikipedia.org/wiki/Monte_Acuto_(Firenze)"
+},
+"n1081810571": {
+"article": "https://it.wikipedia.org/wiki/Monte_Acuto_(Monti_Lepini)"
+},
+"n966572656": {
+"article": "https://it.wikipedia.org/wiki/Monte_Adone"
+},
+"n4866292376": {
+"article": "https://it.wikipedia.org/wiki/Monte_Agnello_(Lazio)"
+},
+"n4870670549": {
+"article": "https://it.wikipedia.org/wiki/Monte_Aguzzo"
+},
+"n6295756643": {
+"article": "https://it.wikipedia.org/wiki/Monte_Altieri"
+},
+"n535911541": {
+"article": "https://it.wikipedia.org/wiki/Monte_Altissimo_(Toscana)"
+},
+"n1805815615": {
+"article": "https://it.wikipedia.org/wiki/Monte_Alto_(Prossedi)"
+},
+"n4868631792": {
+"article": "https://it.wikipedia.org/wiki/Monte_Alto_(Rieti)"
+},
+"n735069196": {
+"article": "https://it.wikipedia.org/wiki/Monte_Appiolo"
+},
+"n1066599657": {
+"article": "https://it.wikipedia.org/wiki/Monte_Aquila_(Appennino_tosco-emiliano)"
+},
+"n1304225739": {
+"article": "https://it.wikipedia.org/wiki/Monte_Aquilaia"
+},
+"n550433739": {
+"article": "https://it.wikipedia.org/wiki/Monte_Ardicara"
+},
+"n817892972": {
+"article": "https://it.wikipedia.org/wiki/Monte_Argentella"
+},
+"n2486897160": {
+"article": "https://it.wikipedia.org/wiki/Monte_Arnato"
+},
+"n538872802": {
+"article": "https://it.wikipedia.org/wiki/Monte_Arsenti"
+},
+"n752010985": {
+"article": "https://it.wikipedia.org/wiki/Monte_Aspra"
+},
+"n1739479846": {
+"article": "https://it.wikipedia.org/wiki/Monte_Auto"
+},
+"n662538309": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bastione"
+},
+"n8446433877": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bello"
+},
+"n828751263": {
+"article": "https://it.wikipedia.org/wiki/Monte_Belvedere_(Monti_Lepini)"
+},
+"n4868594131": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bianco_(Lazio)"
+},
+"n807151579": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bicco"
+},
+"n388397824": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bocco"
+},
+"n4998791863": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bolza"
+},
+"n26863798": {
+"article": "https://it.wikipedia.org/wiki/Monte_Boragine"
+},
+"n614176691": {
+"article": "https://it.wikipedia.org/wiki/Monte_Borgognone"
+},
+"n2401890416": {
+"article": "https://it.wikipedia.org/wiki/Monte_Borla"
+},
+"n807151580": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bove_Sud"
+},
+"n943460339": {
+"article": "https://it.wikipedia.org/wiki/Monte_Bragalata"
+},
+"n851631700": {
+"article": "https://it.wikipedia.org/wiki/Monte_Braiola"
+},
+"n2359063517": {
+"article": "https://it.wikipedia.org/wiki/Monte_Brancastello"
+},
+"n8380211352": {
+"article": "https://it.wikipedia.org/wiki/Monte_Brecciaro"
+},
+"n279303239": {
+"article": "https://it.wikipedia.org/wiki/Monte_Brusa"
+},
+"n1728105047": {
+"article": "https://it.wikipedia.org/wiki/Monte_Buceto"
+},
+"n2574789177": {
+"article": "https://it.wikipedia.org/wiki/Monte_Budrialto"
+},
+"n449763082": {
+"article": "https://it.wikipedia.org/wiki/Monte_Caccia"
+},
+"n2485215607": {
+"article": "https://it.wikipedia.org/wiki/Monte_Caciaro"
+},
+"n1911867131": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cafornia"
+},
+"n2485385113": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cagno"
+},
+"n284562388": {
+"article": "https://it.wikipedia.org/wiki/Monte_Caio"
+},
+"n11148037261": {
+"article": "https://it.wikipedia.org/wiki/Monte_Calovella"
+},
+"n333258150": {
+"article": "https://it.wikipedia.org/wiki/Monte_Calvi_(Bologna)"
+},
+"n2923349297": {
+"article": "https://it.wikipedia.org/wiki/Monte_Calvi_(Livorno)"
+},
+"n26863804": {
+"article": "https://it.wikipedia.org/wiki/Monte_Calvilli"
+},
+"n735293596": {
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_(Ausoni)"
+},
+"n3382146717": {
+"article": "https://it.wikipedia.org/wiki/Monte_Calvo_di_Tozze"
+},
+"n13378928561": {
+"article": "https://it.wikipedia.org/wiki/Monte_Campanella"
+},
+"n2014179671": {
+"article": "https://it.wikipedia.org/wiki/Monte_Campetelle"
+},
+"n2433408435": {
+"article": "https://it.wikipedia.org/wiki/Monte_Canale"
+},
+"n2488653571": {
+"article": "https://it.wikipedia.org/wiki/Monte_Canda"
+},
+"n2719490881": {
+"article": "https://it.wikipedia.org/wiki/Monte_Capannello"
+},
+"n3262563261": {
+"article": "https://it.wikipedia.org/wiki/Monte_Capo_di_Serre"
+},
+"n746460921": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cappello_(Emilia-Romagna)"
+},
+"n8380903581": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cappello_(Ernici)"
+},
+"n1410215055": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cappello_(Lazio)"
+},
+"n528857679": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cappucciata"
+},
+"n3280379300": {
+"article": "https://it.wikipedia.org/wiki/Monte_Caprara"
+},
+"n306867365": {
+"article": "https://it.wikipedia.org/wiki/Monte_Capraro"
+},
+"n497527394": {
+"article": "https://it.wikipedia.org/wiki/Monte_Carbolino"
+},
+"n1295128166": {
+"article": "https://it.wikipedia.org/wiki/Monte_Carbonaro"
+},
+"n2469756040": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cardito"
+},
+"n2511633482": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cardito_(Rieti)"
+},
+"n4868594013": {
+"article": "https://it.wikipedia.org/wiki/Monte_Carmine_(Lazio)"
+},
+"n2444458870": {
+"article": "https://it.wikipedia.org/wiki/Monte_Casciaio"
+},
+"n4991091601": {
+"article": "https://it.wikipedia.org/wiki/Monte_Castelfraiano"
+},
+"n1304673036": {
+"article": "https://it.wikipedia.org/wiki/Monte_Castellaccio_(Appennino_tosco-romagnolo)"
+},
+"n4868594016": {
+"article": "https://it.wikipedia.org/wiki/Monte_Castellone"
+},
+"n550442698": {
+"article": "https://it.wikipedia.org/wiki/Monte_Castellone_(Bassiano)"
+},
+"n808089410": {
+"article": "https://it.wikipedia.org/wiki/Monte_Castellone_(Roccagorga)"
+},
+"n2528102996": {
+"article": "https://it.wikipedia.org/wiki/Monte_Castiglioni"
+},
+"n4919820628": {
+"article": "https://it.wikipedia.org/wiki/Monte_Catabio"
+},
+"n2536770307": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cava"
+},
+"n1401981030": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cavalbianco"
+},
+"n535943231": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cavallo_(Alpi_Apuane)"
+},
+"n2510401603": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cavallo_(Monti_Reatini)"
+},
+"n2528111474": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cerasa"
+},
+"n2106897311": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cerasola"
+},
+"n3639339619": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cerella"
+},
+"n2485487245": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cerreto_(Borbona)"
+},
+"n735090998": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cervello"
+},
+"n4865955679": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cervia"
+},
+"n26863819": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cervialto"
+},
+"n1287775258": {
+"article": "https://it.wikipedia.org/wiki/Monte_Chiavino"
+},
+"n2486153892": {
+"article": "https://it.wikipedia.org/wiki/Monte_Ciambella"
+},
+"n1641529771": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cielvivo"
+},
+"n2448192831": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cimate"
+},
+"n2467674843": {
+"article": "https://it.wikipedia.org/wiki/Monte_Civitella"
+},
+"n1330681781": {
+"article": "https://it.wikipedia.org/wiki/Monte_Contrario"
+},
+"n26863833": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cornacchia_(monti_della_Daunia)"
+},
+"n2528129126": {
+"article": "https://it.wikipedia.org/wiki/Monte_Corno_(Lazio)"
+},
+"n2444412758": {
+"article": "https://it.wikipedia.org/wiki/Monte_Coroncina"
+},
+"n1358300416": {
+"article": "https://it.wikipedia.org/wiki/Monte_Corvo"
+},
+"n26863837": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cosce"
+},
+"n26863838": {
+"article": "https://it.wikipedia.org/wiki/Monte_Coscerno"
+},
+"n2510407381": {
+"article": "https://it.wikipedia.org/wiki/Monte_Costa_Acera"
+},
+"n1295156263": {
+"article": "https://it.wikipedia.org/wiki/Monte_Costamezza"
+},
+"n4071853804": {
+"article": "https://it.wikipedia.org/wiki/Monte_Costasole"
+},
+"n1796123273": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cotento"
+},
+"n1299330925": {
+"article": "https://it.wikipedia.org/wiki/Monte_Crepacuore"
+},
+"n3176604104": {
+"article": "https://it.wikipedia.org/wiki/Monte_Crispi"
+},
+"n4870670550": {
+"article": "https://it.wikipedia.org/wiki/Monte_Croce_(Lazio)"
+},
+"n3064354756": {
+"article": "https://it.wikipedia.org/wiki/Monte_Cusna"
+},
+"n2469293722": {
+"article": "https://it.wikipedia.org/wiki/Monte_Doro"
+},
+"n8381534139": {
+"article": "https://it.wikipedia.org/wiki/Monte_Erdigheta"
+},
+"n735091012": {
+"article": "https://it.wikipedia.org/wiki/Monte_Faggeto"
+},
+"n479302329": {
+"article": "https://it.wikipedia.org/wiki/Monte_Falco"
+},
+"n7079380004": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fammera"
+},
+"n1292164434": {
+"article": "https://it.wikipedia.org/wiki/Monte_Farazzano"
+},
+"n2528124637": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fazzolettone"
+},
+"n2014104570": {
+"article": "https://it.wikipedia.org/wiki/Monte_Ferrazzano"
+},
+"n1445544991": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fiocca"
+},
+"n795726094": {
+"article": "https://it.wikipedia.org/wiki/Monte_Follettoso"
+},
+"n550433637": {
+"article": "https://it.wikipedia.org/wiki/Monte_Forcino"
+},
+"n2588351820": {
+"article": "https://it.wikipedia.org/wiki/Monte_Forte_(Lazio)"
+},
+"n388299425": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fosco"
+},
+"n1724093015": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fragara"
+},
+"n2536754150": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fratta"
+},
+"Q97179922": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fuga"
+},
+"n550433661": {
+"article": "https://it.wikipedia.org/wiki/Monte_Fulcino"
+},
+"Q97176951": {
+"article": "https://it.wikipedia.org/wiki/Monte_Furchia_Vecchia"
+},
+"n535911563": {
+"article": "https://it.wikipedia.org/wiki/Monte_Gabberi"
+},
+"n2444393348": {
+"article": "https://it.wikipedia.org/wiki/Monte_Gatta"
+},
+"n1079812316": {
+"article": "https://it.wikipedia.org/wiki/Monte_Gemma"
+},
+"n1723951543": {
+"article": "https://it.wikipedia.org/wiki/Monte_Ginepro_(Ernici)"
+},
+"n2451499836": {
+"article": "https://it.wikipedia.org/wiki/Monte_Giovarello"
+},
+"n535301160": {
+"article": "https://it.wikipedia.org/wiki/Monte_Gomito"
+},
+"n1576282084": {
+"article": "https://it.wikipedia.org/wiki/Monte_Grande_(Itri)"
+},
+"n1976171534": {
+"article": "https://it.wikipedia.org/wiki/Monte_Grande_(Lizzano_in_Belvedere)"
+},
+"n4884156778": {
+"article": "https://it.wikipedia.org/wiki/Monte_Grondilice"
+},
+"n841949001": {
+"article": "https://it.wikipedia.org/wiki/Monte_Groppi"
+},
+"n5858992894": {
+"article": "https://it.wikipedia.org/wiki/Monte_Grugliano"
+},
+"n2426866102": {
+"article": "https://it.wikipedia.org/wiki/Monte_Guadagnolo"
+},
+"n805016219": {
+"article": "https://it.wikipedia.org/wiki/Monte_Guardia"
+},
+"n868629808": {
+"article": "https://it.wikipedia.org/wiki/Monte_I_Porcini"
+},
+"n2510400807": {
+"article": "https://it.wikipedia.org/wiki/Monte_Iacci"
+},
+"n2461757370": {
+"article": "https://it.wikipedia.org/wiki/Monte_Igno"
+},
+"n9427545678": {
+"article": "https://it.wikipedia.org/wiki/Monte_Croccia"
+},
+"n529386723": {
+"article": "https://it.wikipedia.org/wiki/Monte_La_Poggia"
+},
+"n1728028250": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lagoni"
+},
+"n1295128165": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lauro_in_Gaeta"
+},
+"n1260362677": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lauzo"
+},
+"n1702450423": {
+"article": "https://it.wikipedia.org/wiki/Monte_Leoni"
+},
+"n2488140595": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lepre"
+},
+"n807151568": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lieto"
+},
+"n566994406": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lignano"
+},
+"n5858992889": {
+"article": "https://it.wikipedia.org/wiki/Monte_Locino"
+},
+"n2432486889": {
+"article": "https://it.wikipedia.org/wiki/Monte_Loggio"
+},
+"n388397826": {
+"article": "https://it.wikipedia.org/wiki/Monte_Losanna"
+},
+"n1641529773": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lucci"
+},
+"n7647563376": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lupara"
+},
+"n4199177369": {
+"article": "https://it.wikipedia.org/wiki/Monte_Lupone"
+},
+"n4868631793": {
+"article": "https://it.wikipedia.org/wiki/Monte_Macchia_Gelata"
+},
+"n1296106709": {
+"article": "https://it.wikipedia.org/wiki/Monte_Macchia_dei_Cani"
+},
+"n2528106849": {
+"article": "https://it.wikipedia.org/wiki/Monte_Macchialaveta"
+},
+"n6142579879": {
+"article": "https://it.wikipedia.org/wiki/Monte_Mai"
+},
+"n26863894": {
+"article": "https://it.wikipedia.org/wiki/Monte_Maio"
+},
+"n26863895": {
+"article": "https://it.wikipedia.org/wiki/Monte_Malaina"
+},
+"n1743232733": {
+"article": "https://it.wikipedia.org/wiki/Monte_Mancinello"
+},
+"n2536846841": {
+"article": "https://it.wikipedia.org/wiki/Monte_Mandrini"
+},
+"n4868594020": {
+"article": "https://it.wikipedia.org/wiki/Monte_Marro"
+},
+"n5599921832": {
+"article": "https://it.wikipedia.org/wiki/Monte_Massoncello"
+},
+"n279599290": {
+"article": "https://it.wikipedia.org/wiki/Monte_Matto_(Toscana)"
+},
+"n7837122096": {
+"article": "https://it.wikipedia.org/wiki/Monte_Menicoccio"
+},
+"n2018677856": {
+"article": "https://it.wikipedia.org/wiki/Monte_Midia"
+},
+"n1887062736": {
+"article": "https://it.wikipedia.org/wiki/Monte_Miletto"
+},
+"n603601998": {
+"article": "https://it.wikipedia.org/wiki/Monte_Modino"
+},
+"n577510663": {
+"article": "https://it.wikipedia.org/wiki/Monte_Molinatico"
+},
+"n3024913003": {
+"article": "https://it.wikipedia.org/wiki/Monte_Monna_(Picentini)"
+},
+"n4868594017": {
+"article": "https://it.wikipedia.org/wiki/Monte_Monna_Casale"
+},
+"n650211564": {
+"article": "https://it.wikipedia.org/wiki/Monte_Morra"
+},
+"n4868594130": {
+"article": "https://it.wikipedia.org/wiki/Monte_Morrone"
+},
+"n2562999088": {
+"article": "https://it.wikipedia.org/wiki/Monte_Motola"
+},
+"n2529082574": {
+"article": "https://it.wikipedia.org/wiki/Monte_Mozzano"
+},
+"n26863909": {
+"article": "https://it.wikipedia.org/wiki/Monte_Navegna"
+},
+"n476272577": {
+"article": "https://it.wikipedia.org/wiki/Monte_Navért"
+},
+"n620506837": {
+"article": "https://it.wikipedia.org/wiki/Monte_Nero_(Emilia-Romagna)"
+},
+"n4769684288": {
+"article": "https://it.wikipedia.org/wiki/Monte_Nonascoso"
+},
+"n279599437": {
+"article": "https://it.wikipedia.org/wiki/Monte_Paitino"
+},
+"n3988127445": {
+"article": "https://it.wikipedia.org/wiki/Monte_Palanzana"
+},
+"n8405836194": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pelone_Meridionale"
+},
+"n26863927": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pennino"
+},
+"n2608928643": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pergola"
+},
+"n2432727482": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pian_di_Rote"
+},
+"n2449523853": {
+"article": "https://it.wikipedia.org/wiki/Monte_Piella"
+},
+"n4868594012": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pila_Rocca"
+},
+"n2488153041": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pozzoni"
+},
+"n1770449097": {
+"article": "https://it.wikipedia.org/wiki/Monte_Pulce"
+},
+"n3754501819": {
+"article": "https://it.wikipedia.org/wiki/Monte_Raschio"
+},
+"n2485225979": {
+"article": "https://it.wikipedia.org/wiki/Monte_Rota_(Lazio)"
+},
+"n11730055073": {
+"article": "https://it.wikipedia.org/wiki/Monte_Ruazzo"
+},
+"n1300577736": {
+"article": "https://it.wikipedia.org/wiki/Monte_San_Nicola_(Abruzzo)"
+},
+"n299009679": {
+"article": "https://it.wikipedia.org/wiki/Monte_Sant%27Angelo_(Marche)"
+},
+"n26863966": {
+"article": "https://it.wikipedia.org/wiki/Monte_Semprevisa"
+},
+"n576115733": {
+"article": "https://it.wikipedia.org/wiki/Monte_Serrasiccia"
+},
+"n26863972": {
+"article": "https://it.wikipedia.org/wiki/Monte_Sillara"
+},
+"n648294087": {
+"article": "https://it.wikipedia.org/wiki/Monte_Spigno"
+},
+"n2979731994": {
+"article": "https://it.wikipedia.org/wiki/Monte_Stanco"
+},
+"n535911553": {
+"article": "https://it.wikipedia.org/wiki/Monte_Tambura"
+},
+"n868359896": {
+"article": "https://it.wikipedia.org/wiki/Monte_Terminilletto"
+},
+"n2779012163": {
+"article": "https://it.wikipedia.org/wiki/Terminio"
+},
+"n736680843": {
+"article": "https://it.wikipedia.org/wiki/Monte_Tesa"
+},
+"n1292183682": {
+"article": "https://it.wikipedia.org/wiki/Monte_Tuonaco"
+},
+"n2555590224": {
+"article": "https://it.wikipedia.org/wiki/Monte_Tuoro"
+},
+"n610537403": {
+"article": "https://it.wikipedia.org/wiki/Monte_Tuttavista"
+},
+"n608717371": {
+"article": "https://it.wikipedia.org/wiki/Monte_Vitalba"
+},
+"n4962686810": {
+"article": "https://it.wikipedia.org/wiki/Monte_Vomero"
+},
+"n2651450186": {
+"article": "https://it.wikipedia.org/wiki/Monte_dei_Cucchi"
+},
+"n1641529772": {
+"article": "https://it.wikipedia.org/wiki/Monte_del_Cocomero"
+},
+"n333782914": {
+"article": "https://it.wikipedia.org/wiki/Monte_della_Scoperta"
+},
+"n4870670547": {
+"article": "https://it.wikipedia.org/wiki/Monte_delle_Pianezze"
+},
+"n2905487311": {
+"article": "https://it.wikipedia.org/wiki/Monte_di_Stagno"
+},
+"n2510421716": {
+"article": "https://it.wikipedia.org/wiki/Monte_La_Cerasa"
+},
+"n2526134261": {
+"article": "https://it.wikipedia.org/wiki/Monte_La_Pereta"
+},
+"n879298372": {
+"article": "https://it.wikipedia.org/wiki/Pizzo_del_Diavolo_(Monti_Sibillini)"
+},
+"n2469287610": {
+"article": "https://it.wikipedia.org/wiki/Pizzo_di_Moscio"
+},
+"n26864338": {
+"article": "https://it.wikipedia.org/wiki/Poggio_Ballone"
+},
+"n6927853197": {
+"article": "https://it.wikipedia.org/wiki/Poggio_Cesi"
+},
+"n346361851": {
+"article": "https://it.wikipedia.org/wiki/Poggio_Lecceta"
+},
+"n3265372572": {
+"article": "https://it.wikipedia.org/wiki/Poggio_Nibbio"
+},
+"n608717352": {
+"article": "https://it.wikipedia.org/wiki/Poggio_Pianacce"
+},
+"n2526667174": {
+"article": "https://it.wikipedia.org/wiki/Poggio_Trauzzolo"
+},
+"n306966631": {
+"article": "https://it.wikipedia.org/wiki/Poggio_delle_Ignude"
+},
+"n2085960207": {
+"article": "https://it.wikipedia.org/wiki/Poggio_di_Nocola"
+},
+"n4449326446": {
+"article": "https://it.wikipedia.org/wiki/Punta_Carina"
+},
+"n2831950131": {
+"article": "https://it.wikipedia.org/wiki/Punta_Trento_(Abruzzo)"
+},
+"n4205139685": {
+"article": "https://it.wikipedia.org/wiki/Punta_Trieste"
+},
+"n3507509081": {
+"article": "https://it.wikipedia.org/wiki/Punta_dell%27Uccettù"
+},
+"n2623541585": {
+"article": "https://it.wikipedia.org/wiki/Monte_Roccandagia"
+},
+"n4585974087": {
+"article": "https://it.wikipedia.org/wiki/Serra_dello_Zanchetto"
+},
+"n575105891": {
+"article": "https://it.wikipedia.org/wiki/Tecchio_dei_Merli"
+},
+"n13345182842": {
+"article": "https://it.wikipedia.org/wiki/La_Gallinola"
+},
+"n2536847861": {
+"article": "https://it.wikipedia.org/wiki/Monte_La_Serra"
+},
+"n6240006179": {
+"origin": "Dal latino volgare «brusiare», bruciare. Forse per i fuochi di segnalazione sulla cima, o perché i pastori bruciavano le erbe per avere pascoli migliori.",
+"history": "Su alcuni massi ci sono figure umane e croci incise, di epoca protostorica e medievale. Nella Resistenza fu la base di due formazioni partigiane, ricordate dal Parco della Resistenza sulle sue pendici.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Brugiana"
+],
+"toldOf": [
+"Monte Brugiana",
+959
+]
+},
+"n1814857086": {
+"origin": "Un tempo non aveva nome. A fine Ottocento l’Istituto Geografico Militare gli diede quello di una sorgente che i pastori chiamavano così, sul versante orientale.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Acquaviva"
+],
+"toldOf": [
+"Monte Acquaviva",
+2737
+]
+},
+"n2466587928": {
+"history": "L’Antro del Corchia, grande grotta nel cuore del monte, fu scoperto nel 1840 da Emilio Simi, naturalista di Levigliani. Lo chiamò «buca di Eolo» per il vento fresco che ne usciva.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Corchia"
+],
+"toldOf": [
+"Monte Corchia",
+1678
 ]
 },
 "n8206789428": {
@@ -482,6 +3123,48 @@
 "toldOf": [
 "Monte Rotella",
 2127
+]
+},
+"n8839623199": {
+"history": "Sulla montagna, nel comune di Montecopiolo, c’è l’Eremo del Monte Carpegna, santuario e luogo di culto.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Carpegna"
+],
+"toldOf": [
+"Monte Carpegna",
+1415
+]
+},
+"n7934668345": {
+"history": "Qui c’era un villaggio dell’età del bronzo, uno dei più alti della sua epoca. Nella grotta di San Michele, oggi santuario, papa Silvestro avrebbe visto l’arcangelo scacciare il drago. Gli affreschi sono del Quattrocento.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Tancia"
+],
+"toldOf": [
+"Monte Tancia",
+1292
+]
+},
+"n2258885151": {
+"origin": "È davvero nuovo: nacque in pochi giorni, con un’eruzione, nel 1538.",
+"history": "L’eruzione, tra il 29 settembre e il 6 ottobre 1538, distrusse il villaggio medievale di Tripergole e mise in fuga gli abitanti.",
+"told": [
+"https://it.wikipedia.org/wiki/Monte_Nuovo"
+],
+"toldOf": [
+"Monte Nuovo",
+135
+]
+},
+"n12819705428": {
+"origin": "«Blockhaus» è una parola tedesca che indica una costruzione fortificata di tronchi: qui ce n’era una.",
+"history": "Il fortino di legno fu costruito intorno al 1863 per contrastare i briganti e restò in uso fino al 1867. Ne rimane la base in pietra. Poco lontano, sulla Tavola dei Briganti, si leggono ancora le scritte incise dalla «Banda della Maiella».",
+"told": [
+"https://it.wikipedia.org/wiki/Cima_Blockhaus"
+],
+"toldOf": [
+"Monte Blockhaus",
+2143
 ]
 },
 "n1402717707": {
@@ -509,8 +3192,8 @@
 ]
 },
 "n1433004778": {
-"origin": "Da «termine», confine: qui passava quello tra Stato Pontificio e Regno di Napoli. Il nome si impose sugli atlanti solo nell’Ottocento.",
-"history": "Il primo rifugio del massiccio arrivò nel 1901: era stato esposto a Parigi l’anno prima. La strada del 1933-1935 aprì la montagna al turismo.",
+"origin": "Da «termine», confine: qui finiva lo Stato Pontificio e cominciava il Regno di Napoli. Prima era «monte Gurgure».",
+"history": "Gli antichi lo conoscevano come «Mons Tetricus». Gli abitanti dei due versanti si incontravano quassù per fare mercato. Oggi è detto «la montagna di Roma».",
 "told": [
 "https://it.wikipedia.org/wiki/Monte_Terminillo",
 "https://csc.cai.it/wp-content/uploads/2018/01/rinaldi_1.pdf"

@@ -29,7 +29,7 @@ def siblings(peaks, origins):
         near = [q for q in told if apart(p, q) <= 3000 and stem(p[0]) and stem(p[0]) == stem(q[0])]
         if near: out[p[8]] = max(near, key=lambda q: q[3])
     return out
-def build(c, origins, routes, peaks):
+def build(c, origins, routes, peaks, wikipedia):
     of = lambda kind: [i for i in c['items'] if i['kind'] == kind]
     about = {}
     for i in of('text'):
@@ -42,6 +42,8 @@ def build(c, origins, routes, peaks):
         for k in ('origin', 'history'):
             if k in o: d[k] = o[k]['it']
         d['told'] = [s['url'] for s in o['sources']]
+    # A link to the Italian Wikipedia article, where the peak has one and the database gives none.
+    for p, url in wikipedia.items(): about.setdefault(p, {}).setdefault('article', url)
     for p, q in siblings(peaks, origins).items(): d = about.setdefault(p, {}); d.update({k: about[q[8]][k] for k in ('origin', 'history', 'told') if k in about[q[8]]}, toldOf=[q[0], q[3]])
     trails = {}
     at = lambda p: trails.setdefault(p, {'trails': [], 'huts': [], 'activities': [], 'access': []})
@@ -62,7 +64,7 @@ def build(c, origins, routes, peaks):
             if hit: hit[0]['restrictions'].append(x)        # a trail that is not published has nowhere to show it
     return about, {k: slim(v) for k, v in trails.items()}
 if __name__ == '__main__':
-    about, trails = build(json.load(open('data/content.json')), json.load(open('data/origins.json')), json.load(open('data/activities.json')), json.load(open('site/peaks.json')))
+    about, trails = build(json.load(open('data/content.json')), json.load(open('data/origins.json')), json.load(open('data/activities.json')), json.load(open('site/peaks.json')), json.load(open('data/wikipedia.json')))
     write('descriptions.json', about); write('trails.json', trails)
     # The peaks the editor page can choose from, one per line.
     with open('editor/peaks.txt', 'w') as f: f.write('\n' + ''.join(f'{p[8]}\t{p[0]}\t{p[3]}\n' for p in json.load(open('site/peaks.json'))))
