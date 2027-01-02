@@ -25,6 +25,7 @@ Position and pictures are processed on the phone and are not sent. The host can 
 - `editor/` is the editor, a separate Cloudflare Worker with a D1 database. The rules for publishing are in `editor/migrations/`.
 - After a change to the page wording in `tools/lang.py`, run `npm run build`. Never edit the built files in `site/`.
 - The skyline on the start page is the real one seen from Barrea. `node tools/start-picture.js` draws it again from the terrain.
+- The town menu on `/panorama` lists the municipalities, the rows of `site/towns.json` with a fifth value. `data/build/cities.py` marks them.
 - `data/build/` holds the scripts that made the terrain and peak files from open sources. They are kept for reference: they need large downloads and local paths, and do not run from a fresh copy.
 - Terrain, map and font files are cached for a week. `site/w/` holds the map of the photo page, made by `data/build/ways.py` from Overture Maps. If a terrain or map file changes, give it a new name.
 
